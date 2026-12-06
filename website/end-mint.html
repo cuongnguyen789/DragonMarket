@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>End Mint — Dragon Wave 2</title>
+<style>
+  body { font-family: -apple-system, Arial, sans-serif; background:#0d0d12; color:#f5f0e1; margin:0; padding:24px; text-align:center; }
+  h1 { color:#f5b942; font-size:22px; }
+  p { color:#cfc8b8; line-height:1.6; }
+  button { background:#f5b942; color:#111; border:0; border-radius:12px; padding:16px 28px; font-size:18px; font-weight:700; margin:10px 0; width:100%; max-width:340px; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  .mono { font-family: monospace; font-size:13px; word-break:break-all; color:#9fb4ff; }
+  #status { margin-top:16px; font-size:15px; min-height:24px; }
+  .box { background:#1a1a22; border:1px solid #333; border-radius:12px; padding:16px; margin:16px auto; max-width:420px; text-align:left; }
+</style>
+</head>
+<body>
+<h1>🐉 Dragon Wave 2 — End Mint</h1>
+<p>Call <b>endMint()</b> on the Wave 2 contract to close minting and start the 3-day pool countdown.</p>
+<div class="box">
+  <div>Contract:</div>
+  <div class="mono">0x54920CE121F9398E2e52efE3C6c2C114348D6608</div>
+  <div style="margin-top:8px">Owner (must call):</div>
+  <div class="mono">0x9cbbb6f70bb1bea76234690f1226be022d9182a4 (A4 wallet)</div>
+  <div style="margin-top:8px">Your wallet:</div>
+  <div class="mono" id="wallet">Not connected</div>
+  <div style="margin-top:8px">Mint ended:</div>
+  <div class="mono" id="ended">—</div>
+</div>
+<button id="connectBtn">1. Connect Wallet (A4 wallet)</button><br>
+<button id="endBtn" disabled>2. Call endMint()</button>
+<div id="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.2/dist/ethers.umd.min.js"></script>
+<script>
+const ADDR = "0x54920CE121F9398E2e52efE3C6c2C114348D6608";
+const OWNER = "0x9cbbb6f70bb1bea76234690f1226be022d9182a4";
+const ABI = ["function endMint() external", "function mintEnded() view returns (bool)", "function wave2EndTime() view returns (uint256)", "function owner() view returns (address)"];
+let provider, signer, contract;
+const $ = id => document.getElementById(id);
+function setStatus(t){ $("status").textContent = t; }
+async function refresh(){
+  try {
+    const p = new ethers.JsonRpcProvider("https://bsc-dataseed.binance.org");
+    const c = new ethers.Contract(ADDR, ABI, p);
+    const ended = await c.mintEnded();
+    const endTime = await c.wave2EndTime();
+    $("ended").textContent = ended ? ("YES — wave2EndTime: " + endTime.toString()) : "NO — mint still open";
+  } catch(e){ $("ended").textContent = "cannot read: " + e.message; }
+}
+$("connectBtn").onclick = async () => {
+  try {
+    if (!window.ethereum) { setStatus("No wallet found. Open this page in your wallet app browser (Binance / MetaMask / Trust Wallet)."); return; }
+    provider = new ethers.BrowserProvider(window.ethereum);
+    await provider.send("eth_requestAccounts", []);
+    const net = await provider.getNetwork();
+    if (Number(net.chainId) !== 56) {
+      await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x38" }] });
+    }
+    signer = await provider.getSigner();
+    const addr = await signer.getAddress();
+    $("wallet").textContent = addr;
+    if (addr.toLowerCase() !== OWNER.toLowerCase()) {
+      setStatus("⚠️ This wallet is NOT the owner (A4). Please connect A4 wallet.");
+      return;
+    }
+    contract = new ethers.Contract(ADDR, ABI, signer);
+    $("endBtn").disabled = false;
+    setStatus("Connected as owner (A4). You can call endMint now.");
+  } catch(e){ setStatus("Connect failed: " + (e.message || e)); }
+};
+$("endBtn").onclick = async () => {
+  try {
+    setStatus("Sending endMint()… confirm in your wallet.");
+    const tx = await contract.endMint();
+    setStatus("Tx sent: " + tx.hash + " — waiting for confirmation…");
+    await tx.wait();
+    setStatus("✅ Done! Mint ended. Tx: " + tx.hash);
+    refresh();
+  } catch(e){ setStatus("Failed: " + (e.reason || e.message || e)); }
+};
+refresh();
+</script>
+</body>
+</html>

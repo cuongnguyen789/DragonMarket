@@ -1,0 +1,23 @@
+{
+  "_note": "V2 deployed 04/12/2026 17:58 +07. Egg 0xeb6C977fC3f929eEFA2e95DB130c2C19523a3154, Baby 0xFeF0fBeb7C815Fc5C735FBFFb09B9789172bc138. V1 abandoned (see deployed-egg-v1.json).",
+  "baby_dragon": "0xFeF0fBeb7C815Fc5C735FBFFb09B9789172bc138",
+  "chain_id": 56,
+  "chain_name": "BNB Smart Chain",
+  "deploy_block": 137367099,
+  "dragon_egg": "0xeb6C977fC3f929eEFA2e95DB130c2C19523a3154",
+  "free_supply": 500,
+  "hatch_delay_seconds": 86400,
+  "max_supply": 1000,
+  "metadata_base": "https://dragon-egg.surge.sh/egg-meta/",
+  "mint_close_time": 1796688000,
+  "mint_start_time": 1796389200,
+  "paid_price_wei": 5000000000000000,
+  "paid_supply": 500,
+  "rpcs": [
+    "https://bsc-dataseed.binance.org",
+    "https://bsc-dataseed1.defibit.io",
+    "https://bsc.publicnode.com"
+  ],
+  "site": "https://dragonarenabsc.xyz",
+  "transfer_unlock_time": 1796688000
+}

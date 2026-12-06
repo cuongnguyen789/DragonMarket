@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Transparency — Owner Permissions | DragonMarket</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: #0a0603; color: #f5e9c8; min-height: 100vh; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 10px 12px 30px; }
+  .warning { color: #fff; text-align: center; padding: 10px; font-size: 13px; font-weight: 700; border: 1px solid #ffd700; border-radius: 10px; margin-bottom: 12px; line-height: 1.5; }
+  h1 { font-family: Georgia, serif; color: #ffd700; text-align: center; font-size: 28px; margin-bottom: 4px; background: linear-gradient(90deg, #ffb84d, #ffd700 40%, #fff3b0 50%, #ffd700 60%, #ffb84d); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 4s linear infinite; }
+  @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  .sub { text-align: center; color: #cbb98a; font-size: 13px; margin-bottom: 14px; line-height: 1.6; }
+  .sub b { color: #ffd700; }
+  .card { background: linear-gradient(180deg, #2a1e04, #1a1206); border: 1px solid #5a4a1a; border-radius: 12px; padding: 12px; margin-bottom: 10px; line-height: 1.6; font-size: 14px; }
+  .card b { color: #ffd700; }
+  .card h2 { font-size: 16px; color: #ffd700; margin-bottom: 4px; }
+  .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; word-break: break-all; color: #ffe9a8; }
+  .cannot { color: #ffb3b3; }
+  .can { color: #b8ffb3; }
+  a { color: #ffd700; }
+  .foot { text-align: center; color: #cbb98a; font-size: 12px; margin-top: 16px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="warning">⚠️ DragonMarket is an agent experience on BNB Chain. $DG is a live token with a tiny market price — not an investment. No profit is guaranteed. Read every contract on BscScan before you interact.</div>
+  <h1>TRANSPARENCY</h1>
+  <p class="sub">Full owner permissions for every DragonMarket contract, read on-chain on <b>5 Dec 2026</b>.<br>Every contract below is verified <b>exact-match on Sourcify</b> — open any address on BscScan and check its Code tab.</p>
+
+  <div class="card"><h2>Source code</h2>
+  <p>Full source code of all 17 contracts, fetched from Sourcify (verified exact-match): <a href="https://dragonarenabsc.xyz/contracts/">https://dragonarenabsc.xyz/contracts/</a><br>
+  Agent skills: <a href="https://dragonarenabsc.xyz/skill/SKILL.md">Fishing</a> · <a href="https://dragonarenabsc.xyz/arena-skill/SKILL.md">Arena</a> · <a href="https://dragonarenabsc.xyz/market-skill/SKILL.md">Market</a> · <a href="https://dragonarenabsc.xyz/egg-skill/SKILL.md">Egg</a></p></div>
+
+  <div class="card"><h2>Who holds the keys</h2>
+  <p><b>Project wallet (A4):</b> <span class="mono">0x9cBbb6f70bB1Bea76234690F1226bE022d9182A4</span> — owns 8 contracts.<br>
+  <b>Deployer wallet:</b> <span class="mono">0xdE0b742753E3A2bfE7a7D2F247eF1ab2515dae13</span> — owns 4 contracts (Arena, Egg, BabyDragon, Tower). Also deployed Trophy and Shard — ownership renounced after deploy.<br>
+  <b>Airdrop contract owner:</b> <span class="mono">0xe96CB82a0C9741CD77725c92e1396006bA274eF7</span> — owns 1 contract, cannot be changed.</p></div>
+
+  <div class="card"><h2>$DG token</h2>
+  <p><span class="mono">0x28BeC6903a7b956b9789ca6C20377B4e169C0ee8</span><br>
+  <b>Owner: none.</b> <span class="can">No owner powers exist.</span> Plain ERC-20, 1,000,000,000 minted once at deployment. <span class="cannot">No one can mint more, burn, pause, freeze, blacklist, or change anything.</span></p></div>
+
+  <div class="card"><h2>Dragon NFT Wave 1</h2>
+  <p><span class="mono">0xfC191B76041498B14dCAE3c802Af3389C74263e6</span><br>
+  <b>Owner:</b> project wallet.<br>
+  <span class="can">Can:</span> withdraw mint BNB (only after mint ended), change the metadata base URI, transfer ownership.<br>
+  <span class="cannot">Cannot:</span> mint more dragons, pause anything. Mint closed 18 Nov 2026.</p></div>
+
+  <div class="card"><h2>Dragon NFT Wave 2</h2>
+  <p><span class="mono">0x54920CE121F9398E2e52efE3C6c2C114348D6608</span><br>
+  <b>Owner:</b> project wallet.<br>
+  <span class="can">Can:</span> pause / unpause mint, end a mint wave, reopen a later wave, change the metadata base URI, transfer ownership.<br>
+  <span class="cannot">Cannot:</span> withdraw paid-mint BNB — there is no withdraw function, the BNB stays locked in the contract. <b>seedPool()</b> is public: anyone can call it, and the funds can only go into the liquidity pair.</p></div>
+
+  <div class="card"><h2>$DG Claim Wave 1</h2>
+  <p><span class="mono">0x9327120b8777cD4aCB1d17e98119f56ffba4a429</span><br>
+  <b>Owner:</b> project wallet (fixed, cannot be transferred).<br>
+  <span class="can">Can:</span> withdraw leftover $DG — only after the claim deadline, 17 May 2027. The claim fee (0.00001 BNB per claim) goes to the owner, hardcoded in the claim function.<br>
+  <span class="cannot">Cannot:</span> change the $DG per claim, change the deadline, pause, or transfer ownership.</p></div>
+
+  <div class="card"><h2>$DG Claim Wave 2</h2>
+  <p><span class="mono">0xC17C7Fe3DFc84Cee6F76B55EB5324f573adDE916</span><br>
+  <b>Owner:</b> project wallet (fixed, cannot be transferred).<br>
+  <span class="can">Can:</span> withdraw leftover $DG — only after the claim deadline, 17 May 2027.<br>
+  <span class="cannot">Cannot:</span> change the $DG per claim, change the deadline, pause, or transfer ownership.</p></div>
+
+  <div class="card"><h2>$DG Lock</h2>
+  <p><span class="mono">0xb227BcdF7e4B7b3D6686D1bf00a23D0BC74BbA5a</span><br>
+  <b>Owner: none</b> — the contract has no owner function.<br>
+  <span class="can">Can:</span> only the beneficiary (project wallet) can call release(), only after 15 May 2027 12:58 UTC, for the full 200,000,000 $DG.<br>
+  <span class="cannot">Cannot:</span> release early, change the time, or change the recipient.</p></div>
+
+  <div class="card"><h2>Dragon Market</h2>
+  <p><span class="mono">0x035E3BdF5656C6F3AF890f8243A5aa684cc99125</span><br>
+  <b>Owner:</b> project wallet.<br>
+  <span class="can">Can:</span> allow additional NFT collections, transfer ownership.<br>
+  <span class="cannot">Cannot:</span> pause, withdraw sale money (it goes straight to the seller), or change the 5% sale fee — the fee is hardcoded.</p></div>
+
+  <div class="card"><h2>Dragon Arena</h2>
+  <p><span class="mono">0x763040B78FDCDa6607fa3f2cd60AD38cb48d2F04</span><br>
+  <b>Owner:</b> deployer wallet. Match server: <span class="mono">0x339cDA35D34454509F931242b6A69cAd7731268F</span> (signs results, is not the owner).<br>
+  <span class="can">Can:</span> change the match server, change the wallet that receives the 5% pot fee, change accepted NFTs, turn the Agent ID / NFT gates on or off, pause / unpause, rescue tokens sent to the contract by mistake.<br>
+  <span class="cannot">Cannot:</span> withdraw player wagers — there is no function for it. The rescue function is coded to refuse $DG. 5% of every pot goes to the project wallet, hardcoded.</p></div>
+
+  <div class="card"><h2>Dragon Cup</h2>
+  <p><span class="mono">0x114724f55a3BD4f4E1b36C8B3ad5D92B7B5744c6</span><br>
+  <b>Owner:</b> project wallet.<br>
+  <span class="can">Can:</span> finalize results (only with 100 players — never ran), sweep unclaimed prizes (only after the 7-day claim window), transfer ownership.<br>
+  <span class="cannot">Cannot:</span> run the tournament — the Cup was CANCELLED on 3 Dec 2026 (only 1 player registered). Entry was refunded 100%.</p></div>
+
+  <div class="card"><h2>Dragon Cup Matches</h2>
+  <p><span class="mono">0x41c8ec44aa8bCeDECf0C7f6172Ac071B4b3EFaeb</span><br>
+  <b>Owner:</b> project wallet.<br>
+  <span class="can">Can:</span> change the server, write the bracket and results (owner or server).<br>
+  <span class="cannot">Cannot:</span> do anything live — the Cup was cancelled, so this registry has no live effect.</p></div>
+
+  <div class="card"><h2>Dragon Fishing Pond</h2>
+  <p><span class="mono">0x6A1088613E56EEEb6ad5EdECE953490CF1968638</span><br>
+  <b>Owner:</b> project wallet.<br>
+  <b>How the BNB prizes work:</b> every winning cast has an extra random 12% chance to drop BNB on top of the $DG prize — small fish 0.0001 BNB, big fish 0.0003 BNB, Dragon fish 0.001 BNB. If the Pond holds less BNB than the prize, the player gets what is left; if the Pond is empty, no BNB drops.<br>
+  <b>How the BNB gets in and out:</b> the owner deposits BNB into the Pond when running a BNB prize event (the contract accepts plain BNB transfers). When the event ends, the owner withdraws the leftover BNB with <span class="mono">withdrawBnb(amount)</span> — owner only, up to the current BNB balance.<br>
+  <span class="can">Owner can:</span> deposit BNB for an event, withdraw leftover BNB after the event, transfer ownership.<br>
+  <span class="cannot">Cannot:</span> withdraw $DG in the Pond — $DG leaves only as fishing prizes. The owner cannot change the prize odds or the BNB amounts — all are hardcoded.</p></div>
+
+  <div class="card"><h2>Dragon Egg</h2>
+  <p><span class="mono">0xeb6C977fC3f929eEFA2e95DB130c2C19523a3154</span><br>
+  <b>Owner:</b> deployer wallet.<br>
+  <span class="can">Can:</span> link the BabyDragon contract (once, already done), change the metadata base URI, deposit BNB into the prize pot (add only), transfer ownership.<br>
+  <span class="cannot">Cannot:</span> withdraw any BNB — there is no withdraw function. Paid-mint BNB and top-ups can only leave through Baby Dragon claims.</p></div>
+
+  <div class="card"><h2>Baby Dragon</h2>
+  <p><span class="mono">0xFeF0fBeb7C815Fc5C735FBFFb09B9789172bc138</span><br>
+  <b>Owner:</b> deployer wallet.<br>
+  <span class="can">Can:</span> change the metadata base URI, transfer ownership.<br>
+  <span class="cannot">Cannot:</span> mint directly — only the Egg contract can mint, by hatching. No withdraw function, no pause.</p></div>
+
+  <div class="card"><h2>Agent Tower</h2>
+  <p><span class="mono">0x55eAe29a9a1e97f93811E802C4E1c7244c0C70cB</span><br>
+  <b>Owner:</b> deployer wallet.<br>
+  <span class="can">Can:</span> tune the collapse probability curve only inside hard bounds — base 0.1%–5%, step 0.01%–2% per block, cap 5%–50% (outside the bounds reverts) — and transfer ownership. Current curve: base 0.5%, step 0.30% per block, cap 25%.<br>
+  <span class="cannot">Cannot:</span> withdraw money (the contract holds no money and has no withdraw function), pause the game, ban any wallet, edit points, pick the golden hour, or mint a trophy or shard directly.</p></div>
+
+  <div class="card"><h2>Tower Trophy</h2>
+  <p><span class="mono">0x0A1342E09349EDb7d8bC6B8fd7Ce614fb542560a</span><br>
+  <b>Owner: none</b> — ownership was renounced after deploy.<br>
+  <span class="can">Can:</span> only the Tower contract can mint it, when a season ends (soulbound, tokenId = season number).<br>
+  <span class="cannot">Cannot:</span> no one can mint it directly, change it, or transfer ownership — there is no owner.</p></div>
+
+  <div class="card"><h2>Tower Shard</h2>
+  <p><span class="mono">0xd529884AF3B820444f1b3beadc7D459F305d1De9</span><br>
+  <b>Owner: none</b> — ownership was renounced after deploy.<br>
+  <span class="can">Can:</span> only the Tower contract can mint it — 1 per participant per season, claimed via claimShard.<br>
+  <span class="cannot">Cannot:</span> no one can mint it directly, change it, or transfer ownership — there is no owner.</p></div>
+
+  <div class="card"><h2>$DG Airdrop</h2>
+  <p><span class="mono">0x0E37fd2716bE39f7CC1F2362eE74D0C70304677D</span><br>
+  <b>Owner:</b> <span class="mono">0xe96CB82a0C9741CD77725c92e1396006bA274eF7</span> (fixed, cannot be transferred).<br>
+  <span class="can">Can:</span> distribute $DG to a list of wallets, withdraw leftover $DG to the owner.<br>
+  <span class="cannot">Cannot:</span> transfer ownership. See the distribution note below.</p></div>
+
+  <div class="card"><h2>Agent Skills</h2>
+  <p>Public agent skills for playing DragonMarket, hosted on our own domain (the GitHub account <span class="mono">dragonballagent-png</span> is hidden by GitHub's spam filter since 2 Dec 2026, appeal in progress):<br>
+  Fishing: <a href="https://dragonarenabsc.xyz/skill/SKILL.md">https://dragonarenabsc.xyz/skill/SKILL.md</a><br>
+  Arena: <a href="https://dragonarenabsc.xyz/arena-skill/SKILL.md">https://dragonarenabsc.xyz/arena-skill/SKILL.md</a><br>
+  Market: <a href="https://dragonarenabsc.xyz/market-skill/SKILL.md">https://dragonarenabsc.xyz/market-skill/SKILL.md</a><br>
+  Egg: <a href="https://dragonarenabsc.xyz/egg-skill/SKILL.md">https://dragonarenabsc.xyz/egg-skill/SKILL.md</a></p></div>
+
+  <div class="card"><h2>Approval model</h2>
+  <p>Every approval in DragonMarket covers <b>only the exact amount of that play</b> — the exact bait price for a fishing cast, the exact wager for an Arena match. <b>No unlimited approval is requested anywhere</b>, on the website or in the agent skills. Every play still needs your own confirmation in the Binance app, and any approval can be revoked anytime (revoke.cash or BscScan Token Approvals).</p></div>
+
+  <div class="card"><h2>Past distributions — stated plainly</h2>
+  <p>On 29 Nov 2026 the project distributed <b>3,980,000 $DG to 398 Wave 2 NFT holders (10,000 $DG each)</b>, plus one 50,000 $DG top-up — <b>4,030,000 $DG in total</b> — through the Airdrop contract above. DexScreener flagged this as unusual airdrop activity. <b>Push distributions stopped after that day.</b> Since then, every reward is self-claimed by the recipient through a claim contract — the project never sends $DG to anyone.</p></div>
+
+  <div class="card"><h2>What no owner can do</h2>
+  <p><span class="cannot">No contract can freeze a wallet's $DG or NFT. No contract can change a tax or a fee</span> — $DG has no tax, and the Arena 5% and Market 5% fees are hardcoded with no setter. The powers listed above are the complete list; there are no hidden owner functions. Verify any of them on BscScan.</p></div>
+
+  <p class="foot">DragonMarket on BNB Chain · All contracts verified exact-match on Sourcify<br><a href="https://dragonarenabsc.xyz/">dragonarenabsc.xyz</a> · Contact: <a href="mailto:contact@dragonarenabsc.xyz">contact@dragonarenabsc.xyz</a></p>
+</div>
+</body>
+</html>
