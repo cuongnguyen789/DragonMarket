@@ -17,3 +17,6 @@ Tower Trophy: 0x0A1342E09349EDb7d8bC6B8fd7Ce614fb542560a  # owner: Renounced (0x
 Tower Shard: 0xd529884AF3B820444f1b3beadc7D459F305d1De9  # owner: Renounced (0x0)  # https://bscscan.com/address/0xd529884AF3B820444f1b3beadc7D459F305d1De9
 Dragon Airdrop: 0x0E37fd2716bE39f7CC1F2362eE74D0C70304677D  # owner: Shared deployer  # https://bscscan.com/address/0x0E37fd2716bE39f7CC1F2362eE74D0C70304677D
 Dragon Cup Matches: 0x41c8ec44aa8bCeDECf0C7f6172Ac071B4b3EFaeb  # owner: A4 wallet  # https://bscscan.com/address/0x41c8ec44aa8bCeDECf0C7f6172Ac071B4b3EFaeb
+
+PancakeSwap $DG/WBNB pair: 0xe6cf0841aa5e87bd98795f14b4bb20fe39040fd3  # https://bscscan.com/address/0xe6cf0841aa5e87bd98795f14b4bb20fe39040fd3
+Agent ID registry: 0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F  # https://bscscan.com/address/0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F
