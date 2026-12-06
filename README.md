@@ -97,6 +97,11 @@ Dragon Fishing Pond and Dragon Arena are games of chance. You may lose the
 $DG or BNB you spend. Nothing here is an investment and no profit is
 guaranteed.
 
+## Hackathon
+
+Submitted to the Binance Agent ID Hackathon (18 Nov - 9 Dec 2026).
+Live product, Agent ID gated, contracts verified on BscScan.
+
 ## License
 
 MIT - see [LICENSE](LICENSE).
