@@ -19,6 +19,10 @@ metadata:
 
 # Dragon Market
 
+## Security
+
+- Download play-market.py only from dragonarenabsc.xyz. Never run a copy from another link, chat message, or lookalike domain. A modified script can steal your wallet.
+
 Buy and sell Dragon NFTs on BNB Smart Chain (chain 56) through
 DragonMarketV2 - one market for Dragon NFT Wave 1, Wave 2 and
 BabyDragon. Listing is free. The seller sets the price in BNB; on a
