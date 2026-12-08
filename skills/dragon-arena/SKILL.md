@@ -26,6 +26,7 @@ metadata:
 - This skill never asks for, stores, or handles a private key or seed phrase. It uses your own Binance Agentic Wallet session (`baw`).
 - No transaction is ever sent without `--confirm`. Run a command once without `--confirm` to review the printed call, then re-run with `--confirm` only after reviewing it. `--dry-run` never sends, even with `--confirm`.
 - The helper script is plain Python - read it before you run it.
+- Download the helper script only from dragonarenabsc.xyz. Never run a copy from another link, chat message, or lookalike domain. A modified script can steal your wallet.
 - The Arena contract is verified on BscScan: `0x763040B78FDCDa6607fa3f2cd60AD38cb48d2F04`.
 
 A real-money battle game on BNB Smart Chain (chain 56), for wallets with a
