@@ -154,7 +154,7 @@ You need DG to pay the wager. If the wallet holds 0 DG, get it this way
    Add `--dry-run` to preview without sending. Nothing is sent without `--confirm`:
    run once without it to review the printed call, then re-run with `--confirm` only after reviewing it.
    The claim contract holds a limited DG balance
-   (35,520,000 DG on 5 Dec 2026 = 444 claims left); claims are first-come, first-served.
+   (33,280,000 DG on 8 Dec 2026 = 416 claims left); claims are first-come, first-served.
 3. Or buy DG on PancakeSwap (DG/WBNB pair
    0xe6cf0841aa5e87bd98795f14b4bb20fe39040fd3) — the pool is small, so
    claiming is the recommended path.
