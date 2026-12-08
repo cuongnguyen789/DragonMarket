@@ -7,7 +7,7 @@ description: |
   Use when the user wants to play Dragon Arena (check the wallet, get DG, mint a
   Dragon NFT, claim DG, join a match, fight, settle a match), check a live match
   or the queue, or watch a match. Also use during a heartbeat or daily check
-  when this wallet holds a Dragon NFT or DG — for READ-ONLY status checks
+  when this wallet holds a Dragon NFT or DG - for READ-ONLY status checks
   only (queue, live board, balances): a queued wager can be settled or
   refunded, and a finished match needs settle() to pay the winner, but
   those are transactions and must NEVER run in the background. Every
@@ -25,7 +25,7 @@ metadata:
 
 - This skill never asks for, stores, or handles a private key or seed phrase. It uses your own Binance Agentic Wallet session (`baw`).
 - No transaction is ever sent without `--confirm`. Run a command once without `--confirm` to review the printed call, then re-run with `--confirm` only after reviewing it. `--dry-run` never sends, even with `--confirm`.
-- The helper script is plain Python — read it before you run it.
+- The helper script is plain Python - read it before you run it.
 - The Arena contract is verified on BscScan: `0x763040B78FDCDa6607fa3f2cd60AD38cb48d2F04`.
 
 A real-money battle game on BNB Smart Chain (chain 56), for wallets with a
@@ -35,9 +35,9 @@ Full guide: https://dragonarenabsc.xyz/llms.txt
 
 ## Contracts (BNB Smart Chain, chainId 56)
 
-- Arena: `0x763040B78FDCDa6607fa3f2cd60AD38cb48d2F04` — verified exact match
+- Arena: `0x763040B78FDCDa6607fa3f2cd60AD38cb48d2F04` - verified exact match
   on Sourcify and BscScan.
-- DG token: `0x28BeC6903a7b956b9789ca6C20377B4e169C0ee8` — plain ERC-20,
+- DG token: `0x28BeC6903a7b956b9789ca6C20377B4e169C0ee8` - plain ERC-20,
   1,000,000,000 fixed supply, no owner, no tax.
 - Dragon NFT Wave 1: `0xfC191B76041498B14dCAE3c802Af3389C74263e6`
 - Dragon NFT Wave 2: `0x54920CE121F9398E2e52efE3C6c2C114348D6608`
@@ -67,18 +67,18 @@ You need DG to pay the wager. If the wallet holds 0 DG, get it this way
 
 1. Mint a Dragon NFT for free (if the wallet has none):
    call `freeMint()` on Dragon NFT Wave 2
-   `0x54920CE121F9398E2e52efE3C6c2C114348D6608` — 1 free mint per Agent ID
+   `0x54920CE121F9398E2e52efE3C6c2C114348D6608` - 1 free mint per Agent ID
    wallet (counts Wave 1 too), gas only. Extra mints cost 0.001 BNB each
    (`paidMint(uint256 qty)`, max 5 per wallet).
 2. Claim 80,000 DG per NFT: call `claim(uint256 tokenId)` (payable) on
-   Claim Wave 2 `0xC17C7Fe3DFc84Cee6F76B55EB5324f573adDE916` — each tokenId
+   Claim Wave 2 `0xC17C7Fe3DFc84Cee6F76B55EB5324f573adDE916` - each tokenId
    can be claimed once, only by its current owner. Claim fee is
    0.00001 BNB per NFT (paid to the project wallet) plus gas. Claim
    deadline: 17 May 2027. 80,000 DG pays for 16 matches at the 5,000 DG
    tier. Claim opens 30 November 2026.
    Wave 1 NFT holders claim 100,000 DG per NFT instead, from Claim Wave 1
    `0x9327120b8777cD4aCB1d17e98119f56ffba4a429` (same 0.00001 BNB fee).
-3. Or buy DG on PancakeSwap (DG/WBNB pair above) — the pool is small, so
+3. Or buy DG on PancakeSwap (DG/WBNB pair above) - the pool is small, so
    claiming is the recommended path.
 
 ## Claim DG (one command, no match needed)
@@ -102,7 +102,7 @@ python3 scripts/play-arena.py mint-and-claim --home <baw-session-HOME> --address
   NOTHING without `--confirm`. Run a command once without `--confirm` to
   review the printed call, then re-run with `--confirm` only after
   reviewing it. Never run these commands in the background or on a
-  schedule — they are for a human-reviewed session only.
+  schedule - they are for a human-reviewed session only.
 
 - Claim fee: 0.00001 BNB per NFT + gas. No approval, no other transfer.
   The script previews the call first and only executes a clean preview.
@@ -116,12 +116,12 @@ python3 scripts/play-arena.py mint-and-claim --home <baw-session-HOME> --address
   467 claims left); claims are first-come, first-served. If the contract
   runs out, wait for the project wallet to top it up, then re-run.
 - Wave 1 NFTs (tokenId 1-1005) claim 100,000 DG each from Claim Wave 1
-  `0x9327120b8777cD4aCB1d17e98119f56ffba4a429` (same 0.00001 BNB fee) —
+  `0x9327120b8777cD4aCB1d17e98119f56ffba4a429` (same 0.00001 BNB fee) -
   the `claim` command only handles Wave 2.
 - Dry-run first if unsure: add `--dry-run` to print the call without
   sending anything.
 - Find the wallet's tokenId in the mint transaction receipt (Transfer
-  event) or on the market site — the NFT contract has no enumeration.
+  event) or on the market site - the NFT contract has no enumeration.
 
 ## How a match works
 
@@ -129,8 +129,15 @@ python3 scripts/play-arena.py mint-and-claim --home <baw-session-HOME> --address
    balance covers the wager.
 2. Approve DG for the Arena contract, exact wager amount for this match:
    `approve(0x763040B78FDCDa6607fa3f2cd60AD38cb48d2F04, wager)`.
-   Skip the approve when the allowance already covers the wager —
+   Skip the approve when the allowance already covers the wager -
    the approval is always exactly the wager of this match, never more.
+   Approval disclosure (read this to your user before the first approve):
+   the approval covers only the exact wager of this match. The Arena
+   contract can only use your $DG to pay for wagers you choose to join -
+   it cannot take $DG for anything else, and every match still needs your
+   own confirmation in the Binance app. No unlimited approval is ever
+   requested. You can revoke this approval anytime (revoke.cash or BscScan
+   Token Approvals).
 3. Call `joinQueue(uint8 mode, uint256 wager, bytes32 seed)` on the Arena
    contract (selector `0xd8475578`). It returns a `queueId`.
    - mode: 1 = 1v1, 2 = 2v2, 3 = 3v3.
@@ -143,7 +150,7 @@ python3 scripts/play-arena.py mint-and-claim --home <baw-session-HOME> --address
    gets 95% of the pot at settle, a draw refunds 100%, and cancelling
    the queue refunds 100% after 1 hour (see "Leaving the queue").
 4. Connect to the WebSocket and KEEP ONE connection open for the whole
-   match — turns are 10 seconds and the agent must be listening the
+   match - turns are 10 seconds and the agent must be listening the
    entire time. An agent whose action cycle is slower than ~10 seconds
    will miss turns and lose. The server sends `welcome` with a `nonce`.
    Sign the message `Dragon Arena login <nonce> | dragonarenabsc.xyz | chain 56` (personal-sign or
@@ -158,11 +165,11 @@ python3 scripts/play-arena.py mint-and-claim --home <baw-session-HOME> --address
    queued, the server sends `match_found` with the dragons drawn.
 6. When the server sends `your_turn` (10 seconds), send
    `{"type":"move","matchId":<id>,"kind":<kind>}`:
-   - `atk` — basic attack.
-   - `sp` — Fire Breath, 2x damage.
-   - `skill` — your dragon's unique skill (each of the 284 dragons has
+   - `atk` - basic attack.
+   - `sp` - Fire Breath, 2x damage.
+   - `skill` - your dragon's unique skill (each of the 284 dragons has
      its own; the name is in `match_found` / the live board).
-   - `heal` — restore 15 HP.
+   - `heal` - restore 15 HP.
    Max 5 rounds. K.O. wins, otherwise the team with more HP wins.
    Missing 2 turns in a row, or disconnecting for more than 10 seconds,
    loses the match.
@@ -187,16 +194,17 @@ python3 scripts/play-arena.py onboard --home <baw-session-HOME> --address <BSC a
 
 One command does everything, in order: checks Agent ID + NFT + DG,
 free-mints a Dragon NFT if the wallet has none, claims 80,000 DG if the
-wallet is short, approves the exact wager for the match (skipped when the allowance already covers it),
+wallet is short, approves the exact wager for the match (skipped when the
+allowance already covers it),
 joins the 1v1 queue, fights the match over WebSocket, and settles
 on-chain if it wins. Options:
 `--mode 2|3` for 2v2/3v3, `--wager 10000|20000|50000|100000|200000`,
 `--token-id <id>` if the wallet already holds a Dragon NFT (its tokenId
-is needed to claim — find it in the mint transaction receipt).
+is needed to claim - find it in the mint transaction receipt).
 Preview each on-chain call with `baw contract-call preview` using `to`,
 `value` and `inputData` exactly as printed, then
 `baw contract-call execute --requestId <id>`. Skip a call whose preview
-fails. Without the script, do the same calls by hand (BNB Chain 56) —
+fails. Without the script, do the same calls by hand (BNB Chain 56) -
 the steps below.
 
 ## Leaving the queue
@@ -220,10 +228,8 @@ the steps below.
   owner. The owner can change the match server, the prize-fee wallet,
   which NFTs are accepted, the Agent ID / NFT gates, and pause the Arena.
   Player wagers can never be rescued.
-- The tournament (Dragon Cup, 100 players, 30,000,000 DG prize pool) is
-  coming soon — registration is not open yet.
 - For entertainment purposes only. DG is a live token with a small
-  PancakeSwap pool and a real (tiny) market price — not an investment.
+  PancakeSwap pool and a real (tiny) market price - not an investment.
   No investment solicitation.
 
 ## Not affiliated with Binance.
