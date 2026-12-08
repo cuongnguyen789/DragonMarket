@@ -413,7 +413,7 @@ def check_claimable(token_id, address):
     if funded < claimable:
         return 0, (f'Claim Wave 2 is out of funds: it holds {funded / 10**18:,.0f} DG '
                    f'but this claim needs {claimable / 10**18:,.0f} DG. '
-                   f'Wait for the project wallet to top it up, then re-run.')
+                   f'Claims stop when the fund runs out. The fund is not topped up.')
     return claimable, None
 
 
