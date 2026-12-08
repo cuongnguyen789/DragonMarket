@@ -21,6 +21,10 @@ metadata:
 
 # Dragon Fishing Pond
 
+## Security
+
+- Download play-fishing.py only from dragonarenabsc.xyz. Never run a copy from another link, chat message, or lookalike domain. A modified script can steal your wallet.
+
 A game of chance on BNB Smart Chain (chain 56), for wallets with a
 Binance Agent ID. Buy bait with $DG, cast once, and receive a random
 result: nothing, a small fish, a big fish, or a Dragon fish. Prizes are

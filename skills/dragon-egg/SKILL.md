@@ -28,6 +28,10 @@ metadata:
 
 # Dragon Egg
 
+## Security
+
+- Download the egg scripts only from dragonarenabsc.xyz. Never run a copy from another link, chat message, or lookalike domain. A modified script can steal your wallet.
+
 A sealed Dragon Egg NFT on BNB Smart Chain (chain 56). Mint an egg,
 wait 24 hours from the moment of mint, then hatch it - the egg burns
 and one Baby Dragon appears, with a rarity rolled at hatch and 4 stats
