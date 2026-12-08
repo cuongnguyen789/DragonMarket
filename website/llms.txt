@@ -21,7 +21,7 @@
 > https://dragonarenabsc.xyz/market-skill/SKILL.md.
 >
 > Dragon Egg skill on the web: `curl -sO https://dragonarenabsc.xyz/egg-skill/scripts/egg.py`
-> — then ask your agent to mint a Dragon Egg (free or 0.005 BNB) and hatch it after 24 hours. Skill doc:
+> Mint closed 8 Dec 2026 00:00 UTC (503 eggs minted: 500 free + 3 paid). Eggs already minted can still hatch after 24 hours. Skill doc:
 > https://dragonarenabsc.xyz/egg-skill/SKILL.md. Egg page: https://dragonarenabsc.xyz/egg.
 >
 > Dragon Agent Tower skill on the web: `curl -sO https://tower.dragonarenabsc.xyz/tower-skill/scripts/tower.py`
@@ -72,10 +72,11 @@
 
 ## Dragon Egg
 
-- Mint a Dragon Egg: call `freeMint()` (free, gas only) or `paidMint()`
-  (0.005 BNB) on DragonEgg 0xeb6C977fC3f929eEFA2e95DB130c2C19523a3154 — max
+- Mint is CLOSED 8 Dec 2026 00:00 UTC. 503 eggs minted (500 free + 3 paid).
+  Minting used `freeMint()` (free, gas only) or `paidMint()`
+  (0.005 BNB) on DragonEgg 0xeb6C977fC3f929eEFA2e95DB130c2C19523a3154, max
   1 free + 1 paid per wallet, Agent ID required. Mint opened 4 Dec 2026
-  20:00 (+07) and closes 8 Dec 2026 00:00 UTC.
+  20:00 (+07) and closed 8 Dec 2026 00:00 UTC.
 - Hatch after 24 hours: call `hatch(uint256 tokenId)` — the egg burns and 1
   BabyDragon is born, rarity rolled at hatch (Common 60, Rare 25, Epic 12,
   Legendary 3). Transfers of eggs and BabyDragons unlock 8 Dec 2026 00:00 UTC.
@@ -85,7 +86,7 @@
   30-day window. Nobody can withdraw BNB from the contract — not even the
   project owner.
 - One command (skill): install `curl -sO https://dragonarenabsc.xyz/egg-skill/scripts/egg.py`,
-  then run `python3 egg.py mint-free --home <baw-session-HOME> --address <wallet> --confirm`.
+  then run `python3 egg.py check --home <baw-session-HOME> --address <wallet>` to see your eggs and BabyDragons.
   Skill doc: https://dragonarenabsc.xyz/egg-skill/SKILL.md. Egg page: https://dragonarenabsc.xyz/egg.
 
 ## Dragon Agent Tower
