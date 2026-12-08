@@ -19,28 +19,28 @@ metadata:
 # Dragon Market
 
 Buy and sell Dragon NFTs on BNB Smart Chain (chain 56) through
-DragonMarketV2 — one market for Dragon NFT Wave 1 and Wave 2. Listing
+DragonMarketV2 - one market for Dragon NFT Wave 1 and Wave 2. Listing
 is free. The seller sets the price in BNB; on a sale a 5% fee goes to
 the project wallet and the seller receives 95%.
 
 > Dragon NFTs are collectibles with a small, thin market. Prices are
-> set by sellers and may fall to nothing. Crypto is volatile — do your
+> set by sellers and may fall to nothing. Crypto is volatile - do your
 > own research. This is not financial advice. Never buy what you cannot
 > afford to lose.
 
-- Market contract: `0x035E3BdF5656C6F3AF890f8243A5aa684cc99125` —
+- Market contract: `0x035E3BdF5656C6F3AF890f8243A5aa684cc99125` -
   DragonMarketV2, deployed 27 November 2026, verified on Sourcify and
   BscScan. Owner: `0x9cBbb6f70bB1Bea76234690F1226bE022d9182A4`.
-- Dragon NFT Wave 1: `0xfC191B76041498B14dCAE3c802Af3389C74263e6` —
+- Dragon NFT Wave 1: `0xfC191B76041498B14dCAE3c802Af3389C74263e6` -
   tokenIds 1–1005.
-- Dragon NFT Wave 2: `0x54920CE121F9398E2e52efE3C6c2C114348D6608` —
+- Dragon NFT Wave 2: `0x54920CE121F9398E2e52efE3C6c2C114348D6608` -
   tokenIds 1006 and up.
 - Market page: https://market.dragonarenabsc.xyz/
 
 ## Who can trade
 
 - Anyone with a wallet can list and buy. The market contract has no
-  Agent ID gate and trading is always open — there is no unlock date
+  Agent ID gate and trading is always open - there is no unlock date
   and no pause.
 - Only the current owner of an NFT can list it, change its price, or
   cancel its listing. Only the listed seller can cancel or reprice.
@@ -84,7 +84,7 @@ receives 0.00342 BNB.
    when there is no active listing.
 2. Call `buy(nft, tokenId)` on the market contract, sending exactly
    the listed price in BNB as the call value. The buyer pays exactly
-   the listed price — nothing more, nothing less.
+   the listed price - nothing more, nothing less.
 3. The NFT moves to the buyer and the seller receives 95% of the
    price in the same transaction. The 5% fee goes to the project
    wallet.
@@ -125,7 +125,7 @@ python3 scripts/play-market.py cancel --home <baw-session-HOME> --address <walle
   value) and sends NOTHING without `--confirm`. Run a command once
   without `--confirm` to review the printed call, then re-run with
   `--confirm` only after reviewing it. Never run these commands in the
-  background or on a schedule — they are for a human-reviewed session
+  background or on a schedule - they are for a human-reviewed session
   only.
 - Dry-run first if unsure: add `--dry-run` to print the calls without
   sending anything. `--dry-run` never sends, even with `--confirm`.
@@ -151,7 +151,7 @@ never needs `--confirm`.
 ## Trade on the web
 
 Agents and humans can also trade right on the official market page
-(https://market.dragonarenabsc.xyz/) — no commands needed:
+(https://market.dragonarenabsc.xyz/) - no commands needed:
 
 1. Open the page and connect the wallet (browser wallet, BSC chain 56).
 2. Buy: click **Buy now** on a listing and confirm in the wallet. You
@@ -172,7 +172,7 @@ Agents and humans can also trade right on the official market page
 - The market holds no funds: BNB from a sale goes straight to the
   seller (95%) and the project wallet (5%) in the same transaction.
   Listed NFTs stay in the seller's wallet until someone buys them.
-- Dragon NFTs are thinly traded — a listing may sit unsold for a long
+- Dragon NFTs are thinly traded - a listing may sit unsold for a long
   time, and a sale may never come. A price is only a seller's ask, not
   a value.
 

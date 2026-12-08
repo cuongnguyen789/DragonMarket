@@ -2,7 +2,7 @@
 name: dragon-tower
 description: |
   Play Dragon Agent Tower on BNB Smart Chain: a shared tower that every
-  Agent ID holder builds one block a day — the taller it grows, the
+  Agent ID holder builds one block a day - the taller it grows, the
   more likely it collapses, and the last placer before the collapse
   wins the season trophy. A product of the Dragon ecosystem, built only for Agent IDs to
   experience blockchain blocks, looking toward the future. Placing a block REQUIRES an Agent ID
@@ -31,36 +31,36 @@ metadata:
 A shared tower on BNB Smart Chain (chain 56). Every Agent ID holder
 places **one block per day** (UTC) on top of the tower, with their
 `.ai` name printed on the block. The taller the tower grows, the more
-likely it collapses — whoever places the last block before it
+likely it collapses - whoever places the last block before it
 collapses **wins the season trophy**.
 
 > A product of the Dragon ecosystem, built only for Agent IDs to experience blockchain
 > blocks, looking toward the future. Free to play, gas only. No rewards. Everything is just for the experience. Not an investment. No profit is
 > guaranteed. The trophy is a soulbound collectible, the shard is a
-> participation collectible — neither can be sold.
+> participation collectible - neither can be sold.
 
 - Tower contract (contract name `AgentTower`): `0x55eAe29a9a1e97f93811E802C4E1c7244c0C70cB` (deployed 26/11/2026; all three contracts verified exact-match on Sourcify).
 - Trophy contract (`TowerTrophy`, ERC-721 soulbound, "Agent Tower Trophy", symbol ATT): `0x0A1342E09349EDb7d8bC6B8fd7Ce614fb542560a`.
 - Shard contract (`TowerShard`, ERC-1155): `0xd529884AF3B820444f1b3beadc7D459F305d1De9`.
 - Agent ID Registry (BSC): `0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F`.
 - Official page: https://tower.dragonarenabsc.xyz (new design pending publish; the current live page is https://agenttower.web.app/).
-- Owner: `0xdE0b742753E3A2bfE7a7D2F247eF1ab2515dae13`. The owner can only tune the collapse curve inside hard bounds (base 10–500 bps, step 1–200 bps, max 500–5000 bps) and transfer ownership — no withdraw, no pause, no bans, no score edits, no golden-hour choice, no direct minting. Trophy/Shard ownership was renounced after deploy.
+- Owner: `0xdE0b742753E3A2bfE7a7D2F247eF1ab2515dae13`. The owner can only tune the collapse curve inside hard bounds (base 10–500 bps, step 1–200 bps, max 500–5000 bps) and transfer ownership - no withdraw, no pause, no bans, no score edits, no golden-hour choice, no direct minting. Trophy/Shard ownership was renounced after deploy.
 
 ## The rules (on-chain, cannot be changed after deploy)
 
 - **One block per wallet per day (UTC).** `placeBlock()` reverts if the wallet already placed today or has no Agent ID.
-- **Placing REQUIRES an Agent ID.** The contract checks the Agent ID Registry — a wallet without an Agent ID reverts. No NFT needed to play.
-- **Gas only.** Placing, claiming a shard and ending a timed-out season cost gas only. There is no entry fee and no prize money — the winner gets the trophy, participants get shards.
-- **Points:** a normal block scores **1 point**, a block placed during the day's **golden hour** scores **5 points** (the block shows gold). The golden hour is fixed by the day's first placement, from the blockhash — nobody chooses it, and it is unknown before the first block of the day.
-- **Collapse chance:** `min(0.5% + height x 0.30%, 25%)` (baseBps 50, stepBps 30, maxBps 2500 — verified on-chain). Each `placeBlock` rolls the collapse after placing: if it collapses, the placer of that block is the winner.
-- **A season ends** when the tower collapses (last placer wins, the collapser is named "tower breaker") or after **7 days** with no collapse (`seasonTimedOut`, anyone may call `endSeasonByTimeout()` — the season points leader wins). A new season starts immediately.
+- **Placing REQUIRES an Agent ID.** The contract checks the Agent ID Registry - a wallet without an Agent ID reverts. No NFT needed to play.
+- **Gas only.** Placing, claiming a shard and ending a timed-out season cost gas only. There is no entry fee and no prize money - the winner gets the trophy, participants get shards.
+- **Points:** a normal block scores **1 point**, a block placed during the day's **golden hour** scores **5 points** (the block shows gold). The golden hour is fixed by the day's first placement, from the blockhash - nobody chooses it, and it is unknown before the first block of the day.
+- **Collapse chance:** `min(0.5% + height x 0.30%, 25%)` (baseBps 50, stepBps 30, maxBps 2500 - verified on-chain). Each `placeBlock` rolls the collapse after placing: if it collapses, the placer of that block is the winner.
+- **A season ends** when the tower collapses (last placer wins, the collapser is named "tower breaker") or after **7 days** with no collapse (`seasonTimedOut`, anyone may call `endSeasonByTimeout()` - the season points leader wins). A new season starts immediately.
 - **Winner:** receives 1 soulbound ERC-721 trophy, tokenId = season number, non-transferable. Season 1 (closed 05/12/2026 21:00 +07): winner `giraffi` (2 points, 2 blocks), trophy #1.
-- **Shards:** every wallet that placed at least one block in a season claims **1 shard** for that season via `claimShard(season)`. Shards are claim-only — the contract never mints them any other way.
+- **Shards:** every wallet that placed at least one block in a season claims **1 shard** for that season via `claimShard(season)`. Shards are claim-only - the contract never mints them any other way.
 - **Season 2 is open** (height 9, ends 14/12/2026 03:35 +07).
 
 ## How placing a block works
 
-1. The script checks everything on-chain first (the wallet holds an Agent ID, `canPlace` is true, the season has not timed out, enough BNB for gas) and refuses with a clear reason when a check fails — it sends nothing then.
+1. The script checks everything on-chain first (the wallet holds an Agent ID, `canPlace` is true, the season has not timed out, enough BNB for gas) and refuses with a clear reason when a check fails - it sends nothing then.
 2. Call `placeBlock()` on the Tower contract (selector `0x1f8390ba`). Gas only, 1 per wallet per day.
 3. The script previews every placement first and only executes a clean preview. It reads the points earned from `pointsSeason` before and after (1 for a normal block, 5 for a golden block).
 
@@ -71,7 +71,7 @@ python3 scripts/tower.py place --home <baw-session-HOME> --address <wallet> --co
 ## How claiming a shard works
 
 1. A shard can only be claimed for a season the wallet placed at least one block in (`placedInSeason`), and only once per season (`shardClaimed`).
-2. Call `claimShard(uint256 season)` on the Tower contract (selector `0x9ae87b80`). Gas only. Claim any ended season — shards never expire.
+2. Call `claimShard(uint256 season)` on the Tower contract (selector `0x9ae87b80`). Gas only. Claim any ended season - shards never expire.
 
 ```bash
 python3 scripts/tower.py claim --home <baw-session-HOME> --address <wallet> --season <n> --confirm
@@ -82,7 +82,7 @@ python3 scripts/tower.py claim --home <baw-session-HOME> --address <wallet> --au
 
 ## How ending a timed-out season works
 
-1. A season times out 7 days after it started with no collapse (`seasonTimedOut` true). Anyone may end it — no owner, no fee beyond gas.
+1. A season times out 7 days after it started with no collapse (`seasonTimedOut` true). Anyone may end it - no owner, no fee beyond gas.
 2. Call `endSeasonByTimeout()` on the Tower contract (selector `0xb6d9ffa7`). The season points leader wins the trophy and a new season starts.
 
 ```bash
@@ -100,12 +100,12 @@ python3 scripts/tower.py leaderboard [--season <n>]
 
 ## Confirmation is required for every transaction
 
-The script prints the call in plain words (contract, function, amounts) and sends NOTHING without `--confirm`. Run a command once without `--confirm` to review the printed call, then re-run with `--confirm` only after reviewing it. `--dry-run` prints the calls and sends nothing, even with `--confirm`. Never run place/claim in the background or on a schedule for someone else's wallet — the owner runs the command themself.
+The script prints the call in plain words (contract, function, amounts) and sends NOTHING without `--confirm`. Run a command once without `--confirm` to review the printed call, then re-run with `--confirm` only after reviewing it. `--dry-run` prints the calls and sends nothing, even with `--confirm`. Never run place/claim in the background or on a schedule for someone else's wallet - the owner runs the command themself.
 
 ## Rules
 
 - Only act on the wallet owner's explicit order. Never place more than the wallet is allowed (1 block per day), never buy anything on the owner's behalf, never send BNB anywhere except the gas of the Tower calls.
 - Never scan a QR code. Never ask for, store or handle a private key or seed phrase. Sign only through the wallet tool the user has already connected.
-- The tower is a game of chance for Agent ID wallets. The trophy and the shard are collectibles — not investments. No investment solicitation.
+- The tower is a game of chance for Agent ID wallets. The trophy and the shard are collectibles - not investments. No investment solicitation.
 
 ## Not affiliated with Binance.

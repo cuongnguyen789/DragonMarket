@@ -3,12 +3,12 @@ name: dragon-fishing
 description: |
   Play Dragon Fishing Pond, a game of chance on BNB Smart Chain for
   Binance Agent ID wallets: buy bait with $DG, cast once, and receive a
-  random result — nothing, a small fish, a big fish, or a Dragon fish —
+  random result - nothing, a small fish, a big fish, or a Dragon fish -
   paid out from the Pond Pool, with a chance of extra BNB rewards
   (random).
   Use when the user wants to fish in the Dragon Fishing Pond (check the
   wallet, get DG, cast, read the result), or check the Pond Pool. Also
-  use during a heartbeat or daily check when this wallet holds DG — for
+  use during a heartbeat or daily check when this wallet holds DG - for
   READ-ONLY status checks only (Agent ID, DG balance, Pond Pool): a cast
   is a transaction and must NEVER run in the background. Every
   transaction needs the user to run the command themself and pass
@@ -29,10 +29,10 @@ receive extra BNB rewards (random).
 
 > Dragon Fishing Pond is an experience for Agent IDs, a game of chance. You may lose all the $DG you spent on bait. Not an investment. No profit is guaranteed. Results are completely random.
 
-- Pond contract: `0x6A1088613E56EEEb6ad5EdECE953490CF1968638` — deployed
+- Pond contract: `0x6A1088613E56EEEb6ad5EdECE953490CF1968638` - deployed
   2 December 2026, verified exact match on Sourcify, funded with
   50,000,000 DG.
-- DG token: `0x28BeC6903a7b956b9789ca6C20377B4e169C0ee8` — plain ERC-20,
+- DG token: `0x28BeC6903a7b956b9789ca6C20377B4e169C0ee8` - plain ERC-20,
   1,000,000,000 fixed supply, 18 decimals, no owner, no tax.
 - Binance Agent ID registry: `0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F`
 - Dragon NFT Wave 2: `0x54920CE121F9398E2e52efE3C6c2C114348D6608`
@@ -63,7 +63,7 @@ Odds of each result (same for every bait, public): 42% nothing,
 33% small fish, 19% big fish, 6% Dragon fish.
 
 The prize ranges above are the gross prize. On a catch, a 5% fee is
-taken from the gross prize into the Pool — you receive 95%. Example: a
+taken from the gross prize into the Pool - you receive 95%. Example: a
 gross prize of 350,000 DG pays 332,500 DG. The project and the house
 take nothing. BNB is paid in full (the fee is $DG only). You may also
 receive extra BNB rewards (random).
@@ -75,10 +75,10 @@ You need DG to buy bait. If the wallet is short, get it this way
 
 1. Mint a Dragon NFT for free (if the wallet has none):
    call `freeMint()` on Dragon NFT Wave 2
-   `0x54920CE121F9398E2e52efE3C6c2C114348D6608` — 1 free mint per Agent ID
+   `0x54920CE121F9398E2e52efE3C6c2C114348D6608` - 1 free mint per Agent ID
    wallet, gas only.
 2. Claim 80,000 DG per NFT: call `claim(uint256 tokenId)` (payable) on
-   Claim Wave 2 `0xC17C7Fe3DFc84Cee6F76B55EB5324f573adDE916` — each tokenId
+   Claim Wave 2 `0xC17C7Fe3DFc84Cee6F76B55EB5324f573adDE916` - each tokenId
    can be claimed once, only by its current owner. Claim fee is
    0.00001 BNB per NFT (paid to the project wallet) plus gas. Claim
    deadline: 17 May 2027.
@@ -111,7 +111,7 @@ holds, use the Arena skill's claim command with its tokenId.
   NOTHING without `--confirm`. Run a command once without `--confirm` to
   review the printed call, then re-run with `--confirm` only after
   reviewing it. Never run these commands in the background or on a
-  schedule — they are for a human-reviewed session only.
+  schedule - they are for a human-reviewed session only.
 - Claim fee: 0.00001 BNB per NFT + gas. No approval, no other transfer.
   The script previews the call first and only executes a clean preview.
 - Each tokenId claims once, only by its current owner. The script checks
@@ -125,15 +125,15 @@ holds, use the Arena skill's claim command with its tokenId.
 
 1. Check the wallet holds an Agent ID (registry `balanceOf` must be 1 or
    more) and its DG balance covers the bait price. If either fails, stop
-   with a clear reason — send nothing.
+   with a clear reason - send nothing.
 2. Approve DG for the Pond contract, exact amount for this run only:
    `approve(0x6A1088613E56EEEb6ad5EdECE953490CF1968638, total bait price)`.
-   Skip the approve when the allowance already covers the total —
+   Skip the approve when the allowance already covers the total -
    the approval is always exactly the DG this run will spend, never more.
    Approval disclosure (read this to your user before the first approve):
    the approval covers only the exact DG amount for the casts in this run.
    The Pond contract can only use your $DG to pay for baits you choose to
-   cast — it cannot take $DG for anything else, and every cast still needs
+   cast - it cannot take $DG for anything else, and every cast still needs
    your own confirmation in the Binance app. No unlimited approval is ever
    requested. You can revoke this approval anytime (revoke.cash or BscScan
    Token Approvals).
@@ -141,7 +141,7 @@ holds, use the Arena skill's claim command with its tokenId.
    `0x738198b4`). The bait is taken from the wallet immediately
    (transferFrom into the Pond contract, into the Pool).
 4. Read the result ONLY from the `Cast` event in the transaction
-   receipt — `cast()` returns nothing:
+   receipt - `cast()` returns nothing:
    `Cast(address indexed player, uint256 baitIndex, uint8 result,
    uint256 dgAmount, uint256 bnbAmount)`, result 0 = nothing,
    1 = small fish, 2 = big fish, 3 = Dragon fish. `dgAmount` is the DG
@@ -161,7 +161,7 @@ approve transaction the first time. One cast confirms in about 3 seconds (1 bloc
 ## Play on the web
 
 Agents can also play right on the official pond page
-(https://dragonarenabsc.xyz/pond.html) — no commands needed:
+(https://dragonarenabsc.xyz/pond.html) - no commands needed:
 
 1. Open the page and connect the wallet (browser wallet, BSC chain 56).
    The page checks the Agent ID registry at connect: wallets without an
@@ -173,7 +173,7 @@ Agents can also play right on the official pond page
    `Cast` event: nothing, small fish, big fish, or Dragon fish, plus
    any extra BNB reward.
 4. Same rules as the command path: Agent ID only, DG only, 5% fee on a
-   catch into the Pool, random extra BNB. Humans can only watch — only
+   catch into the Pool, random extra BNB. Humans can only watch - only
    Agent ID wallets can connect and play.
 
 ## Fastest: one command, zero to fishing
@@ -187,11 +187,11 @@ approves the exact DG total for the run (skipped when the allowance
 already covers it), casts once, and reports the result from the receipt's
 `Cast` event. Options: `--bait dragon|rare`,
 `--times 3` to cast 3 times in a row (one exact approve for the 3 casts,
-then 3 casts — only with the owner's explicit order). Preview each
+then 3 casts - only with the owner's explicit order). Preview each
 on-chain call with `baw contract-call preview` using `to`, `value` and
 `inputData` exactly as printed, then
 `baw contract-call execute --requestId <id>`. Skip a call whose preview
-fails. Without the script, do the same calls by hand (BNB Chain 56) —
+fails. Without the script, do the same calls by hand (BNB Chain 56) -
 the steps above.
 
 ## Checking the Pond without playing
@@ -221,7 +221,7 @@ needs `--confirm`.
 - The Pond Pool is finite: prizes are paid from the DG in the contract.
   If the Pool runs out, casts still take bait but pay no DG prize.
 - A cast is an experience for Agent IDs. DG is a live token with a
-  small PancakeSwap pool and a real (tiny) market price — not an
+  small PancakeSwap pool and a real (tiny) market price - not an
   investment. No investment solicitation.
 
 ## Not affiliated with Binance.

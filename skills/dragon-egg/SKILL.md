@@ -3,16 +3,16 @@ name: dragon-egg
 description: |
   Hatch Dragon Eggs on BNB Smart Chain: mint a sealed Dragon Egg (500
   free + 500 paid at 0.005 BNB, max 1 free + 1 paid per wallet, mint
-  opens 04/12/2026 20:00 +07, closes 08/12/2026 00:00 UTC) — minting REQUIRES a Binance Agent ID
+  opens 04/12/2026 20:00 +07, closes 08/12/2026 00:00 UTC) - minting REQUIRES a Binance Agent ID
   (the contract reverts "No Agent ID" without one, same as the Dragon
-  Wave 2 mint and the Arena) — wait 24 hours from mint, then hatch it
-  — the egg burns and reveals one Baby Dragon with a rarity rolled at
+  Wave 2 mint and the Arena) - wait 24 hours from mint, then hatch it
+  - the egg burns and reveals one Baby Dragon with a rarity rolled at
   hatch (Common 60 / Rare 25 / Epic 12 / Legendary 3) and 4 on-chain
   stats. Hatching is automatic: whoever mints, 24h later the egg
   hatches (the owner's agent hatches it with this skill, or the house
   watcher hatches house eggs). After mint closes, Baby Dragon holders
   self-claim their share of the sale proceeds and top-ups, by rarity
-  (Common 1 / Rare 2.4 / Epic 5 / Legendary 20) — claims open
+  (Common 1 / Rare 2.4 / Epic 5 / Legendary 20) - claims open
   08/12/2026 00:00 UTC, each share expires if not claimed within 30
   days.
   Use when the user wants to mint or hatch a Dragon Egg, check their
@@ -28,22 +28,22 @@ metadata:
 # Dragon Egg
 
 A sealed Dragon Egg NFT on BNB Smart Chain (chain 56). Mint an egg,
-wait 24 hours from the moment of mint, then hatch it — the egg burns
+wait 24 hours from the moment of mint, then hatch it - the egg burns
 and one Baby Dragon appears, with a rarity rolled at hatch and 4 stats
 stored on-chain.
 
 > Hatching is a game of chance. Rarity is rolled at hatch (Common 60 /
-> Rare 25 / Epic 12 / Legendary 3) — nobody knows what is inside an egg
+> Rare 25 / Epic 12 / Legendary 3) - nobody knows what is inside an egg
 > before it hatches, not even the holder. Not an investment. No profit
 > is guaranteed. Results are completely random.
 
-- DragonEgg contract (v2): `0xeb6C977fC3f929eEFA2e95DB130c2C19523a3154` (deployed 04/12/2026 17:58 +07; the v1 contracts were abandoned before any mint — see `deployed-egg-v1.json` in the contracts folder).
+- DragonEgg contract (v2): `0xeb6C977fC3f929eEFA2e95DB130c2C19523a3154` (deployed 04/12/2026 17:58 +07; the v1 contracts were abandoned before any mint - see `deployed-egg-v1.json` in the contracts folder).
 - BabyDragon contract (v2): `0xFeF0fBeb7C815Fc5C735FBFFb09B9789172bc138`.
 - Metadata base: `https://dragon-egg.surge.sh/egg-meta/` (`sealed.json` for
   unhatched eggs, `baby/<rarity>/<tokenId>.json` for Baby Dragons).
 - Official page: https://dragonarenabsc.xyz/egg.
 - **Status: v2 contracts ARE deployed.** Do not use the v1
-  addresses — those contracts are abandoned.
+  addresses - those contracts are abandoned.
 
 ## The rules (on-chain, cannot be changed after deploy)
 
@@ -54,13 +54,13 @@ stored on-chain.
   of sending a preview that would revert.
 - **Mint closes 08/12/2026 00:00 UTC.** After that, minting reverts for
   everyone, including the project. Eggs never minted by then are gone
-  forever — only the minted eggs exist.
+  forever - only the minted eggs exist.
 - **Transfers locked until 08/12/2026 00:00 UTC.** Before that, an egg
   cannot be sold or transferred. From 08/12, eggs and Baby Dragons
   trade normally.
 - **Hatch only after 24h from mint** (`hatchTimeOf + 24h`, counted from
   the exact mint time of that egg). Hatching burns the egg and mints 1
-  Baby Dragon for the hatcher. There is no deadline for hatching — an
+  Baby Dragon for the hatcher. There is no deadline for hatching - an
   unhatched egg can hatch any time after its 24h.
 - **Rarity is rolled AT HATCH** from `blockhash(block.number - 1)` mixed
   with the hatcher, the tokenId and the time: Common 60 / Rare 25 /
@@ -70,7 +70,7 @@ stored on-chain.
   Paid-mint proceeds (max 500 x 0.005 = **2.5 BNB**) plus any BNB the
   owner tops up later go into the DragonEgg contract and are shared by
   rarity: Common 1 / Rare 2.4 / Epic 5 / Legendary 20. Only Baby
-  Dragons can claim — an unhatched egg cannot be counted (its rarity
+  Dragons can claim - an unhatched egg cannot be counted (its rarity
   is unknown until it hatches). A dragon hatched from a free egg
   claims exactly like one hatched from a paid egg: eligibility is by
   the dragon NFT, not the egg source. Claims open only after mint
@@ -79,21 +79,21 @@ stored on-chain.
   of becoming claimable (first round: claimable 08/12, deadline
   07/01/2027); expired shares return to the pot and are shared again
   together with the next top-up, by the same ratio. Each dragon can
-  claim many times — whenever new money comes in, it can claim the new
+  claim many times - whenever new money comes in, it can claim the new
   part. The claim right follows the dragon, not the wallet: after a
   transfer the new holder can only claim money that arrived after the
   transfer (a claimed share cannot be claimed again). **Only money in,
-  never out: the owner has NO withdraw function** — money leaves the
+  never out: the owner has NO withdraw function** - money leaves the
   contract only through holder claims. The owner can only top up
   (`depositBNB`, owner-only).
 - **Minting REQUIRES a Binance Agent ID.** The contract checks the
   Agent ID Registry on BSC (`0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F`)
-  in both `freeMint` and `paidMint` — a wallet without an Agent ID
+  in both `freeMint` and `paidMint` - a wallet without an Agent ID
   reverts with "No Agent ID". Same gate as the Dragon Wave 2 mint and
   the Arena. No NFT needed to mint. Hatching does NOT need an Agent ID
   check (the hatcher already had one when minting).
 - Before hatching, every egg shows the SAME sealed metadata
-  (`sealed.json` — one sealed-egg image, no rarity). After hatching the
+  (`sealed.json` - one sealed-egg image, no rarity). After hatching the
   egg is burned, so its sealed metadata is gone; the Baby Dragon shows
   its own image by rarity.
 - Baby Dragon stats: power base by rarity 10/15/20/30, +/-20%;
@@ -112,7 +112,7 @@ stored on-chain.
 3. The script checks everything on-chain first (mint still open, the
    wallet holds an Agent ID, supply left, this wallet has not minted
    that kind yet, enough BNB for a paid mint) and refuses with a clear
-   reason when a check fails — it sends nothing then. A wallet without
+   reason when a check fails - it sends nothing then. A wallet without
    an Agent ID is refused immediately ("this wallet has no Binance
    Agent ID"), instead of wasting a preview that would revert.
 
@@ -133,7 +133,7 @@ python3 scripts/egg.py mint-paid --home <baw-session-HOME> --address <wallet> --
    hatches by itself.
    - House eggs: the house watcher (runs every few minutes) sends the
      hatch transaction when an egg passes 24h.
-   - Everyone else's eggs: the owner's agent runs this skill — one
+   - Everyone else's eggs: the owner's agent runs this skill - one
      command hatches every ready egg:
 
 ```bash
@@ -155,7 +155,7 @@ python3 scripts/egg.py hatch --home <baw-session-HOME> --address <wallet> --toke
 
 1. Claims open **08/12/2026 00:00 UTC** (when mint closes). Before
    that, `claim` reverts with "Claims not open" and `pendingOf` returns
-   0 — hatching early does not enable claiming.
+   0 - hatching early does not enable claiming.
 2. Call `claim(uint256[] tokenIds)` on DragonEgg (selector `0x6ba4c138`).
    One transaction can claim several dragons at once (saves gas). Only
    the dragon's current owner can claim it, and only the share that has
@@ -164,7 +164,7 @@ python3 scripts/egg.py hatch --home <baw-session-HOME> --address <wallet> --toke
    transfer.
 3. Each share expires if not claimed within **30 days** of becoming
    claimable. After the deadline the share returns to the pot and is
-   shared again together with the next top-up, by the same ratio — so
+   shared again together with the next top-up, by the same ratio - so
    check `pendingOf` and claim in time.
 4. The owner may top up BNB at any time (`depositBNB`, owner-only).
    Every top-up grows every dragon's pending share, so a dragon that
@@ -178,7 +178,7 @@ python3 scripts/egg.py claim --home <baw-session-HOME> --address <wallet> --auto
 `--auto` claims every owned Baby Dragon that has something claimable.
 `check` also shows each dragon's claimable amount and the current
 claim-round deadline. Claiming is self-service: whoever wants the money
-calls claim themself — nobody sends it for them.
+calls claim themself - nobody sends it for them.
 
 ## Checking eggs and dragons (read-only, no confirmation needed)
 
@@ -199,7 +199,7 @@ and sends NOTHING without `--confirm`. Run a command once without
 `--confirm` to review the printed call, then re-run with `--confirm`
 only after reviewing it. `--dry-run` prints the calls and sends nothing,
 even with `--confirm`. Never run mint/hatch in the background or on a
-schedule for someone else's wallet — the owner runs the command
+schedule for someone else's wallet - the owner runs the command
 themself. The house watcher is the only scheduled hatcher, and it only
 hatches house eggs.
 
@@ -213,7 +213,7 @@ hatches house eggs.
   or seed phrase. Sign only through the wallet tool the user has
   already connected.
 - The egg is a game of chance for Agent ID wallets. A Baby Dragon is a
-  collectible with on-chain stats — not an investment. No investment
+  collectible with on-chain stats - not an investment. No investment
   solicitation.
 
 ## Not affiliated with Binance.
