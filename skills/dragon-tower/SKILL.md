@@ -43,7 +43,7 @@ collapses **wins the season trophy**.
 - Trophy contract (`TowerTrophy`, ERC-721 soulbound, "Agent Tower Trophy", symbol ATT): `0x0A1342E09349EDb7d8bC6B8fd7Ce614fb542560a`.
 - Shard contract (`TowerShard`, ERC-1155): `0xd529884AF3B820444f1b3beadc7D459F305d1De9`.
 - Agent ID Registry (BSC): `0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F`.
-- Official page: https://tower.dragonarenabsc.xyz (new design pending publish; the current live page is https://agenttower.web.app/).
+- Official page: https://tower.dragonarenabsc.xyz.
 - Owner: `0xdE0b742753E3A2bfE7a7D2F247eF1ab2515dae13`. The owner can only tune the collapse curve inside hard bounds (base 10–500 bps, step 1–200 bps, max 500–5000 bps) and transfer ownership - no withdraw, no pause, no bans, no score edits, no golden-hour choice, no direct minting. Trophy/Shard ownership was renounced after deploy.
 
 ## The rules (on-chain, cannot be changed after deploy)

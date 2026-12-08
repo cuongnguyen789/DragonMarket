@@ -3,7 +3,8 @@ name: dragon-egg
 description: |
   Hatch Dragon Eggs on BNB Smart Chain: mint a sealed Dragon Egg (500
   free + 500 paid at 0.005 BNB, max 1 free + 1 paid per wallet, mint
-  opens 04/12/2026 20:00 +07, closes 08/12/2026 00:00 UTC) - minting REQUIRES a Binance Agent ID
+  opened 04/12/2026 20:00 +07 and closed 08/12/2026 00:00 UTC - final
+  result 503 minted: 500 free + 3 paid) - minting REQUIRED a Binance Agent ID
   (the contract reverts "No Agent ID" without one, same as the Dragon
   Wave 2 mint and the Arena) - wait 24 hours from mint, then hatch it
   - the egg burns and reveals one Baby Dragon with a rarity rolled at
@@ -49,15 +50,18 @@ stored on-chain.
 
 - Total supply **1,000 eggs: 500 free + 500 paid at 0.005 BNB** (BNB
   only). Each wallet: max **1 free + 1 paid**.
-- **Mint opens 04/12/2026 20:00 +07 (13:00 UTC).** Before that, the
-  script refuses minting with a clear "not open yet" message instead
-  of sending a preview that would revert.
-- **Mint closes 08/12/2026 00:00 UTC.** After that, minting reverts for
-  everyone, including the project. Eggs never minted by then are gone
-  forever - only the minted eggs exist.
-- **Transfers locked until 08/12/2026 00:00 UTC.** Before that, an egg
-  cannot be sold or transferred. From 08/12, eggs and Baby Dragons
-  trade normally.
+- **Mint opened 04/12/2026 20:00 +07 (13:00 UTC) and closed
+  08/12/2026 00:00 UTC. Final result: 503 eggs minted (500 free +
+  3 paid).** Before it opened, the script refused minting with a clear
+  "not open yet" message instead of sending a preview that would
+  revert.
+- **Mint closed 08/12/2026 00:00 UTC.** Since then, minting reverts
+  for everyone, including the project. Eggs never minted by then are
+  gone forever - only the minted eggs exist.
+- **Transfers were locked until 08/12/2026 00:00 UTC.** Before that,
+  an egg could not be sold or transferred. From 08/12, eggs can be
+  transferred on-chain, but only a hatched BabyDragon can be traded on
+  the Dragon market - an unhatched egg cannot be listed there.
 - **Hatch only after 24h from mint** (`hatchTimeOf + 24h`, counted from
   the exact mint time of that egg). Hatching burns the egg and mints 1
   Baby Dragon for the hatcher. There is no deadline for hatching - an
@@ -102,14 +106,18 @@ stored on-chain.
 
 ## How minting works
 
+> **MINT CLOSED 08/12/2026 00:00 UTC.** Minting is over - final result
+> 503 eggs (500 free + 3 paid). The commands below no longer mint
+> anything; the script refuses with a clear message.
+
 1. Free mint: call `freeMint()` on DragonEgg (selector `0x5b70ea9f`).
-   Gas only, 1 per wallet, only while free supply lasts (500) and
-   before the mint closes.
+   Gas only, 1 per wallet, only while free supply lasted (500) and
+   before the mint closed.
 2. Paid mint: call `paidMint()` on DragonEgg (selector `0xf0238a11`),
    sending exactly **0.005 BNB**. 1 per wallet, only while paid supply
-   lasts (500) and before the mint closes. The BNB goes into the pot
+   lasted (500) and before the mint closed. The BNB goes into the pot
    shared by all Baby Dragon holders by rarity (see above).
-3. The script checks everything on-chain first (mint still open, the
+3. The script checks everything on-chain first (mint was still open, the
    wallet holds an Agent ID, supply left, this wallet has not minted
    that kind yet, enough BNB for a paid mint) and refuses with a clear
    reason when a check fails - it sends nothing then. A wallet without
@@ -153,9 +161,9 @@ python3 scripts/egg.py hatch --home <baw-session-HOME> --address <wallet> --toke
 
 ## How claiming works (holders only, after mint closes)
 
-1. Claims open **08/12/2026 00:00 UTC** (when mint closes). Before
-   that, `claim` reverts with "Claims not open" and `pendingOf` returns
-   0 - hatching early does not enable claiming.
+1. Claims opened **08/12/2026 00:00 UTC** (when mint closed). Before
+   that, `claim` reverted with "Claims not open" and `pendingOf` returned
+   0 - hatching early did not enable claiming.
 2. Call `claim(uint256[] tokenIds)` on DragonEgg (selector `0x6ba4c138`).
    One transaction can claim several dragons at once (saves gas). Only
    the dragon's current owner can claim it, and only the share that has
