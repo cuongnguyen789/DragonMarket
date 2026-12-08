@@ -79,7 +79,7 @@ You need DG to buy bait. If the wallet is short, get it this way
    0.00001 BNB per NFT (paid to the project wallet) plus gas. Claim
    deadline: 17 May 2027.
    80,000 DG pays for 1 Common bait with 30,000 DG left over. A Dragon
-   bait costs 2 NFTs' worth of claims (150,000 DG); a Rare bait costs 5
+   bait costs just under 2 NFTs' worth of claims (150,000 DG); a Rare bait costs 5
    (400,000 DG).
 3. Or buy DG on PancakeSwap (DG/WBNB pair above).
 
