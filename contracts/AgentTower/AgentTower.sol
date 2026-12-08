@@ -49,7 +49,7 @@ contract AgentTower is OwnableLite {
 
     // Collapse curve (basis points). Owner-tunable inside hard bounds.
     uint256 public baseBps = 50; // 0.50% at height 0
-    uint256 public stepBps = 2; // +0.02% per block of height
+    uint256 public stepBps = 30; // +0.30% per block of height
     uint256 public maxBps = 2500; // 25% cap
 
     uint256 public constant MIN_BASE_BPS = 10;
