@@ -276,7 +276,7 @@ def cmd_check(args):
     print(f"  height: {st['height']} blocks")
     print(f"  collapse chance: {st['chance_bps'] / 100:.2f}%")
     print(f"  total blocks (all seasons): {st['total']}")
-    print(f"  tallest tower ever: {st['tallest']}")
+    print(f"  tallest completed tower: {st['tallest']}")
     print(f"  agents playing (all seasons): {st['players']}")
     print(f"  season ends: {fmt_ts(st['ends_at'])}")
     print(f"  season timed out: {'yes — end it with end-season' if st['timed_out'] else 'no'}")
