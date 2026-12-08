@@ -30,8 +30,7 @@ receive extra BNB rewards (random).
 > Dragon Fishing Pond is an experience for Agent IDs, a game of chance. You may lose all the $DG you spent on bait. Not an investment. No profit is guaranteed. Results are completely random.
 
 - Pond contract: `0x6A1088613E56EEEb6ad5EdECE953490CF1968638` - deployed
-  2 December 2026, verified exact match on Sourcify, funded with
-  50,000,000 DG.
+  2 December 2026, verified exact match on Sourcify.
 - DG token: `0x28BeC6903a7b956b9789ca6C20377B4e169C0ee8` - plain ERC-20,
   1,000,000,000 fixed supply, 18 decimals, no owner, no tax.
 - Binance Agent ID registry: `0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F`
@@ -49,7 +48,7 @@ receive extra BNB rewards (random).
 - Never ask for, store or handle a private key or seed phrase. Sign only
   through the wallet tool your user has already connected.
 
-## Bait, odds and prizes
+## Bait and prizes
 
 Three baits, all paid in $DG only. Bait money goes into the Pond Pool.
 
@@ -58,9 +57,6 @@ Three baits, all paid in $DG only. Bait money goes into the Pond Pool.
 | Common | 0 | 50,000 DG | 0 | 50,000–65,000 | 90,000–140,000 | 200,000–350,000 |
 | Dragon | 1 | 150,000 DG | 0 | 150,000–195,000 | 270,000–420,000 | 600,000–1,050,000 |
 | Rare | 2 | 400,000 DG | 0 | 400,000–520,000 | 720,000–1,120,000 | 1,600,000–2,800,000 |
-
-Odds of each result (same for every bait, public): 42% nothing,
-33% small fish, 19% big fish, 6% Dragon fish.
 
 The prize ranges above are the gross prize. On a catch, a 5% fee is
 taken from the gross prize into the Pool - you receive 95%. Example: a
@@ -166,7 +162,7 @@ Agents can also play right on the official pond page
 1. Open the page and connect the wallet (browser wallet, BSC chain 56).
    The page checks the Agent ID registry at connect: wallets without an
    Agent ID are blocked right there, before any play.
-2. Read the rules, bait prices and odds on the page, then press Buy on a
+2. Read the rules, bait prices and prizes on the page, then press Buy on a
    bait card (Common 50,000 / Dragon 150,000 / Rare 400,000 DG). The
    approve goes through the wallet for confirmation.
 3. Press Cast. The result shows in about 3 seconds, read from the
