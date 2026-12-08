@@ -113,9 +113,8 @@ python3 play-arena.py mint-and-claim --home <baw-session-HOME> --address <wallet
   Claim Wave 2 is out of funds.
 - Claim Wave 2: `0xC17C7Fe3DFc84Cee6F76B55EB5324f573adDE916`.
   Claim deadline: 17 May 2027.
-- The contract holds a limited DG balance (33,280,000 DG on 8 Dec 2026 =
-  416 claims left); claims are first-come, first-served. If the contract
-  runs out, claims stop. The fund is not topped up.
+- The contract holds a limited DG balance; claims are first-come, first-served. If the contract
+  runs out, claims stop. The fund is not topped up. Check the live fund balance on the website.
 - Wave 1 NFTs (tokenId 1-1005) claim 100,000 DG each from Claim Wave 1
   `0x9327120b8777cD4aCB1d17e98119f56ffba4a429` (same 0.00001 BNB fee) -
   the `claim` command only handles Wave 2.
