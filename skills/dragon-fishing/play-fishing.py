@@ -139,7 +139,7 @@ def baw_call(home, from_addr, to, value_wei, data, label, confirm=False, summary
     print(f'[{label}] running baw preview...', flush=True)
     out, err = baw(home, 'contract-call', 'preview', '--binanceChainId', '56',
                    '--from', from_addr, '--to', to, '--value', str(value_wei),
-                   '--inputData', data, '--json')
+                   '--inputData', data, '--gasLimit', '200000', '--json')
     try:
         d = json.loads(out)
     except Exception:
@@ -338,20 +338,31 @@ def cmd_cast(home, address, bait, times=1, dry_run=False, confirm=False):
               '(after reviewing the call above).', flush=True)
         return 0
     for i in range(1, times + 1):
-        tx, err = baw_call(home, address, POND, 0, data_cast, f'cast {i}/{times}',
-                           confirm=confirm,
-                           summary=(f'cast {i}/{times} with {bait} bait '
-                                    f'({price_dg:,} DG into the Pool; result is random)'))
-        if err:
+        tx, err = None, None
+        for attempt in range(30):
+            tx, err = baw_call(home, address, POND, 0, data_cast, f'cast {i}/{times}',
+                               confirm=confirm,
+                               summary=(f'cast {i}/{times} with {bait} bait '
+                                        f'({price_dg:,} DG into the Pool; result is random)'))
+            if not err:
+                break
+            if 'PENDING_CONFIRMATION' in err or '351716' in err:
+                print(f'cast {i}/{times} blocked ({err[:80]}), waiting 60s and retrying '
+                      f'(attempt {attempt + 1}/30)...', flush=True)
+                time.sleep(60)
+                continue
             print(f'ABORT at cast {i}/{times}: {err}')
+            return 1
+        if err:
+            print(f'ABORT at cast {i}/{times} after 30 retries: {err}')
             return 1
         if not (tx and len(tx) == 66 and tx.startswith('0x')):
             tx = tx_hash_from_order(home, tx)
         ev = receipt_cast_event(tx, address) if tx else None
         if ev is None:
             print(f'cast {i}/{times} sent tx={tx} but the Cast event could not be '
-                  f'read from the receipt. Check the transaction on BscScan.', flush=True)
-            return 1
+                  f'read from the receipt. Continuing to next cast.', flush=True)
+            continue
         _, result, dg_amount, bnb_amount = ev
         name = RESULT_NAMES[result] if 0 <= result <= 3 else f'unknown({result})'
         line = (f'cast {i}/{times}: {name} | DG received: {dg_amount / 10**18:,.0f} '
