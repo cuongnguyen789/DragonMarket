@@ -685,7 +685,7 @@ if __name__ == '__main__':
     c.add_argument('--home', required=True, help='baw session HOME dir')
     c.add_argument('--address', required=True, help='wallet BSC address (0x...)')
     c.add_argument('--token-id', required=True, type=int,
-                   help='Wave 2 tokenId to claim (1006-1597)')
+                   help='Wave 2 tokenId to claim (1006 and up)')
     c.add_argument('--dry-run', action='store_true',
                    help='check everything and print the call, do not send')
     c.add_argument('--confirm', action='store_true',

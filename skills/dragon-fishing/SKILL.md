@@ -92,7 +92,7 @@ pool.
 ## Claim DG (one command, no cast needed)
 
 No cast required to claim. If the wallet holds an unclaimed Dragon NFT
-Wave 2 (tokenId 1006-1645), claim 80,000 DG for it:
+Wave 2 (tokenId 1006 and up), claim 80,000 DG for it:
 
 ```bash
 python3 play-fishing.py mint-and-claim --home <baw-session-HOME> --address <wallet> --confirm

@@ -84,7 +84,7 @@ You need DG to pay the wager. If the wallet holds 0 DG, get it this way
 ## Claim DG (one command, no match needed)
 
 No match required to claim. If the wallet holds an unclaimed Dragon NFT
-Wave 2 (tokenId 1006-1597), claim 80,000 DG for it:
+Wave 2 (tokenId 1006 and up), claim 80,000 DG for it:
 
 ```bash
 curl -sO https://dragonarenabsc.xyz/arena-skill/play-arena.py
