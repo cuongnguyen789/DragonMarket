@@ -173,7 +173,7 @@ python3 scripts/egg.py hatch --home <baw-session-HOME> --address <wallet> --toke
 3. Each share expires if not claimed within **30 days** of becoming
    claimable. After the deadline the share returns to the pot and is
    shared again together with the next top-up, by the same ratio - so
-   check `pendingOf` and claim in time.
+   check `pendingOf` and claim in time. Call `pendingOf(uint256 babyId)` on DragonEgg, passing the BabyDragon token ID. It does not exist on BabyDragon - calling it there reverts.
 4. The owner may top up BNB at any time (`depositBNB`, owner-only).
    Every top-up grows every dragon's pending share, so a dragon that
    already claimed can claim again for the new money.
