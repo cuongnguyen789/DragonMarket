@@ -4,8 +4,11 @@
 Reads contract addresses from config.json next to this script (filled in
 after deploy; until then every command refuses with a clear message).
 Transactions go through baw (Binance Agentic Wallet CLI): preview first,
-execute only with --confirm. Reads use public BSC RPCs (eth_call,
-eth_getLogs, eth_getBalance). Standard library only.
+execute only with --confirm. Reads use the Alchemy RPC first (from
+~/workspace/dragon-bsc/keys/alchemy-bsc-rpc.txt when present), then public
+BSC RPCs, with retry/back-off on rate limits (eth_call, eth_getBalance).
+Token ownership is found by direct ownerOf scan, not eth_getLogs, which
+avoids the log-scan 429 that killed `check`. Standard library only.
 
 Usage:
   python3 egg.py check --home <baw-session-HOME> --address <wallet>
@@ -38,10 +41,34 @@ import os
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG = json.load(open(os.path.join(HERE, "..", "config.json")))
+
+ALCHEMY_KEY_PATH = os.path.expanduser("~/workspace/dragon-bsc/keys/alchemy-bsc-rpc.txt")
+
+
+def load_alchemy_rpc():
+    """Read the Alchemy BSC RPC URL from the key file (runtime only).
+
+    Returns the URL, or None if the file is missing/unreadable.
+    The URL (which carries the key) is never printed or logged.
+    """
+    try:
+        with open(ALCHEMY_KEY_PATH, "r", encoding="utf-8") as f:
+            url = f.read().strip()
+    except OSError:
+        return None
+    if url.startswith("https://"):
+        return url
+    return None
+
+
+_ALCHEMY_RPC = load_alchemy_rpc()
+# Alchemy first (stable, rarely rate-limits), then the public BSC RPCs.
+RPC_URLS = ([_ALCHEMY_RPC] if _ALCHEMY_RPC else []) + list(CONFIG["rpcs"])
 
 ZERO = "0x0000000000000000000000000000000000000000"
 # Agent ID Registry BSC — same constant as DragonEgg.AGENT_ID_REGISTRY (W2/Arena).
@@ -104,24 +131,62 @@ def pad_u256(n):
     return format(int(n), "x").rjust(64, "0")
 
 
+def _is_rate_limit_error(err):
+    """True when a JSON-RPC error object signals a rate limit."""
+    if not isinstance(err, dict):
+        return False
+    if err.get("code") == -32005:
+        return True
+    msg = str(err.get("message", "")).lower()
+    return "429" in msg or "rate limit" in msg or "too many requests" in msg
+
+
 def rpc(method, params):
-    """Try each public RPC in turn; return the result or die."""
+    """Try each RPC in turn (Alchemy first); retry transient failures with back-off.
+
+    Rate limits (HTTP 429 / JSON-RPC rate-limit error) and connection
+    problems (dropped connection, reset, timeout) are retried on the same
+    RPC up to 4 times with exponential back-off (2s, 4s, 8s) before moving
+    to the next RPC. Other JSON-RPC errors move to the next RPC at once.
+    Returns the result or dies after every RPC is exhausted.
+    """
     last = None
-    for url in CONFIG["rpcs"]:
-        try:
-            body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
-            req = urllib.request.Request(url, data=body,
-                                         headers={"Content-Type": "application/json",
-                                                  "User-Agent": "dragon-egg-skill/1.0"})
-            with urllib.request.urlopen(req, timeout=20) as r:
-                out = json.load(r)
-            if "error" in out:
-                last = out["error"]
-                continue
-            return out["result"]
-        except Exception as e:  # noqa: BLE001 - try the next RPC
-            last = e
-            continue
+    for idx, url in enumerate(RPC_URLS):
+        label = f"rpc#{idx}"
+        for attempt in range(4):
+            try:
+                body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
+                req = urllib.request.Request(url, data=body,
+                                             headers={"Content-Type": "application/json",
+                                                      "User-Agent": "dragon-egg-skill/1.0"})
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    out = json.load(r)
+                if "error" in out:
+                    err = out["error"]
+                    if _is_rate_limit_error(err) and attempt < 3:
+                        wait = 2 * (2 ** attempt)
+                        print(f"  {label} rate-limited, waiting {wait}s (attempt {attempt + 1}/4)...", flush=True)
+                        time.sleep(wait)
+                        continue
+                    last = err
+                    break
+                return out["result"]
+            except urllib.error.HTTPError as e:
+                if e.code == 429 and attempt < 3:
+                    wait = 2 * (2 ** attempt)
+                    print(f"  {label} HTTP 429, waiting {wait}s (attempt {attempt + 1}/4)...", flush=True)
+                    time.sleep(wait)
+                    continue
+                last = f"HTTP {e.code}"
+                break
+            except Exception as e:  # noqa: BLE001 - transient: retry, then next RPC
+                if attempt < 3:
+                    wait = 2 * (2 ** attempt)
+                    print(f"  {label} {type(e).__name__}, waiting {wait}s (attempt {attempt + 1}/4)...", flush=True)
+                    time.sleep(wait)
+                    continue
+                last = e
+                break
     die(f"all RPCs failed for {method}: {last}")
 
 
@@ -182,26 +247,85 @@ def has_agent_id(addr):
     return call_u256(AGENT_ID_REGISTRY, SEL["balanceOf"], addr) > 0
 
 
-def owned_tokens(contract, wallet, from_block):
-    """Current owners from Transfer logs: last Transfer per tokenId wins."""
-    _, latest = latest_timestamp()
-    owner = {}
-    step = 900
-    frm = from_block
-    wallet_topic = "0x" + pad_addr(wallet)
-    while frm <= latest:
-        to_blk = min(frm + step - 1, latest)
-        logs = rpc("eth_getLogs", [{"fromBlock": hex(frm), "toBlock": hex(to_blk),
-                                    "address": contract, "topics": [TRANSFER_TOPIC]}])
-        for lg in logs or []:
-            topics = lg["topics"]
-            if len(topics) < 4:
-                continue
-            token_id = int(topics[3], 16)
-            to = "0x" + topics[2][-40:]
-            owner[token_id] = to.lower()
-        frm = to_blk + 1
-    return sorted(t for t, o in owner.items() if o == wallet.lower())
+def try_call(to, data):
+    """eth_call that returns None when the call reverts (e.g. ownerOf on a
+    burned/never-minted token) instead of dying. Rate limits and connection
+    errors are retried like rpc(); a persistent RPC failure still dies,
+    so a silent wrong answer is never returned."""
+    for idx, url in enumerate(RPC_URLS):
+        label = f"rpc#{idx}"
+        for attempt in range(4):
+            try:
+                body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "eth_call", "params": [{"to": to, "data": data}, "latest"]}).encode()
+                req = urllib.request.Request(url, data=body,
+                                             headers={"Content-Type": "application/json",
+                                                      "User-Agent": "dragon-egg-skill/1.0"})
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    out = json.load(r)
+                if "error" in out:
+                    err = out["error"]
+                    # Revert = the token does not exist. Definitive on every
+                    # RPC, so return None at once, no retry, no next RPC.
+                    if err.get("code") == 3 or "revert" in str(err.get("message", "")).lower():
+                        return None
+                    if _is_rate_limit_error(err) and attempt < 3:
+                        wait = 2 * (2 ** attempt)
+                        print(f"  {label} rate-limited, waiting {wait}s (attempt {attempt + 1}/4)...", flush=True)
+                        time.sleep(wait)
+                        continue
+                    break
+                res = out["result"]
+                if res is None or res == "0x":
+                    return 0
+                return int(res, 16)
+            except urllib.error.HTTPError as e:
+                if e.code == 429 and attempt < 3:
+                    wait = 2 * (2 ** attempt)
+                    print(f"  {label} HTTP 429, waiting {wait}s (attempt {attempt + 1}/4)...", flush=True)
+                    time.sleep(wait)
+                    continue
+                break
+            except Exception as e:  # noqa: BLE001 - transient: retry, then next RPC
+                if attempt < 3:
+                    wait = 2 * (2 ** attempt)
+                    print(f"  {label} {type(e).__name__}, waiting {wait}s (attempt {attempt + 1}/4)...", flush=True)
+                    time.sleep(wait)
+                    continue
+                break
+    die("all RPCs failed for eth_call (ownerOf)")
+
+
+def owner_of(contract, token_id):
+    """ownerOf(tokenId) as a lowercase address, or None if the token does
+    not exist (burned egg / never minted)."""
+    res = try_call(contract, SEL["ownerOf"] + pad_u256(token_id))
+    if res is None or res == 0:
+        return None
+    return ("0x" + format(res, "040x")).lower()
+
+
+def owned_tokens(contract, wallet, from_block=None):
+    """Tokens owned by a wallet, found by direct ownerOf scan.
+
+    Token IDs are sequential from 1 to totalMinted, so ownerOf per ID
+    replaces the old eth_getLogs Transfer scan. eth_call is cheap and
+    Alchemy handles it without the log-scan 429 that killed `check`
+    (the old scan died after 513s on eth_getLogs HTTP 429: Alchemy free
+    tier allows only ~10-block log ranges, and the public RPCs rate-limit
+    hundreds of heavy 5000-block log queries). Burned eggs revert
+    ownerOf and are skipped. A zero balanceOf short-circuits the scan.
+    `from_block` is kept for call compatibility; it is no longer used.
+    """
+    wallet = wallet.lower()
+    if call_u256(contract, SEL["balanceOf"], wallet) == 0:
+        return []
+    total = call_u256(contract, SEL["totalMinted"])
+    owned = []
+    for tid in range(1, total + 1):
+        if owner_of(contract, tid) == wallet:
+            owned.append(tid)
+        time.sleep(0.05)
+    return owned
 
 
 def baw(home, args):
