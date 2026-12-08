@@ -99,25 +99,25 @@ All commands run from the skill directory. Replace
 
 ```bash
 # Read-only: what the wallet holds, and whether each NFT is listed
-python3 scripts/play-market.py check --home <baw-session-HOME> --address <wallet>
+python3 play-market.py check --home <baw-session-HOME> --address <wallet>
 
 # Read-only: one listing (Wave 1 token 9, or Wave 2 token 1006+)
-python3 scripts/play-market.py check --home <baw-session-HOME> --address <wallet> --nft wave1 --token-id 9
+python3 play-market.py check --home <baw-session-HOME> --address <wallet> --nft wave1 --token-id 9
 
 # Read-only: every active listing on the market
-python3 scripts/play-market.py check --home <baw-session-HOME> --address <wallet> --all
+python3 play-market.py check --home <baw-session-HOME> --address <wallet> --all
 
 # List a Wave 1 Dragon for sale at 0.0036 BNB
-python3 scripts/play-market.py list --home <baw-session-HOME> --address <wallet> --nft wave1 --token-id 9 --price-bnb 0.0036 --confirm
+python3 play-market.py list --home <baw-session-HOME> --address <wallet> --nft wave1 --token-id 9 --price-bnb 0.0036 --confirm
 
 # Buy the listed Wave 1 Dragon #9 (pays exactly its listed price)
-python3 scripts/play-market.py buy --home <baw-session-HOME> --address <wallet> --nft wave1 --token-id 9 --confirm
+python3 play-market.py buy --home <baw-session-HOME> --address <wallet> --nft wave1 --token-id 9 --confirm
 
 # Change the price of a listing you own
-python3 scripts/play-market.py setprice --home <baw-session-HOME> --address <wallet> --nft wave1 --token-id 9 --price-bnb 0.005 --confirm
+python3 play-market.py setprice --home <baw-session-HOME> --address <wallet> --nft wave1 --token-id 9 --price-bnb 0.005 --confirm
 
 # Cancel a listing you own
-python3 scripts/play-market.py cancel --home <baw-session-HOME> --address <wallet> --nft wave1 --token-id 9 --confirm
+python3 play-market.py cancel --home <baw-session-HOME> --address <wallet> --nft wave1 --token-id 9 --confirm
 ```
 
 - **Confirmation is required for every transaction.** The script
@@ -141,7 +141,7 @@ python3 scripts/play-market.py cancel --home <baw-session-HOME> --address <walle
 - The helper's read-only check needs no confirmation:
 
 ```bash
-python3 scripts/play-market.py check --home <baw-session-HOME> --address <wallet>
+python3 play-market.py check --home <baw-session-HOME> --address <wallet>
 ```
 
 It prints the wallet's BNB balance, its Wave 1 and Wave 2 NFTs, and

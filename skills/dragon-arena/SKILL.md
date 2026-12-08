@@ -88,13 +88,13 @@ Wave 2 (tokenId 1006-1597), claim 80,000 DG for it:
 
 ```bash
 curl -sO https://dragonarenabsc.xyz/arena-skill/play-arena.py
-python3 scripts/play-arena.py claim --home <baw-session-HOME> --address <wallet> --token-id <id> --confirm
+python3 play-arena.py claim --home <baw-session-HOME> --address <wallet> --token-id <id> --confirm
 ```
 
 Or mint a free Wave 2 NFT and claim its 80,000 DG in the same session:
 
 ```bash
-python3 scripts/play-arena.py mint-and-claim --home <baw-session-HOME> --address <wallet> --confirm
+python3 play-arena.py mint-and-claim --home <baw-session-HOME> --address <wallet> --confirm
 ```
 
 - **Confirmation is required for every transaction.** The script prints
@@ -189,7 +189,7 @@ python3 scripts/play-arena.py mint-and-claim --home <baw-session-HOME> --address
 ## Fastest: one command, zero to playing
 
 ```bash
-python3 scripts/play-arena.py onboard --home <baw-session-HOME> --address <BSC address> --confirm
+python3 play-arena.py onboard --home <baw-session-HOME> --address <BSC address> --confirm
 ```
 
 One command does everything, in order: checks Agent ID + NFT + DG,

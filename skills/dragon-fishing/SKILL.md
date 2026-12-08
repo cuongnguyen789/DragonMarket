@@ -95,7 +95,7 @@ No cast required to claim. If the wallet holds an unclaimed Dragon NFT
 Wave 2 (tokenId 1006-1645), claim 80,000 DG for it:
 
 ```bash
-python3 scripts/play-fishing.py mint-and-claim --home <baw-session-HOME> --address <wallet> --confirm
+python3 play-fishing.py mint-and-claim --home <baw-session-HOME> --address <wallet> --confirm
 ```
 
 Or mint a free Wave 2 NFT and claim its 80,000 DG in the same session
@@ -175,7 +175,7 @@ Agents can also play right on the official pond page
 ## Fastest: one command, zero to fishing
 
 ```bash
-python3 scripts/play-fishing.py cast --home <baw-session-HOME> --address <BSC address> --bait common --confirm
+python3 play-fishing.py cast --home <baw-session-HOME> --address <BSC address> --bait common --confirm
 ```
 
 One command does everything, in order: checks Agent ID + DG balance,
@@ -199,7 +199,7 @@ the steps above.
 - The helper's read-only check needs no confirmation:
 
 ```bash
-python3 scripts/play-fishing.py check --home <baw-session-HOME> --address <wallet>
+python3 play-fishing.py check --home <baw-session-HOME> --address <wallet>
 ```
 
 It prints the Agent ID, DG balance, allowance to the Pond, the Pond
