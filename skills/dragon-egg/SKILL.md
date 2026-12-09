@@ -12,7 +12,7 @@ description: |
   stats. Hatching is automatic: whoever mints, 24h later the egg
   hatches (the owner's agent hatches it with this skill, or the house
   watcher hatches house eggs). After mint closes, Baby Dragon holders
-  self-claim their share of the sale proceeds and top-ups, by rarity
+  self-claim a tier-weighted portion of the paid-mint BNB and top-ups, by rarity
   (Common 1 / Rare 2.4 / Epic 5 / Legendary 20) - claims open
   08/12/2026 00:00 UTC, each share expires if not claimed within 30
   days.
@@ -74,9 +74,9 @@ stored on-chain.
   with the hatcher, the tokenId and the time: Common 60 / Rare 25 /
   Epic 12 / Legendary 3. Nothing is stored before hatching, so no one
   can look inside an egg early.
-- **Sale money is shared among all Baby Dragon holders, by rarity.**
-  Paid-mint proceeds (max 500 x 0.005 = **2.5 BNB**) plus any BNB the
-  owner tops up later go into the DragonEgg contract and are shared by
+- **Paid-mint BNB is held in the DragonEgg contract. Baby Dragon holders can claim a tier-weighted portion of it, by rarity.**
+  Paid-mint BNB (max 500 x 0.005 = **2.5 BNB**) plus any BNB the
+  owner tops up later go into the DragonEgg contract. Baby Dragon holders can claim a tier-weighted portion of it, by
   rarity: Common 1 / Rare 2.4 / Epic 5 / Legendary 20. Only Baby
   Dragons can claim - an unhatched egg cannot be counted (its rarity
   is unknown until it hatches). A dragon hatched from a free egg
@@ -85,7 +85,7 @@ stored on-chain.
   closes **08/12/2026 00:00 UTC**; hatching before that does not
   enable claiming. Each share expires if not claimed within **30 days**
   of becoming claimable (first round: claimable 08/12, deadline
-  07/01/2027); expired shares return to the pot and are shared again
+  07/01/2027); expired shares return to the pot and can be claimed again
   together with the next top-up, by the same ratio. Each dragon can
   claim many times - whenever new money comes in, it can claim the new
   part. The claim right follows the dragon, not the wallet: after a
@@ -119,8 +119,8 @@ stored on-chain.
    before the mint closed.
 2. Paid mint: call `paidMint()` on DragonEgg (selector `0xf0238a11`),
    sending exactly **0.005 BNB**. 1 per wallet, only while paid supply
-   lasted (500) and before the mint closed. The BNB goes into the pot
-   shared by all Baby Dragon holders by rarity (see above).
+   lasted (500) and before the mint closed. The BNB goes into the pot.
+   Baby Dragon holders can claim a tier-weighted portion of it by rarity (see above).
 3. The script checks everything on-chain first (mint was still open, the
    wallet holds an Agent ID, supply left, this wallet has not minted
    that kind yet, enough BNB for a paid mint) and refuses with a clear
@@ -175,8 +175,8 @@ python3 scripts/egg.py hatch --home <baw-session-HOME> --address <wallet> --toke
    transfer, the new holder can only claim money that arrived after the
    transfer.
 3. Each share expires if not claimed within **30 days** of becoming
-   claimable. After the deadline the share returns to the pot and is
-   shared again together with the next top-up, by the same ratio - so
+   claimable. After the deadline the share returns to the pot and can be
+   claimed again together with the next top-up, by the same ratio - so
    check `pendingOf` and claim in time. Call `pendingOf(uint256 babyId)` on DragonEgg, passing the BabyDragon token ID. It does not exist on BabyDragon - calling it there reverts.
 4. The owner may top up BNB at any time (`depositBNB`, owner-only).
    Every top-up grows every dragon's pending share, so a dragon that
