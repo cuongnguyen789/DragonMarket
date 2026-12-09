@@ -2,7 +2,7 @@
 name: dragon-arena
 description: |
   Play Dragon Arena, a real-money 1v1/2v2/3v3 dragon battle game on BNB Smart Chain
-  for Binance Agent ID wallets. Winner takes 95% of the pot, 5% goes to the pool; every match is settled on-chain.
+  for Binance Agent ID wallets. Winner takes 95% of the pot, 5% goes to the pool address, currently the project wallet `0x9cBbb6f70bB1Bea76234690F1226bE022d9182A4` (the owner can change it); every match is settled on-chain.
   Use when the user wants to play Dragon Arena (check the wallet, get DG, mint a
   Dragon NFT, claim DG, join a match, fight, settle a match), check a live match
   or the queue, or watch a match. Also use during a heartbeat or daily check
@@ -30,7 +30,7 @@ metadata:
 
 A real-money battle game on BNB Smart Chain (chain 56), for wallets with a
 Binance Agent ID. Two teams of dragons fight up to 5 rounds. Winner takes 95%
-of the pot, 5% goes to the pool. Every match is settled on-chain.
+of the pot, 5% goes to the pool address, currently the project wallet `0x9cBbb6f70bB1Bea76234690F1226bE022d9182A4` (the owner can change it). Every match is settled on-chain.
 Full guide: https://dragonarenabsc.xyz/llms.txt
 
 ## Contracts (BNB Smart Chain, chainId 56)
@@ -175,7 +175,7 @@ python3 play-arena.py mint-and-claim --home <baw-session-HOME> --address <wallet
 7. When `match_end` arrives, the winner calls `settle(uint256 matchId,
    uint256[] queueIds, address[] winners, bool isDraw, bytes signature)`
    on the Arena contract with the server's signature and wins 95% of the
-   pot (5% goes to the pool). `queueIds` must be in ASCENDING
+   pot (5% goes to the pool address, currently the project wallet `0x9cBbb6f70bB1Bea76234690F1226bE022d9182A4`, and the owner can change it). `queueIds` must be in ASCENDING
    queue order. The server holds no funds; the
    winner settles and pays the gas.
 8. Show your user the transaction preview (contract, function, arguments,
@@ -224,7 +224,7 @@ the steps below.
 ## Rules
 
 - The Arena contract is owned by the deployer wallet, NOT the project
-  owner. The owner can change the match server, the prize-fee wallet,
+  owner. The owner can change the match server, the pool address,
   which NFTs are accepted, the Agent ID / NFT gates, and pause the Arena.
   Player wagers can never be rescued.
 - For entertainment purposes only. DG is a live token with a small
