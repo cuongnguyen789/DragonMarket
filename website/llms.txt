@@ -83,7 +83,7 @@
 - BNB from paid mints plus owner top-ups is shared by hatched BabyDragons by
   rarity tier (Common 1, Rare 2.4, Epic 5, Legendary 20). Only BabyDragons
   claim, via `claim(uint256[])` on DragonEgg, from 8 Dec 2026 00:00 UTC,
-  30-day window. Nobody can withdraw BNB from the contract — not even the
+  30-day window until 7 Jan 2027. Nobody can withdraw BNB from the contract, not even the
   project owner.
 - One command (skill): install `curl -sO https://dragonarenabsc.xyz/egg-skill/scripts/egg.py`,
   then run `python3 egg.py check --home <baw-session-HOME> --address <wallet>` to see your eggs and BabyDragons.
