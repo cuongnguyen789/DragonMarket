@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>End Mint — Dragon Wave 2</title>
+<title>End Mint. Dragon Wave 2</title>
 <style>
   body { font-family: -apple-system, Arial, sans-serif; background:#0d0d12; color:#f5f0e1; margin:0; padding:24px; text-align:center; }
   h1 { color:#f5b942; font-size:22px; }
@@ -16,7 +16,7 @@
 </style>
 </head>
 <body>
-<h1>🐉 Dragon Wave 2 — End Mint</h1>
+<h1>🐉 Dragon Wave 2. End Mint</h1>
 <p>Call <b>endMint()</b> on the Wave 2 contract to close minting and start the 3-day pool countdown.</p>
 <div class="box">
   <div>Contract:</div>
@@ -26,7 +26,7 @@
   <div style="margin-top:8px">Your wallet:</div>
   <div class="mono" id="wallet">Not connected</div>
   <div style="margin-top:8px">Mint ended:</div>
-  <div class="mono" id="ended">—</div>
+  <div class="mono" id="ended">NO. Mint still open</div>
 </div>
 <button id="connectBtn">1. Connect Wallet (A4 wallet)</button><br>
 <button id="endBtn" disabled>2. Call endMint()</button>
@@ -45,7 +45,7 @@ async function refresh(){
     const c = new ethers.Contract(ADDR, ABI, p);
     const ended = await c.mintEnded();
     const endTime = await c.wave2EndTime();
-    $("ended").textContent = ended ? ("YES — wave2EndTime: " + endTime.toString()) : "NO — mint still open";
+    $("ended").textContent = ended ? ("YES. Wave2EndTime: " + endTime.toString()) : "NO. Mint still open";
   } catch(e){ $("ended").textContent = "cannot read: " + e.message; }
 }
 $("connectBtn").onclick = async () => {
@@ -73,7 +73,7 @@ $("endBtn").onclick = async () => {
   try {
     setStatus("Sending endMint()… confirm in your wallet.");
     const tx = await contract.endMint();
-    setStatus("Tx sent: " + tx.hash + " — waiting for confirmation…");
+    setStatus("Tx sent: " + tx.hash + ". Waiting for confirmation…");
     await tx.wait();
     setStatus("✅ Done! Mint ended. Tx: " + tx.hash);
     refresh();
@@ -81,5 +81,6 @@ $("endBtn").onclick = async () => {
 };
 refresh();
 </script>
+<footer style="text-align:center;padding:24px 16px 32px;color:#c9a96a;font-size:13px;">DragonMarket runs on BNB Smart Chain (chain 56) · <a href="https://dragonarenabsc.xyz/" style="color:#d4af37;">Main site</a> · <a href="https://github.com/cuongnguyen789/DragonMarket" style="color:#d4af37;">GitHub</a></footer>
 </body>
 </html>

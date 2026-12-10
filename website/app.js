@@ -1,4 +1,4 @@
-// DRAGON (BSC) — static frontend, ethers v6, BNB Smart Chain (56).
+// DRAGON (BSC). Static frontend, ethers v6, BNB Smart Chain (56).
 // Works in "Coming soon" mode until CONFIG.DEPLOYED is true and the
 // contract addresses in config.js are filled in.
 
@@ -14,8 +14,8 @@ let readProvider = null;
 let rpcIdx = 0;
 let signer = null;
 let account = null;
-let totalMinted = 0; // wave 1 — minted count for the market scan (1..1005)
-let totalMinted2 = 0; // wave 2 — used by the mint panel + market scan (1006..1005+totalMinted2)
+let totalMinted = 0; // wave 1. Minted count for the market scan (1..1005)
+let totalMinted2 = 0; // wave 2. Used by the mint panel + market scan (1006..1005+totalMinted2)
 let mintEndTs = 0;
 let listingsCache = new Map();
 
@@ -44,7 +44,7 @@ function fmtDg(wei) {
     const s = ethers.formatUnits(wei, 18);
     const n = Number(s);
     return n.toLocaleString("en-US", { maximumFractionDigits: 0 });
-  } catch (e) { return "–"; }
+  } catch (e) { return "-"; }
 }
 
 /* ---------------- sparkles ---------------- */
@@ -166,10 +166,10 @@ async function loadStats() {
   if (!LIVE) {
     $("mintCount").textContent = "0 / 2,995";
     $("freeLeftLine").textContent = "Free left: " + CONFIG.WAVE2_FREE + " / " + CONFIG.WAVE2_FREE;
-    $("mintStateLine").textContent = "Mint not open yet — contracts deploying soon";
+    $("mintStateLine").textContent = "Mint not open yet. Contracts deploying soon";
     $("statMinted").textContent = "0 / 4,000";
     $("statMarket").textContent = "Coming soon";
-    $("heroStatus").textContent = "✦ Mint opens soon — connect your wallet to be ready.";
+    $("heroStatus").textContent = "✦ Mint opens soon. Connect your wallet to be ready.";
     $("mintFreeBtn").disabled = true;
     $("mintPaidBtn").disabled = true;
     $("claimBtn").disabled = true;
@@ -177,7 +177,7 @@ async function loadStats() {
   }
   try {
     // Wave 1: total minted (market) + market fee. MarketV2 has no
-    // tradingOpen() — trading is always open once deployed.
+    // tradingOpen(). Trading is always open once deployed.
     const [tm1, bps] = await withRpcFallback(async (p) => {
       const n = new ethers.Contract(CONFIG.NFT, NFT_ABI, p);
       const m = new ethers.Contract(CONFIG.MARKET, MKT_ABI, p);
@@ -185,7 +185,7 @@ async function loadStats() {
     });
     const open = true; // DragonMarketV2: always open
     totalMinted = Number(tm1);
-    // Wave 2: mint panel stats. No mintEnd on wave 2 (no time limit) —
+    // Wave 2: mint panel stats. No mintEnd on wave 2 (no time limit).
     // free/paid remaining are computed from the on-chain counters.
     const [tm2, fm2, ended2] = await withRpcFallback(async (p) => {
       const w = new ethers.Contract(CONFIG.NFT_WAVE2, NFT_WAVE2_ABI, p);
@@ -202,15 +202,15 @@ async function loadStats() {
     $("freeLeftLine").textContent = "Free left: " + Math.max(0, freeLeft2) + " / " + CONFIG.WAVE2_FREE;
     $("mintStateLine").textContent = ended2
       ? "Wave 2 mint ended"
-      : "Wave 2 live — no time limit, mint stays open until sold out";
+      : "Wave 2 live. No time limit, mint stays open until sold out";
     $("statMinted").textContent = (totalMinted + totalMinted2) + " / 4,000";
     $("statMarket").textContent = open ? "Open · " + feePct + "% fee" : "Not open yet";
     $("heroStatus").textContent = ended2
-      ? "✦ Wave 2 mint has ended — trade Dragons on the market below."
-      : "✦ Wave 2 LIVE — " + totalMinted2 + " / " + CONFIG.WAVE2_TOTAL.toLocaleString("en-US") + " minted · " + Math.max(0, freeLeft2) + " free left — mint now before they're gone.";
+      ? "✦ Wave 2 mint has ended. Trade Dragons on the market below."
+      : "✦ Wave 2 LIVE. " + totalMinted2 + " / " + CONFIG.WAVE2_TOTAL.toLocaleString("en-US") + " minted · " + Math.max(0, freeLeft2) + " free left. Mint now before they're gone.";
     await refreshMintButtons();
   } catch (e) {
-    $("mintStateLine").textContent = "Couldn't load mint info — try refreshing the page.";
+    $("mintStateLine").textContent = "Couldn't load mint info. Try refreshing the page.";
   }
 }
 
@@ -232,9 +232,9 @@ async function refreshMintButtons() {
       return;
     }
     freeBtn.disabled = freeLeft2 <= 0;
-    freeBtn.textContent = freeLeft2 <= 0 ? "Free sold out" : "Mint FREE — Agent ID";
+    freeBtn.textContent = freeLeft2 <= 0 ? "Free sold out" : "Mint FREE · Agent ID";
     paidBtn.disabled = totalLeft2 <= 0;
-    paidBtn.textContent = totalLeft2 <= 0 ? "Sold out" : "Mint — 0.001 BNB";
+    paidBtn.textContent = totalLeft2 <= 0 ? "Sold out" : "Mint · 0.001 BNB";
     if (account) {
       const [freeMine, paidMine, w1Mine] = await withRpcFallback(async (pp) => {
         const w = new ethers.Contract(CONFIG.NFT_WAVE2, NFT_WAVE2_ABI, pp);
@@ -256,11 +256,11 @@ async function refreshMintButtons() {
 
 async function loadListings() {
   const box = $("listings");
-  const grid = !!box; // market grid moved to the standalone market site — stats only when no grid
+  const grid = !!box; // market grid moved to the standalone market site. Stats only when no grid
   if (!LIVE) {
-    if (grid) box.innerHTML = '<div class="empty">Market opens when the contracts go live — check back soon.</div>';
-    $("statListed").textContent = "–";
-    $("statFloor").textContent = "–";
+    if (grid) box.innerHTML = '<div class="empty">Market opens when the contracts go live. Check back soon.</div>';
+    $("statListed").textContent = "-";
+    $("statFloor").textContent = "-";
     return;
   }
   if (grid) box.innerHTML = '<div class="empty">Loading listings…</div>';
@@ -268,7 +268,7 @@ async function loadListings() {
     if (totalMinted === 0) await loadStats();
     const mktIface = new ethers.Interface(MKT_ABI);
     // Unified market: scan Wave 1 (1..totalMinted) + Wave 2
-    // (1006..1005+totalMinted2 — minting is sequential).
+    // (1006..1005+totalMinted2. Minting is sequential).
     const items = [];
     for (let i = 1; i <= totalMinted; i++) items.push({ nft: CONFIG.NFT, tokenId: i });
     const end2 = 1005 + (totalMinted2 || 0);
@@ -289,7 +289,7 @@ async function loadListings() {
     });
     active.sort((a, b) => parseFloat(a.price) - parseFloat(b.price));
     $("statListed").textContent = active.length;
-    $("statFloor").textContent = active.length ? parseFloat(active[0].price).toString() : "–";
+    $("statFloor").textContent = active.length ? parseFloat(active[0].price).toString() : "-";
     if (!grid) return; // market grid moved to the standalone market site
     if (!active.length) { box.innerHTML = '<div class="empty">No Dragons listed for sale yet.</div>'; return; }
     box.innerHTML = "";
@@ -331,12 +331,12 @@ async function loadMyNfts() {
     return;
   }
   if (!LIVE) {
-    box.innerHTML = '<div class="empty">The Dragons are still being forged — your NFTs will show up here after mint opens.</div>';
+    box.innerHTML = '<div class="empty">The Dragons are still being forged. Your NFTs will show up here after mint opens.</div>';
     return;
   }
   box.innerHTML = '<div class="empty">Loading your Dragons…</div>';
   try {
-    if (totalMinted === 0) await loadStats(); // totals are only set by loadStats — avoid a false "no Dragons"
+    if (totalMinted === 0) await loadStats(); // totals are only set by loadStats. Avoid a false "no Dragons"
     // My Dragons: scan Wave 1 (1..totalMinted) + Wave 2 (1006..1005+totalMinted2).
     const nftIface = new ethers.Interface(NFT_ABI); // ownerOf signature is identical on both NFT contracts
     const items = [];
@@ -353,7 +353,7 @@ async function loadMyNfts() {
       } catch (e) { /* not minted yet */ }
     });
     if (!mine.length) {
-      box.innerHTML = '<div class="empty">This wallet doesn\'t hold any Dragons yet — mint one above!</div>';
+      box.innerHTML = '<div class="empty">This wallet doesn\'t hold any Dragons yet. Mint one above!</div>';
       return;
     }
     const grid = document.createElement("div");
@@ -404,7 +404,7 @@ async function loadMyNfts() {
 /* ---------------- claim + lock + token ---------------- */
 async function loadClaim() {
   if (!CLAIM_LIVE) {
-    $("claimNote").textContent = "Wave 1 claims are open — 100,000 $DG per Wave 1 Dragon (Wave 2: 80,000 $DG), fee 0.00001 BNB per claim.";
+    $("claimNote").textContent = "Wave 1 claims are open. 100,000 $DG per Wave 1 Dragon (Wave 2: 80,000 $DG), fee 0.00001 BNB per claim.";
     return;
   }
   try {
@@ -425,7 +425,7 @@ async function loadClaim() {
       if (BigInt(cb) > 0n) $("claimBtn").textContent = "Claim " + fmtDg(cb) + " $DG";
     }
   } catch (e) {
-    $("claimNote").textContent = "Couldn't load claim info — try refreshing the page.";
+    $("claimNote").textContent = "Couldn't load claim info. Try refreshing the page.";
   }
 }
 
@@ -442,7 +442,7 @@ async function loadClaimWave2() {
   }
   box.innerHTML = '<div class="empty">Loading your Wave 2 Dragons…</div>';
   try {
-    if (totalMinted2 === 0) await loadStats(); // totals are only set by loadStats — avoid a false "no Dragons"
+    if (totalMinted2 === 0) await loadStats(); // totals are only set by loadStats. Avoid a false "no Dragons"
     const [amt, fee, deadline] = await withRpcFallback(async (p) => {
       const c = new ethers.Contract(CONFIG.CLAIM_WAVE2, CLAIM_WAVE2_ABI, p);
       return [await c.AMOUNT_PER_NFT(), await c.CLAIM_FEE(), await c.CLAIM_DEADLINE()];
@@ -456,8 +456,8 @@ async function loadClaimWave2() {
       return await t.balanceOf(CONFIG.CLAIM_WAVE2);
     });
     if (claimDgBal === 0n) {
-      $("wave2ClaimNote").textContent = "Wave 2 claim contract is empty — no $DG left to claim right now.";
-      box.innerHTML = '<div class="empty">Wave 2 claim contract is empty — no $DG left to claim right now.</div>';
+      $("wave2ClaimNote").textContent = "Wave 2 claim contract is empty. No $DG left to claim right now.";
+      box.innerHTML = '<div class="empty">Wave 2 claim contract is empty. No $DG left to claim right now.</div>';
       return;
     }
     // Find user's Wave 2 NFTs by ownerOf over minted range (1006..1005+totalMinted2)
@@ -478,7 +478,7 @@ async function loadClaimWave2() {
       });
     }
     if (!mine.length) {
-      box.innerHTML = '<div class="empty">This wallet doesn\'t hold any Wave 2 Dragons yet — mint one above!</div>';
+      box.innerHTML = '<div class="empty">This wallet doesn\'t hold any Wave 2 Dragons yet. Mint one above!</div>';
       return;
     }
     // Check claimable per tokenId
@@ -514,7 +514,7 @@ async function loadClaimWave2() {
       b.addEventListener("click", () => claimWave2(Number(b.dataset.w2claim)));
     });
   } catch (e) {
-    box.innerHTML = '<div class="empty">Couldn\'t load Wave 2 claim info — try refreshing the page.</div>';
+    box.innerHTML = '<div class="empty">Couldn\'t load Wave 2 claim info. Try refreshing the page.</div>';
   }
 }
 
@@ -572,19 +572,19 @@ async function ensureSigner() {
 
 async function sendTx(label, fn) {
   try {
-    showStatus(label + " — waiting for confirmation in your wallet…");
+    showStatus(label + ". Waiting for confirmation in your wallet…");
     const tx = await fn();
-    showStatus(label + ' — sent, waiting for confirmation… <a href="' + explorerTx(tx.hash) + '" target="_blank" rel="noopener">view on explorer</a>');
+    showStatus(label + '. Sent, waiting for confirmation… <a href="' + explorerTx(tx.hash) + '" target="_blank" rel="noopener">view on explorer</a>');
     const rc = await tx.wait();
     if (rc.status === 1) {
-      showStatus(label + ' — successful ✅ <a href="' + explorerTx(tx.hash) + '" target="_blank" rel="noopener">view on explorer</a>', 8000);
+      showStatus(label + '. Successful ✅ <a href="' + explorerTx(tx.hash) + '" target="_blank" rel="noopener">view on explorer</a>', 8000);
     } else {
-      showStatus(label + " — transaction failed on-chain.", 6000);
+      showStatus(label + ". Transaction failed on-chain.", 6000);
     }
     await refreshAll();
   } catch (e) {
     const msg = (e && e.reason) || (e && e.message) || "unknown error";
-    showStatus(label + " — error: " + msg.slice(0, 160), 7000);
+    showStatus(label + ". Error: " + msg.slice(0, 160), 7000);
   }
 }
 
@@ -643,7 +643,7 @@ async function changePrice(tokenId, priceBnb) {
 }
 
 async function addDgToWallet() {
-  if (!TOKEN_LIVE) { showStatus("$DG is not deployed yet — check back after launch.", 4000); return; }
+  if (!TOKEN_LIVE) { showStatus("$DG is not deployed yet. Check back after launch.", 4000); return; }
   if (!window.ethereum) { showStatus("No wallet found.", 4000); return; }
   try {
     await window.ethereum.request({
@@ -654,7 +654,7 @@ async function addDgToWallet() {
 }
 
 async function connectWallet() {
-  if (typeof ethers === "undefined") { showStatus("Network library failed to load — check your connection and reload.", 5000); return; }
+  if (typeof ethers === "undefined") { showStatus("Network library failed to load. Check your connection and reload.", 5000); return; }
   if (!window.ethereum) { showStatus("No wallet found (MetaMask / Binance Wallet). Please install a wallet and reload the page.", 6000); return; }
   try {
     const bp = new ethers.BrowserProvider(window.ethereum);
@@ -686,8 +686,9 @@ async function refreshAll() {
 /* ---------------- live auto-refresh (30s): pool + claim balances ---------------- */
 // Mint numbers are already refreshed live by loadStats(); this adds the pool
 // reserves and claim-fund balances, which used to be static text only.
-// On any RPC/decode failure nothing is changed — the static numbers stay.
+// On any RPC/decode failure nothing is changed. The static numbers stay.
 const POOL_PAIR = "0xe6cf0841aa5e87bd98795f14b4bb20fe39040fd3";
+const POND = "0x6A1088613E56EEEb6ad5EdECE953490CF1968638";
 const LIVE_IFACE = new ethers.Interface([
   "function getReserves() view returns (uint112 reserve0, uint112 reserve1, uint32 blockTimestampLast)",
   "function balanceOf(address account) view returns (uint256)"
@@ -705,14 +706,17 @@ async function refreshLiveStats() {
     const res = await multicall([
       { target: POOL_PAIR, callData: LIVE_IFACE.encodeFunctionData("getReserves") },
       { target: CONFIG.TOKEN, callData: LIVE_IFACE.encodeFunctionData("balanceOf", [CONFIG.CLAIM_WAVE2]) },
-      { target: CONFIG.TOKEN, callData: LIVE_IFACE.encodeFunctionData("balanceOf", [CONFIG.CLAIM]) }
+      { target: CONFIG.TOKEN, callData: LIVE_IFACE.encodeFunctionData("balanceOf", [CONFIG.CLAIM]) },
+      { target: CONFIG.TOKEN, callData: LIVE_IFACE.encodeFunctionData("balanceOf", [POND]) }
     ]);
     const [r0, r1] = LIVE_IFACE.decodeFunctionResult("getReserves", res[0]);
     const balW2 = LIVE_IFACE.decodeFunctionResult("balanceOf", res[1])[0];
     const balW1 = LIVE_IFACE.decodeFunctionResult("balanceOf", res[2])[0];
+    const balPond = LIVE_IFACE.decodeFunctionResult("balanceOf", res[3])[0];
     const dg = fmtPoolDg(r0), bnb = fmtPoolBnb(r1);
     document.querySelectorAll(".livePoolDg").forEach((el) => { el.textContent = dg; });
     document.querySelectorAll(".livePoolBnb").forEach((el) => { el.textContent = bnb; });
+    document.querySelectorAll(".livePondPool").forEach((el) => { el.textContent = fmtPoolDg(balPond); });
     const claimsW2 = balW2 / (80000n * 10n ** 18n);
     const totalStr = fmtLiveInt(Number(ethers.formatUnits(balW1 + balW2, 18)));
     const w2Str = fmtLiveInt(Number(ethers.formatUnits(balW2, 18)));
@@ -774,7 +778,7 @@ if (window.ethereum) {
 }
 
 if (typeof ethers === "undefined") {
-  showStatus("Network library failed to load — the page works for browsing, but wallet features need a connection. Reload to retry.", 8000);
+  showStatus("Network library failed to load. The page works for browsing, but wallet features need a connection. Reload to retry.", 8000);
 } else {
   refreshAll();
   loadLock();

@@ -1,6 +1,6 @@
-/* DRAGON (BSC) — site config.
+/* DRAGON (BSC). Site config.
  * All contracts are deployed and verified on BSC (56). DEPLOYED = true:
- * the site is live — stats read on-chain and mint / buy / claim are enabled.
+ * the site is live. Stats read on-chain and mint / buy / claim are enabled.
  */
 const CONFIG = {
   // ---- chain ----
@@ -15,16 +15,16 @@ const CONFIG = {
   NFT_WAVE2: "0x54920CE121F9398E2e52efE3C6c2C114348D6608", // Wave 2. Deployed 27 Nov 2026, Sourcify exact_match
   TOKEN: "0x28BeC6903a7b956b9789ca6C20377B4e169C0ee8",
   CLAIM: "0x9327120b8777cD4aCB1d17e98119f56ffba4a429",
-  CLAIM_WAVE2: "0xC17C7Fe3DFc84Cee6F76B55EB5324f573adDE916", // Wave 2 claim (80,000 DG/NFT) — deployed 27 Nov 2026, Sourcify exact_match
+  CLAIM_WAVE2: "0xC17C7Fe3DFc84Cee6F76B55EB5324f573adDE916", // Wave 2 claim (80,000 DG/NFT). Deployed 27 Nov 2026, Sourcify exact_match
   LOCK: "0xb227BcdF7e4B7b3D6686D1bf00a23D0BC74BbA5a",
-  MARKET: "0x035E3BdF5656C6F3AF890f8243A5aa684cc99125", // DragonMarketV2 — ONE market for Wave 1 + Wave 2 (deployed 28 Nov 2026, Sourcify exact_match). Replaces Market V1 0xF45E54... (7 V1 listings stay on V1 until re-listed here).
-  ARENA: "0x763040B78FDCDa6607fa3f2cd60AD38cb48d2F04", // DragonArena — deployed 28 Nov 2026, Sourcify exact_match + BscScan verified
-  CUP: "0x114724f55a3BD4f4E1b36C8B3ad5D92B7B5744c6", // DragonCup — deployed 01 Dec 2026, Sourcify exact_match
-  CUP_MATCHES: "0x41c8ec44aa8bCeDECf0C7f6172Ac071B4b3EFaeb", // DragonCupMatches — bracket + results registry, deployed 01 Dec 2026, Sourcify exact_match
+  MARKET: "0x035E3BdF5656C6F3AF890f8243A5aa684cc99125", // DragonMarketV2. ONE market for Wave 1 + Wave 2 (deployed 28 Nov 2026, Sourcify exact_match). Replaces Market V1 0xF45E54... (7 V1 listings stay on V1 until re-listed here).
+  ARENA: "0x763040B78FDCDa6607fa3f2cd60AD38cb48d2F04", // DragonArena. Deployed 28 Nov 2026, Sourcify exact_match + BscScan verified
+  CUP: "0x114724f55a3BD4f4E1b36C8B3ad5D92B7B5744c6", // DragonCup. Deployed 01 Dec 2026, Sourcify exact_match
+  CUP_MATCHES: "0x41c8ec44aa8bCeDECf0C7f6172Ac071B4b3EFaeb", // DragonCupMatches. Bracket + results registry, deployed 01 Dec 2026, Sourcify exact_match
   ARENA_WS: "wss://dragon-arena-server.onrender.com", // matchmaking server (Render, live mode)
   ARENA_HTTP: "https://dragon-arena-server.onrender.com",
-  SERVER_WALLET: "0x339cDA35D34454509F931242b6A69cAd7731268F", // server wallet — signs match results only, holds no funds
-  PAIR: "0xe6cf0841aa5e87bd98795f14b4bb20fe39040fd3", // DG/BNB PancakeSwap V2 pair — LIVE since 17 Nov 2026 (opened 500,000 DG + 0.00085 BNB)
+  SERVER_WALLET: "0x339cDA35D34454509F931242b6A69cAd7731268F", // server wallet. Signs match results only, holds no funds
+  PAIR: "0xe6cf0841aa5e87bd98795f14b4bb20fe39040fd3", // DG/BNB PancakeSwap V2 pair (opened 500,000 DG + 0.00085 BNB)
   POOL_OPENED: "2026-11-17T13:50:00+07:00",
   OWNER: "0x9cBbb6f70bB1Bea76234690F1226bE022d9182A4",
   MULTICALL3: "0xcA11bde05977b3631167028862bE2a173976CA11",
@@ -172,7 +172,7 @@ const LOCK_ABI = [
 ];
 const MKT_ABI = [
   // DragonMarketV2 (unified market): every fn takes the NFT contract first.
-  // No tradingOpen() — trading is always open. No LISTING_FEE value (0).
+  // No tradingOpen(). Trading is always open. No LISTING_FEE value (0).
   "function getListing(address,uint256) view returns (address seller, uint256 price, bool active)",
   "function allowedNft(address) view returns (bool)",
   "function ROYALTY_BPS() view returns (uint256)",

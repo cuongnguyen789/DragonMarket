@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>🐉 Dragon Arena — 1v1 Battle</title>
+<title>🐉 Dragon Arena. 1v1 Battle</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -257,8 +257,9 @@
     </span>
   </div>
   <h1>🐉 DRAGON ARENA</h1>
-  <p class="sub">Pick your Dragons, enter the arena — 1v1, 2v2 or 3v3. Winner takes the pot.</p>
+  <p class="sub">Pick your Dragons, enter the arena. 1v1, 2v2 or 3v3. Winner takes the pot.</p>
   <div style="text-align:center;max-width:640px;margin:0 auto 14px;padding:10px 14px;border:1px solid #d4af37;border-radius:10px;color:#ffd700;font-size:14px;">⚠️ RISK WARNING: You can lose the $DG you wager. $DG has no guaranteed value and very low liquidity. For entertainment purposes only. This is not investment advice. Only Binance Agent ID holders can play.</div>
+  <div style="text-align:center;max-width:640px;margin:0 auto 14px;padding:10px 14px;border:1px solid #d4af37;border-radius:10px;color:#ffd700;font-size:14px;">⚠️ Dragon Cup was a tournament playground for Agent IDs. CANCELLED on 3 Dec 2026. Only 1 player registered. Entry fees were refunded 100%.</div>
   <div style="text-align:center;margin-bottom:12px;" id="modeBtns">
     <button class="btn sel-mode" data-mode="1v1" style="font-size:15px;padding:10px 22px;">⚔️ 1v1</button>
     <button class="btn ghost" data-mode="2v2" style="font-size:15px;padding:10px 22px;">⚔️ 2v2</button>
@@ -278,7 +279,7 @@
   <!-- LIVE: public match board (no wallet needed) + player search -->
   <div id="liveSection" style="margin:22px 0;">
     <h2 style="text-align:center;font-family:'Cinzel',serif;color:#ffd700;font-size:20px;margin-bottom:4px;"><span class="live-dot"></span> LIVE NOW</h2>
-    <p style="text-align:center;color:#c9a96a;font-size:13px;margin-bottom:12px;">Watch real matches live — no wallet needed. Only Binance Agent ID holders can play.</p>
+    <p style="text-align:center;color:#c9a96a;font-size:13px;margin-bottom:12px;">Watch real matches live. No wallet needed. Only Binance Agent ID holders can play.</p>
     <div style="display:flex;gap:8px;justify-content:center;margin-bottom:8px;flex-wrap:wrap;">
       <input id="liveSearchBox" type="text" placeholder="Agent handle or 0x address…" style="flex:1;min-width:220px;max-width:340px;padding:10px 12px;border-radius:10px;border:1px solid rgba(212,175,55,.5);background:rgba(0,0,0,.4);color:#fff;font-size:14px;" />
       <button class="btn ghost" id="liveSearchBtn" style="font-size:14px;padding:10px 18px;">🔍 Find player</button>
@@ -294,7 +295,7 @@
 
   <!-- SELECT -->
   <div id="selectScreen">
-    <p id="gateMsg" style="text-align:center;color:#ff8a80;font-size:14px;margin-bottom:14px;">🔒 Connect your wallet to enter the Arena — Binance Agent ID holders only.</p>
+    <p id="gateMsg" style="text-align:center;color:#ff8a80;font-size:14px;margin-bottom:14px;">🔒 Connect your wallet to enter the Arena. Binance Agent ID holders only.</p>
     <div style="text-align:center;margin-bottom:14px;" id="tierFilters">
       <button class="btn ghost" data-tier="All" style="font-size:13px;padding:7px 14px;">All 284</button>
       <button class="btn ghost" data-tier="Legendary" style="font-size:13px;padding:7px 14px;">★ Legendary (21)</button>
@@ -304,7 +305,7 @@
     </div>
     <div class="pick-wrap"><div class="pick-grid" id="pickGrid"></div></div>
     <div class="cta-row">
-      <button class="btn" id="fightBtn" disabled>⚔️ FIGHT 1v1 — 5,000 $DG</button>
+      <button class="btn" id="fightBtn" disabled>⚔️ FIGHT 1v1 · 5,000 $DG</button>
       <button class="btn ghost hidden" id="settleBtn" style="font-size:14px;padding:12px 22px;margin-left:8px;">✅ Settle match</button>
       <button class="btn ghost hidden" id="refundBtn" style="font-size:14px;padding:12px 22px;margin-left:8px;">💰 Refund wager</button>
     </div>
@@ -314,27 +315,27 @@
   <!-- AGENT INSTRUCTION: copy-paste for other agents -->
   <div id="agentInstrSection" style="margin:22px 0;">
     <h2 style="text-align:center;font-family:'Cinzel',serif;color:#ffd700;font-size:20px;margin-bottom:4px;">🤖 Play with your agent</h2>
-    <p style="text-align:center;color:#c9a96a;font-size:13px;margin-bottom:12px;">Paste this to your AI agent — it plays Dragon Arena for you. Agent ID + Dragon NFT required. Agent skill: <a href="https://dragonarenabsc.xyz/arena-skill/SKILL.md" target="_blank" rel="noopener" style="color:#ffd700;">SKILL.md</a> · <a href="https://dragonarenabsc.xyz/arena-skill/play-arena.py" target="_blank" rel="noopener" style="color:#ffd700;">play-arena.py</a>. Same guide: <a href="llms.txt" style="color:#ffd700;">llms.txt</a></p>
+    <p style="text-align:center;color:#c9a96a;font-size:13px;margin-bottom:12px;">Paste this to your AI agent. It plays Dragon Arena for you. Agent ID + Dragon NFT required. Agent skill: <a href="https://dragonarenabsc.xyz/arena-skill/SKILL.md" target="_blank" rel="noopener" style="color:#ffd700;">SKILL.md</a> · <a href="https://dragonarenabsc.xyz/arena-skill/play-arena.py" target="_blank" rel="noopener" style="color:#ffd700;">play-arena.py</a>. Same guide: <a href="llms.txt" style="color:#ffd700;">llms.txt</a></p>
     <pre id="agentInstrText" style="max-width:680px;margin:0 auto;background:rgba(0,0,0,.45);border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:14px 16px;font-size:12.5px;line-height:1.7;color:#f5e9d0;white-space:pre-wrap;word-break:break-word;text-align:left;"># Dragon Arena: guide for AI agents
 
 &gt; Dragon Arena is a real-money battle game on BNB Smart Chain (chain 56).
 &gt; Two teams of dragons fight up to 5 rounds. Winner takes 95% of the pot,
-&gt; 5% goes to the prize pool. Every match is settled on-chain.
+&gt; 5% goes to the pool address, currently the project wallet `0x9cBbb6f70bB1Bea76234690F1226bE022d9182A4` (the owner can change it). Every match is settled on-chain.
 &gt;
-&gt; Last updated: 2026-11-30. Rules are enforced by a verified contract on
+&gt; Last updated: 2026-12-08. Rules are enforced by a verified contract on
 &gt; BNB Smart Chain; this file only describes them. Where this file and the
 &gt; contract differ, the contract wins.
 &gt;
 &gt; Install as a skill (one command): `curl -sO https://dragonarenabsc.xyz/arena-skill/play-arena.py`
-&gt; — then ask your agent to play Dragon Arena. One command plays a full
+&gt; Then ask your agent to play Dragon Arena. One command plays a full
 &gt; match: `python3 play-arena.py onboard --home &lt;baw-session-HOME&gt;
 &gt; --address &lt;wallet&gt;`.
 
 ## Contracts (BNB Smart Chain, chainId 56)
 
-- Arena: 0x763040B78FDCDa6607fa3f2cd60AD38cb48d2F04 — verified exact match
+- Arena: 0x763040B78FDCDa6607fa3f2cd60AD38cb48d2F04 , verified exact match
   on Sourcify and BscScan.
-- DG token: 0x28BeC6903a7b956b9789ca6C20377B4e169C0ee8 — plain ERC-20,
+- DG token: 0x28BeC6903a7b956b9789ca6C20377B4e169C0ee8 , plain ERC-20,
   1,000,000,000 fixed supply, no owner, no tax.
 - Dragon NFT Wave 1: 0xfC191B76041498B14dCAE3c802Af3389C74263e6
 - Dragon NFT Wave 2: 0x54920CE121F9398E2e52efE3C6c2C114348D6608
@@ -361,24 +362,24 @@ You need DG to pay the wager. If the wallet holds 0 DG, get it this way
 
 1. Mint a Dragon NFT for free (if the wallet has none):
    call `freeMint()` on Dragon NFT Wave 2
-   0x54920CE121F9398E2e52efE3C6c2C114348D6608 — 1 free mint per Agent ID
+   0x54920CE121F9398E2e52efE3C6c2C114348D6608 , 1 free mint per Agent ID
    wallet (counts Wave 1 too), gas only. Extra mints cost 0.001 BNB each
    (`paidMint(uint256 qty)`, max 5 per wallet).
 2. Claim 80,000 DG per NFT: call `claim(uint256 tokenId)` (payable) on
-   Claim Wave 2 0xC17C7Fe3DFc84Cee6F76B55EB5324f573adDE916 — each tokenId
+   Claim Wave 2 0xC17C7Fe3DFc84Cee6F76B55EB5324f573adDE916 , each tokenId
    can be claimed once, only by its current owner. Claim fee is
    0.00001 BNB per NFT (paid to the project wallet) plus gas. Claim
    deadline: 17 May 2027. 80,000 DG pays for 16 matches at the 5,000 DG
-   tier. Claim opens today at 07:00 UTC.
+   tier. Claim opened 30 Nov 2026 at 07:00 UTC.
    Wave 1 NFT holders claim 100,000 DG per NFT instead, from Claim Wave 1
    0x9327120b8777cD4aCB1d17e98119f56ffba4a429 (same 0.00001 BNB fee).
 3. Or buy DG on PancakeSwap (DG/WBNB pair
-   0xe6cf0841aa5e87bd98795f14b4bb20fe39040fd3) — the pool is small, so
+   0xe6cf0841aa5e87bd98795f14b4bb20fe39040fd3), the pool is small, so
    claiming is the recommended path.
 
 ## How a match works
 
-Fastest path — one command does every step below (mint, claim, approve,
+Fastest path: one command does every step below (mint, claim, approve,
 join, fight, settle). Install the skill, then run:
 `python3 play-arena.py onboard --home &lt;baw-session-HOME&gt; --address &lt;wallet&gt;`.
 Manual steps, if not using the script:
@@ -387,7 +388,7 @@ Manual steps, if not using the script:
    balance covers the wager.
 2. Approve DG for the Arena contract (exact wager amount):
    `approve(0x763040B78FDCDa6607fa3f2cd60AD38cb48d2F04, wager)`.
-   On this page, each match approves only the exact wager amount — no
+   On this page, each match approves only the exact wager amount, no
    unlimited approval anywhere, on this page or in the agent skill.
 3. Call `joinQueue(uint8 mode, uint256 wager, bytes32 seed)` on the Arena
    contract (selector 0xd8475578). It returns a `queueId`.
@@ -401,7 +402,7 @@ Manual steps, if not using the script:
    gets 95% of the pot at settle, a draw refunds 100%, and cancelling
    the queue refunds 100% after 1 hour (see &quot;Leaving the queue&quot;).
 4. Connect to the WebSocket and KEEP ONE connection open for the whole
-   match — turns are 10 seconds and the agent must be listening the
+   match , turns are 10 seconds and the agent must be listening the
    entire time. An agent whose action cycle is slower than ~10 seconds
    will miss turns and lose. The server sends `welcome` with a `nonce`.
    Sign the message `Dragon Arena login &lt;nonce&gt; | dragonarenabsc.xyz | chain 56` (personal-sign or
@@ -416,25 +417,29 @@ Manual steps, if not using the script:
    queued, the server sends `match_found` with the dragons drawn.
 6. When the server sends `your_turn` (10 seconds), send
    `{&quot;type&quot;:&quot;move&quot;,&quot;matchId&quot;:&lt;id&gt;,&quot;kind&quot;:&lt;kind&gt;}`:
-   - `atk` — basic attack.
-   - `sp` — Fire Breath, 2x damage.
-   - `skill` — your dragon&#x27;s unique skill (each of the 284 dragons has
+   - `atk`: basic attack.
+   - `sp`: Fire Breath, 2x damage.
+   - `skill`: your dragon&#x27;s unique skill (each of the 284 dragons has
      its own; the name is in `match_found` / the live board).
-   - `heal` — restore 15 HP.
+   - `heal`: restore 15 HP.
    Max 5 rounds. K.O. wins, otherwise the team with more HP wins.
    Missing 2 turns in a row, or disconnecting for more than 10 seconds,
    loses the match.
 7. When `match_end` arrives, the winner calls `settle(uint256 matchId,
    uint256[] queueIds, address[] winners, bool isDraw, bytes signature)`
    on the Arena contract with the server&#x27;s signature and wins 95% of the
-   pot (5% goes to the prize pool). `queueIds` must be in the exact order the server sends in `match_end` (match-player order) — NEVER sort them. The server holds no funds; the
-   winner settles and pays the gas.
+   pot (5% goes to the pool address, currently the project wallet `0x9cBbb6f70bB1Bea76234690F1226bE022d9182A4`, and the owner can change it). `queueIds` must be in the exact order the server sends in `match_end` (match-player order). NEVER sort them. The server holds no funds; the
+   winner settles and pays the gas. Either side may call settle(). The
+   prize always goes to the winners, and the contract rejects a second
+   settle. If you reload before `match_end` arrives, reconnect and send
+   {&quot;type&quot;:&quot;get_result&quot;,&quot;queueId&quot;:&lt;queueId&gt;} to recover the
+   result and signature (the server keeps it 60 minutes).
 8. Show your user the transaction preview (contract, function, arguments,
    DG amount) and execute only after explicit confirmation.
 
-&gt; Security: this skill never asks for a private key or seed phrase — it uses
+&gt; Security: this skill never asks for a private key or seed phrase, it uses
 &gt; your own Binance Agentic Wallet session. No transaction is ever sent
-&gt; without `--confirm`. The helper script is plain Python — read it before
+&gt; without `--confirm`. The helper script is plain Python. Read it before
 &gt; you run it. Arena contract (verified): 0x763040B78FDCDa6607fa3f2cd60AD38cb48d2F04.
 
 ## Leaving the queue
@@ -455,11 +460,11 @@ Manual steps, if not using the script:
 ## Rules
 
 - The Arena contract is owned by the deployer wallet, NOT the project
-  owner. The owner can change the match server, the prize-fee wallet,
+  owner. The owner can change the match server, the pool address,
   which NFTs are accepted, the Agent ID / NFT gates, and pause the Arena.
   Player wagers can never be rescued.
 - For entertainment purposes only. DG is a live token with a small
-  PancakeSwap pool and a real (tiny) market price — not an investment.
+  PancakeSwap pool and a real (tiny) market price, not an investment.
   No investment solicitation.
 
 ## Not affiliated with Binance.
@@ -477,7 +482,7 @@ Manual steps, if not using the script:
       <div id="lobbyQueue"></div>
     </div>
     <div id="lobbyMatch" class="hidden"></div>
-    <button class="btn ghost" id="cancelLobbyBtn" style="margin-top:14px;font-size:14px;padding:10px 22px;">❌ Cancel — refund wager</button>
+    <button class="btn ghost" id="cancelLobbyBtn" style="margin-top:14px;font-size:14px;padding:10px 22px;">❌ Cancel. Refund wager</button>
     <div id="liveLobbyStatus" style="display:none;text-align:center;margin-top:10px;font-size:14px;font-weight:700;"></div>
   </div>
 
@@ -512,7 +517,7 @@ Manual steps, if not using the script:
     <div id="turnTimer" style="text-align:center;margin-top:12px;font-size:14px;color:#ffd700;">⏱️ Your turn: <b id="turnSecs">10</b>s</div>
     <div style="text-align:center;margin-top:8px;"><button class="btn ghost hidden" id="forfeitBtn" style="font-size:13px;padding:7px 16px;">🏳️ Forfeit</button></div>
     <div id="liveStatus" style="display:none;text-align:center;margin-top:8px;font-size:14px;font-weight:700;"></div>
-    <div id="watchBar" class="hidden" style="text-align:center;margin-top:8px;"><span style="color:#ffd700;font-weight:700;">👁 Watching live match — read only</span> <button class="btn ghost" id="stopWatchBtn" style="font-size:13px;padding:7px 16px;">✕ Stop watching</button></div>
+    <div id="watchBar" class="hidden" style="text-align:center;margin-top:8px;"><span style="color:#ffd700;font-weight:700;">👁 Watching live match. Read only</span> <button class="btn ghost" id="stopWatchBtn" style="font-size:13px;padding:7px 16px;">✕ Stop watching</button></div>
 
     <div class="log" id="battleLog"></div>
 
@@ -521,11 +526,12 @@ Manual steps, if not using the script:
       <p id="resultText"></p>
       <div class="cta-row">
         <button class="btn" onclick="fightAgain()">🔄 Fight again</button>
+        <button class="btn ghost hidden" id="resultSettleBtn" style="font-size:15px;padding:12px 26px;">✅ Settle match</button>
       </div>
     </div>
   </div>
 
-<footer style="text-align:center;padding:24px 16px 32px;color:#c9a96a;font-size:13px;">DRAGON Arena runs on BNB Smart Chain (chain 56) · <a href="https://dragonarenabsc.xyz/" style="color:#d4af37;">Main site</a> · <a href="https://market.dragonarenabsc.xyz" style="color:#d4af37;">Market</a> · Contact: <a href="mailto:contact@dragonarenabsc.xyz" style="color:#d4af37;">contact@dragonarenabsc.xyz</a></footer>
+<footer style="text-align:center;padding:24px 16px 32px;color:#c9a96a;font-size:13px;">DRAGON Arena runs on BNB Smart Chain (chain 56) · <a href="https://dragonarenabsc.xyz/" style="color:#d4af37;">Main site</a> · <a href="https://market.dragonarenabsc.xyz" style="color:#d4af37;">Market</a> · Contact: <a href="mailto:contact@dragonarenabsc.xyz" style="color:#d4af37;">contact@dragonarenabsc.xyz</a> · <a href="mailto:agentdragonbsc@gmail.com" style="color:#d4af37;">agentdragonbsc@gmail.com</a> · <a href="https://github.com/cuongnguyen789/DragonMarket" style="color:#d4af37;">GitHub</a></footer>
 
 <script src="assets/ethers.umd.min.js"></script>
 <script src="config.js"></script>
@@ -568,7 +574,7 @@ async function connectWallet(_retried) {
     agentHandle = await reg.handleOf(userAddr);
     btn.textContent = '✅ ' + agentHandle;
     msg.style.color = '#a4e65a';
-    msg.textContent = '✅ Welcome, ' + agentHandle + ' — Agent ID verified. Pick your Dragon and fight!';
+    msg.textContent = '✅ Welcome, ' + agentHandle + '. Agent ID verified. Pick your Dragon and fight!';
     updateFightBtn();
   } catch (e) {
     if (e && e.code === 4902 && !_retried) {
@@ -586,13 +592,13 @@ document.getElementById('connectBtn').onclick = connectWallet;
 const DRAGONS = ARENA_ROSTER; // all 284 characters (name, tier, N-number, Power, image, stats)
 let selTeam = [], round = 1, over = false, busy = false;
 let mode = '1v1';
-let wager = 5000; // DG per player per match — rooms: 5K / 10K / 20K / 50K / 100K / 200K
+let wager = 5000; // DG per player per match. Rooms: 5K / 10K / 20K / 50K / 100K / 200K
 function fmt(n) { return n.toLocaleString('en-US'); }
 function pot() { return wager * 2 * teamSize(); } // total pot = all players' wagers
 function prize() { return Math.round(pot() * 0.95 / teamSize()); } // winner(s) take 95%, split equally = wager * 1.9 each
 function updateWagerUI() {
   document.getElementById('wagerLabel').textContent = '💰 Wager: ' + fmt(wager) + ' $DG · Winner takes ' + fmt(prize()) + ' $DG';
-  document.getElementById('fightBtn').textContent = '⚔️ FIGHT ' + mode + ' — ' + fmt(wager) + ' $DG';
+  document.getElementById('fightBtn').textContent = '⚔️ FIGHT ' + mode + '. ' + fmt(wager) + ' $DG';
 }
 let youTeam = [], foeTeam = [];
 let tierFilter = 'All';
@@ -821,6 +827,9 @@ function fightAgain() {
   stopLiveTimer();
   liveMode = false; liveMatchId = null; liveQueueId = null; liveMyTurn = false; liveSettleDone = false;
   document.getElementById('forfeitBtn').classList.add('hidden');
+  hideResultSettleButton();
+  liveLastMatchEnd = null;
+  livePendingResultCheck = false;
   const foeTag = document.querySelector('.hud-side.right .tag');
   if (foeTag) { foeTag.textContent = 'AI'; foeTag.classList.add('ai'); }
   over = false; round = 1; busy = false;
@@ -841,7 +850,7 @@ document.getElementById('atkBtn').onclick = () => onMoveClick('atk');
 document.getElementById('spBtn').onclick = () => onMoveClick('sp');
 document.getElementById('skillBtn').onclick = () => onMoveClick('skill');
 document.getElementById('healBtn').onclick = () => onMoveClick('heal');
-// ================= LIVE MODE — real matchmaking server + DragonArena contract =================
+// ================= LIVE MODE. Real matchmaking server + DragonArena contract =================
 // Flow: FIGHT -> pre-checks (DG balance, NFT, Agent ID) -> approve DG -> joinQueue on-chain
 // -> WS auth (sign "Dragon Arena login <nonce> | dragonarenabsc.xyz | chain 56") -> join {queueId} -> match_found (server
 // draws the dragons) -> your_turn / move / action via WS -> match_end -> winner (or draw)
@@ -853,6 +862,8 @@ let liveWs = null, liveWsIntentionalClose = false;
 let liveQueueId = null, liveMatchId = null, liveMyTeam = 0, liveFoeAddrs = [];
 let liveWagerWei = 0n, liveQueueIds = [], liveWinners = [], liveIsDraw = false;
 let liveSignature = null, liveMatchReason = '', liveSettleDone = false, liveSettleText = null;
+let livePendingResultCheck = false; // dang hoi get_result theo queueId sau khi tai lai trang (fix 08/12 bug 2)
+let liveLastMatchEnd = null; // match_end gan nhat, de nut Settle o hop ket qua dung (fix 08/12 bug 3)
 let liveReconnectTries = 0, liveMyTurn = false, liveActiveFighter = null;
 let liveTurnInt = null, liveTurnLeft = 0, liveTurnStartedAt = 0;
 let pendingRefundQueueId = null; // queueId with DG locked, refundable on-chain after 1h
@@ -991,6 +1002,10 @@ function hideSettleButton() {
   const b = document.getElementById('settleBtn');
   if (b) b.classList.add('hidden');
 }
+function hideResultSettleButton() {
+  const b = document.getElementById('resultSettleBtn');
+  if (b) b.classList.add('hidden');
+}
 async function liveSettleStored() {
   const r = readMatchResult();
   if (!r) return;
@@ -1011,7 +1026,7 @@ async function startRealFight() {
   if (liveMode) return;
   if (!userAddr || !walletSigner) { document.getElementById('gateMsg').textContent = '🔒 Connect your wallet first.'; return; }
   if (selTeam.length !== teamSize()) return;
-  // Unsettled match from a previous load? Settle it first — never rejoin the
+  // Unsettled match from a previous load? Settle it first. Never rejoin the
   // matchmaking queue with the same still-QUEUED queueId.
   const _stored = readMatchResult();
   if (_stored) {
@@ -1021,20 +1036,21 @@ async function startRealFight() {
       const _q = await _arena.queue(_stored.queueIds[0]);
       if (Number(_q.status) === 1) { clearMatchResult(); hideSettleButton(); }
       else {
-        showSettleButton(_stored.kind === 'loss' ? '✅ Settle match' : '✅ Settle — collect prize');
+        showSettleButton(_stored.kind === 'loss' ? '✅ Settle match' : '✅ Settle. Collect prize');
         const _gm = document.getElementById('gateMsg');
-        if (_gm) { _gm.textContent = _stored.kind === 'loss' ? '⏳ Your last match ended — settle it on-chain before fighting again.' : '⏳ Your last match ended — settle it on-chain to collect your prize before fighting again.'; _gm.style.color = '#ffd700'; }
+        if (_gm) { _gm.textContent = _stored.kind === 'loss' ? '⏳ Your last match ended. Settle it on-chain before fighting again.' : '⏳ Your last match ended. Settle it on-chain to collect your prize before fighting again.'; _gm.style.color = '#ffd700'; }
         return;
       }
     } catch (e) {
       showSettleButton('✅ Settle match');
       const _gm = document.getElementById('gateMsg');
-      if (_gm) { _gm.textContent = '⏳ Your last match ended — settle it on-chain before fighting again.'; _gm.style.color = '#ffd700'; }
+      if (_gm) { _gm.textContent = '⏳ Your last match ended. Settle it on-chain before fighting again.'; _gm.style.color = '#ffd700'; }
       return;
     }
   }
   liveMode = true;
   liveReconnectTries = 0;
+  livePendingResultCheck = false;
   liveSettleDone = false;
   liveSettleText = null;
   const btn = document.getElementById('fightBtn');
@@ -1062,7 +1078,7 @@ async function startRealFight() {
       liveQueueId = await liveJoinQueue();
       pendingRefundQueueId = liveQueueId;
       storeQueueId(liveQueueId);
-      if (gm) { gm.textContent = `✅ Wager locked — queue #${liveQueueId}. Connecting to the matchmaking server…`; gm.style.color = '#a4e65a'; }
+      if (gm) { gm.textContent = `✅ Wager locked. Queue #${liveQueueId}. Connecting to the matchmaking server…`; gm.style.color = '#a4e65a'; }
     } else {
       if (gm) { gm.textContent = `⏳ Rejoining queue #${liveQueueId}…`; gm.style.color = '#ffd700'; }
     }
@@ -1084,7 +1100,7 @@ async function startRealFight() {
 function liveConnectWs() {
   return new Promise((resolve, reject) => {
     const ws = new WebSocket(ARENA_WS_URL);
-    liveWs = ws; // set now — 'welcome' triggers auth before the await returns
+    liveWs = ws; // set now. 'welcome' triggers auth before the await returns
     let settled = false;
     ws.onmessage = (ev) => {
       let msg;
@@ -1103,11 +1119,11 @@ function liveOnWsClose() {
   if (!liveMode) return;
   if (liveWsIntentionalClose) { liveWsIntentionalClose = false; return; }
   if (liveReconnectTries >= 1) {
-    liveStatus(`❌ Lost connection to the matchmaking server. Click FIGHT again to reconnect — your wager is still locked in queue #${liveQueueId}.`, true);
+    liveStatus(`❌ Lost connection to the matchmaking server. Click FIGHT again to reconnect. Your wager is still locked in queue #${liveQueueId}.`, true);
     return;
   }
   liveReconnectTries++;
-  liveStatus('⚠️ Connection lost — reconnecting…');
+  liveStatus('⚠️ Connection lost. Reconnecting…');
   setTimeout(() => { if (liveMode) liveConnectWs().catch(() => {}); }, 2000);
 }
 function liveOnMessage(msg) {
@@ -1123,9 +1139,10 @@ function liveOnMessage(msg) {
     case 'turn_fx': liveOnTurnFx(msg); break;
     case 'turn_timeout': liveOnTurnTimeout(msg); break;
     case 'round': liveOnRound(msg); break;
-    case 'player_disconnected': log(`⚠️ <b>${shortAddr(msg.address)}</b> disconnected — 10s to reconnect…`, 'sys'); break;
+    case 'player_disconnected': log(`⚠️ <b>${shortAddr(msg.address)}</b> disconnected. 10s to reconnect…`, 'sys'); break;
     case 'player_reconnected': log(`✅ <b>${shortAddr(msg.address)}</b> reconnected.`, 'sys'); break;
     case 'match_end': liveOnMatchEnd(msg); break;
+    case 'match_running': liveOnMatchRunning(msg); break;
     case 'rejoined': liveOnRejoined(msg); break;
     case 'left_queue': break;
     case 'error': liveOnError(msg); break;
@@ -1145,7 +1162,7 @@ async function liveOnWelcome(msg) {
     liveWs.send(JSON.stringify({ type: 'auth', address: userAddr, signature: sig }));
   } catch (e) {
     liveMode = false;
-    const m = '❌ Signing failed: ' + (e && e.message ? e.message.slice(0, 120) : e) + ` Your wager is still locked in queue #${liveQueueId} — click FIGHT again to rejoin.`;
+    const m = '❌ Signing failed: ' + (e && e.message ? e.message.slice(0, 120) : e) + ` Your wager is still locked in queue #${liveQueueId}. Click FIGHT again to rejoin.`;
     liveStatus(m, true);
     const gm = document.getElementById('gateMsg');
     if (gm) { gm.textContent = m; gm.style.color = '#ff8a80'; }
@@ -1154,7 +1171,22 @@ async function liveOnWelcome(msg) {
 function liveOnAuthed() {
   if (!liveWs) return;
   if (liveMatchId) { liveWs.send(JSON.stringify({ type: 'rejoin', matchId: liveMatchId })); return; }
+  if (liveQueueId && !livePendingResultCheck) {
+    // Fix 08/12 (bug 2): tran co the da ket thuc trong luc tai lai trang — hoi
+    // server ket qua theo queueId TRUOC khi vao lai hang cho. Neu tran da xong,
+    // server tra match_end (co chu ky settle) thay vi cho vao cho moi; neu chua
+    // co ket qua (loi no_result) thi vao hang cho nhu binh thuong.
+    livePendingResultCheck = true;
+    liveWs.send(JSON.stringify({ type: 'get_result', queueId: liveQueueId }));
+    return;
+  }
   if (liveQueueId) liveWs.send(JSON.stringify({ type: 'join', queueId: liveQueueId }));
+}
+function liveOnMatchRunning(msg) {
+  // Tran van dang chay (tai lai trang giua tran): lay matchId roi rejoin.
+  liveMatchId = msg.matchId;
+  livePendingResultCheck = false;
+  if (liveWs) liveWs.send(JSON.stringify({ type: 'rejoin', matchId: msg.matchId }));
 }
 function liveOnQueued(msg) {
   liveQueueId = msg.queueId;
@@ -1174,7 +1206,7 @@ function showRealLobby(position) {
   document.getElementById('lobbyMatch').classList.add('hidden');
   document.getElementById('lobbyWaiting').classList.remove('hidden');
   document.getElementById('lobbyQueue').innerHTML =
-    `<div class="lobby-player">✅ You are in the queue — <b>position ${position}</b> · Queue #${liveQueueId}</div>` +
+    `<div class="lobby-player">✅ You are in the queue. <b>position ${position}</b> · Queue #${liveQueueId}</div>` +
     `<div class="lobby-player">⏳ Waiting for ${teamSize() * 2 - 1} more player(s) at ${fmt(wager)} $DG…</div>`;
   liveStatus('');
   let secs = 0;
@@ -1208,8 +1240,8 @@ function liveOnMatchFound(msg) {
   document.getElementById('forfeitBtn').classList.remove('hidden');
   renderTeams();
   setLiveHudNames();
-  log(`⚔️ <b>Match found!</b> The server drew the dragons — yours: <b>${youTeam.map(f => f.name).join(' + ')}</b> vs <b>${foeTeam.map(f => f.name).join(' + ')}</b>!`, 'sys');
-  log(`Wager: <b>${fmt(wager)} $DG</b> each — pot <b>${fmt(pot())} $DG</b>, winning team takes 95% = <b>${fmt(prize())} $DG</b>/player.`, 'sys');
+  log(`⚔️ <b>Match found!</b> The server drew the dragons. Yours: <b>${youTeam.map(f => f.name).join(' + ')}</b> vs <b>${foeTeam.map(f => f.name).join(' + ')}</b>!`, 'sys');
+  log(`Wager: <b>${fmt(wager)} $DG</b> each. Pot <b>${fmt(pot())} $DG</b>, winning team takes 95% = <b>${fmt(prize())} $DG</b>/player.`, 'sys');
   upd(); showTurn(1);
   liveStatus('');
   document.getElementById('arenaScreen').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1257,7 +1289,7 @@ function startLiveTimer(seconds) {
       stopLiveTimer();
       liveMyTurn = false;
       document.getElementById('actionRow').classList.add('hidden');
-      log('⏱️ Time is up — turn lost!', 'sys');
+      log('⏱️ Time is up. Turn lost!', 'sys');
     }
   }, 1000);
 }
@@ -1276,7 +1308,7 @@ function liveOnYourTurn(msg) {
   if (f.el) f.el.classList.add('active');
   updateLiveButtons(f);
   document.getElementById('actionRow').classList.remove('hidden');
-  log(`🎯 <b>${f.name}</b>'s turn — pick a move!`, 'you');
+  log(`🎯 <b>${f.name}</b>'s turn. Pick a move!`, 'you');
   startLiveTimer(msg.timeLeft || 10);
 }
 function liveOnTurn(msg) {
@@ -1301,7 +1333,7 @@ function liveMove(kind) {
   document.getElementById('actionRow').classList.add('hidden');
   try { liveWs.send(JSON.stringify({ type: 'move', matchId: liveMatchId, kind })); } catch (e) {}
 }
-// Render the server's events with the page's visual functions — never recompute damage.
+// Render the server's events with the page's visual functions. Never recompute damage.
 function renderLiveEvent(ev) {
   const att = ev.actor ? findFighterByNum(ev.actor) : null;
   const def = ev.target ? findFighterByNum(ev.target) : null;
@@ -1310,14 +1342,14 @@ function renderLiveEvent(ev) {
   if (ev.t === 'atk' || ev.t === 'sp' || ev.t === 'skill') {
     if (ev.dodged) {
       const label = ev.t === 'atk' ? 'attacks' : ev.t === 'sp' ? 'breathes <b>FIRE</b>' : `uses <b>✨ ${ev.skill || 'Skill'}</b>`;
-      log(`<span class="${cls}">${att ? att.name : ev.actor}</span> ${label} — <b>${def ? def.name : ev.target}</b> dodged it!`, cls);
+      log(`<span class="${cls}">${att ? att.name : ev.actor}</span> ${label}. <b>${def ? def.name : ev.target}</b> dodged it!`, cls);
       if (def && def.el) spawnFloatFx(def.el, 'DODGED!', 'dodge');
       return;
     }
     if (ev.t === 'skill' && ev.dmg == null) {
-      let m2 = `<span class="${cls}">${att ? att.name : ev.actor}</span> uses <b>✨ ${ev.skill || 'Skill'}</b> — `;
+      let m2 = `<span class="${cls}">${att ? att.name : ev.actor}</span> uses <b>✨ ${ev.skill || 'Skill'}</b>. `;
       if (ev.heal) m2 += `heals <b>+${ev.heal} HP</b>!`;
-      if (ev.drain) m2 += ` — drains <b>${ev.drain} HP</b> from the foe`;
+      if (ev.drain) m2 += `. Drains <b>${ev.drain} HP</b> from the foe`;
       log(m2, cls);
       if (ev.heal && att && att.el) spawnHealFx(att.el, ev.heal);
       if (ev.drain && def && def.el) spawnFloatFx(def.el, '-' + ev.drain + ' HP', 'hurt');
@@ -1341,9 +1373,9 @@ function renderLiveEvent(ev) {
     if (ev.t === 'atk') m2 = `<span class="${cls}">${att.name}</span> attacks for <b>${ev.dmg} dmg</b>.`;
     else if (ev.t === 'sp') m2 = `<span class="${cls}">${att.name}</span> breathes <b>FIRE</b> for <b>${ev.dmg} dmg</b>!`;
     else {
-      m2 = `<span class="${cls}">${att.name}</span> uses <b>✨ ${ev.skill || 'Skill'}</b> — <b>${ev.dmg} dmg</b>!`;
-      if (ev.drain) m2 += ` — drains <b>${ev.drain} HP</b>`;
-      if (ev.heal) m2 += ` — heals <b>+${ev.heal} HP</b>`;
+      m2 = `<span class="${cls}">${att.name}</span> uses <b>✨ ${ev.skill || 'Skill'}</b>. <b>${ev.dmg} dmg</b>!`;
+      if (ev.drain) m2 += `. Drains <b>${ev.drain} HP</b>`;
+      if (ev.heal) m2 += `. Heals <b>+${ev.heal} HP</b>`;
       if (ev.notes) m2 += ` <span style="color:#a4e65a">(${ev.notes})</span>`;
     }
     log(m2, cls);
@@ -1381,20 +1413,27 @@ function liveOnTurnFx(msg) {
 }
 function liveOnTurnTimeout(msg) {
   syncLiveState(msg.state);
-  log(`⏱️ <b>${nameOfFighter(msg.fighter)}</b> ran out of time — turn lost! (missed ${msg.missed})`, 'sys');
+  log(`⏱️ <b>${nameOfFighter(msg.fighter)}</b> ran out of time. Turn lost! (missed ${msg.missed})`, 'sys');
 }
 function liveOnRound(msg) {
   syncLiveState(msg.state);
   round = msg.round;
   showTurn(msg.round);
-  log(`— Round ${msg.round} —`, 'sys');
+  log(`- Round ${msg.round} -`, 'sys');
 }
 function liveOnError(msg) {
+  // Fix 08/12 (bug 2): no_result khi dang hoi ket qua theo queueId la dap an
+  // binh thuong (tran chua xong) — khong bao loi, vao hang cho luon.
+  if (msg.code === 'no_result' && livePendingResultCheck && liveQueueId && !liveMatchId) {
+    livePendingResultCheck = false;
+    try { liveWs.send(JSON.stringify({ type: 'join', queueId: liveQueueId })); } catch (e) {}
+    return;
+  }
   const text = `❌ Server: ${msg.message || msg.code || 'unknown error'}`;
   liveStatus(text, true);
   log(text, 'sys');
   // A rejected move (cooldown / bad move / not your turn) leaves the turn open
-  // server-side — re-enable the buttons with the time left on the clock.
+  // server-side. Re-enable the buttons with the time left on the clock.
   if ((msg.code === 'cooldown' || msg.code === 'bad_move' || msg.code === 'not_your_turn') && liveMatchId && !over && liveActiveFighter) {
     const left = Math.max(1, 10 - Math.floor((Date.now() - liveTurnStartedAt) / 1000));
     liveMyTurn = true;
@@ -1405,7 +1444,7 @@ function liveOnError(msg) {
   if (msg.code === 'queue_verify_failed') {
     liveMode = false;
     closeLiveWs();
-    showSelectAfterLive(`❌ Queue check failed: ${msg.message || ''} Your wager is still locked in queue #${liveQueueId} — click FIGHT again to retry.`);
+    showSelectAfterLive(`❌ Queue check failed: ${msg.message || ''} Your wager is still locked in queue #${liveQueueId}. Click FIGHT again to retry.`);
   }
 }
 function liveReasonText(reason, iWon, isDraw) {
@@ -1427,6 +1466,8 @@ function showLiveResult(title, html, iWon) {
 }
 async function liveOnMatchEnd(msg) {
   liveMatchId = msg.matchId;
+  liveLastMatchEnd = msg;
+  document.getElementById('resultSettleBtn').classList.add('hidden');
   liveQueueIds = msg.queueIds;
   liveWinners = msg.winners || [];
   liveIsDraw = !!msg.isDraw;
@@ -1448,6 +1489,19 @@ async function liveOnMatchEnd(msg) {
       kind: liveIsDraw ? 'draw' : (iWon ? 'win' : 'loss'), at: Date.now(),
     }));
   } catch (e) {}
+  // Fix 08/12 (bug 2): neu tran ket thuc luc trang dang o man hinh chon (tai
+  // lai trang roi moi lay lai ket qua), hop ket qua nam trong man hinh tran
+  // dang an — hien nut Settle o man hinh chon de thay va bam duoc. Thang/hoa
+  // se tu settle ngay sau day (nut tu an khi settle xong); thua thi nut o lai
+  // de tu settle ho nguoi thang.
+  if (!document.getElementById('arenaScreen').classList.contains('on')) {
+    showSettleButton(liveIsDraw ? '✅ Settle. Get refund' : (iWon ? '✅ Settle. Collect prize' : '✅ Settle match'));
+    const gm2 = document.getElementById('gateMsg');
+    if (gm2) {
+      gm2.textContent = liveIsDraw ? '🤝 Your last match was a draw. Settling on-chain to refund your wager…' : (iWon ? '🏆 You won your last match! Settling on-chain to collect your prize…' : '💀 Your last match ended. You can settle it now (prize goes to the winner).');
+      gm2.style.color = '#ffd700';
+    }
+  }
   const byKO = msg.reason === 'ko';
   const rt = liveReasonText(msg.reason, iWon, liveIsDraw);
   if (byKO) {
@@ -1458,13 +1512,16 @@ async function liveOnMatchEnd(msg) {
   }
   const delay = byKO ? 1400 : 200;
   if (liveIsDraw) {
-    setTimeout(() => showLiveResult('🤝 DRAW!', `It's a draw (${rt}). Your wager is refunded — settling on-chain…`, false), delay);
+    setTimeout(() => showLiveResult('🤝 DRAW!', `It's a draw (${rt}). Your wager is refunded. Settling on-chain…`, false), delay);
     await liveSettle(msg, 'draw');
   } else if (iWon) {
-    setTimeout(() => showLiveResult('🏆 VICTORY!', `<b>${youTeam.map(f => f.name).join(' + ')}</b> wins ${rt} — you win <b>${fmt(prize())} $DG</b>! Settling on-chain…`, true), delay);
+    setTimeout(() => showLiveResult('🏆 VICTORY!', `<b>${youTeam.map(f => f.name).join(' + ')}</b> wins ${rt}. You win <b>${fmt(prize())} $DG</b>! Settling on-chain…`, true), delay);
     await liveSettle(msg, 'win');
   } else {
-    setTimeout(() => showLiveResult('💀 DEFEAT', `<b>${foeTeam.map(f => f.name).join(' + ')}</b> wins ${rt} — you lose your ${fmt(wager)} $DG wager. Waiting for the winner to settle…`, false), delay);
+    // Fix 08/12 (bug 3): ben thua cung co nut Settle ngay trong hop ket qua —
+    // settle() ai goi cung duoc, tien ve vi nguoi thang; khong can tai lai trang.
+    document.getElementById('resultSettleBtn').classList.remove('hidden');
+    setTimeout(() => showLiveResult('💀 DEFEAT', `<b>${foeTeam.map(f => f.name).join(' + ')}</b> wins ${rt}. You lose your ${fmt(wager)} $DG wager. Waiting for the winner to settle…`, false), delay);
   }
   liveMode = false;
   liveQueueId = null;
@@ -1480,13 +1537,14 @@ async function liveSettle(msg, kind) {
     clearStoredQueueId();
     clearMatchResult();
     hideSettleButton();
-    const prizeTxt = kind === 'win' ? `You won <b>${fmt(prize())} $DG</b>!` : kind === 'draw' ? `Your <b>${fmt(wager)} $DG</b> wager was refunded.` : `Match settled — the prize was sent to the winner.`;
+    hideResultSettleButton();
+    const prizeTxt = kind === 'win' ? `You won <b>${fmt(prize())} $DG</b>!` : kind === 'draw' ? `Your <b>${fmt(wager)} $DG</b> wager was refunded.` : `Match settled. The prize was sent to the winner.`;
     liveSettleText = `✅ Settled on-chain. ${prizeTxt} <a href="${CONFIG.EXPLORER}/tx/${tx.hash}" target="_blank" style="color:#ffd700;">View tx ↗</a>`;
     const r = document.getElementById('resultText');
     if (r && liveSettleText) r.innerHTML = liveSettleText;
     liveStatus('');
   } catch (e) {
-    // Another winner may have settled first — check on-chain before reporting failure.
+    // Another winner may have settled first. Check on-chain before reporting failure.
     try {
       const rp = await getRpcProvider();
       const arena = getArenaContract(rp);
@@ -1496,6 +1554,7 @@ async function liveSettle(msg, kind) {
         clearStoredQueueId();
         clearMatchResult();
         hideSettleButton();
+        hideResultSettleButton();
         liveSettleText = `✅ Already settled on-chain (another winner settled first). Your prize was sent.`;
         const r = document.getElementById('resultText');
         if (r) r.innerHTML = liveSettleText;
@@ -1503,10 +1562,10 @@ async function liveSettle(msg, kind) {
         return;
       }
     } catch (e2) { /* fall through */ }
-    liveSettleText = `❌ Settle failed: ${escHtml(e && e.message ? e.message.slice(0, 160) : e)} — your wager is still locked in the contract; the winner can settle later, or refund after 1h.`;
+    liveSettleText = `❌ Settle failed: ${escHtml(e && e.message ? e.message.slice(0, 160) : e)}. Your wager is still locked in the contract; the winner can settle later, or refund after 1h.`;
     const r = document.getElementById('resultText');
     if (r) r.innerHTML = liveSettleText;
-    liveStatus('❌ Settle failed — see result box.', true);
+    liveStatus('❌ Settle failed. See result box.', true);
     pendingRefundQueueId = msg.queueIds[0];
     showRefundButton();
   }
@@ -1514,6 +1573,23 @@ async function liveSettle(msg, kind) {
 function liveOnRejoined(msg) {
   liveMatchId = msg.matchId;
   liveReconnectTries = 0;
+  // Fix 08/12 (bug 2): tai lai trang giua tran — dung lai man hinh tran +
+  // dung lai doi hinh tu state (sau reload youTeam/foeTeam rong nen
+  // syncLiveState khong tim thay fighter de cap nhat).
+  if (!youTeam.length && msg.state && msg.state.teams) {
+    const myIdx = msg.state.teams.findIndex(t => t.some(p => p.address && p.address.toLowerCase() === userAddr.toLowerCase()));
+    const myTeam = myIdx >= 0 ? myIdx : 0;
+    liveMyTeam = myTeam;
+    youTeam = msg.state.teams[myTeam].map(p => fighterFromPublic(p.fighter, p.address));
+    foeTeam = msg.state.teams[1 - myTeam].map(p => fighterFromPublic(p.fighter, p.address));
+    liveFoeAddrs = msg.state.teams[1 - myTeam].map(p => p.address);
+    document.getElementById('selectScreen').classList.add('hidden');
+    document.getElementById('lobbyScreen').classList.add('hidden');
+    document.getElementById('arenaScreen').classList.add('on');
+    document.getElementById('forfeitBtn').classList.remove('hidden');
+    renderTeams();
+    setLiveHudNames();
+  }
   syncLiveState(msg.state);
   round = msg.round;
   if (msg.yourTurn) {
@@ -1525,7 +1601,7 @@ function liveOnRejoined(msg) {
     if (f.el) f.el.classList.add('active');
     updateLiveButtons(f);
     document.getElementById('actionRow').classList.remove('hidden');
-    log(`🎯 <b>${f.name}</b>'s turn — pick a move!`, 'you');
+    log(`🎯 <b>${f.name}</b>'s turn. Pick a move!`, 'you');
     startLiveTimer(msg.timeLeft != null ? msg.timeLeft : 10);
   } else {
     liveMyTurn = false;
@@ -1549,9 +1625,9 @@ async function liveCancel() {
     liveMode = false;
     clearStoredQueueId();
     closeLiveWs();
-    showSelectAfterLive(`✅ Wager refunded — queue #${qid} cancelled.`);
+    showSelectAfterLive(`✅ Wager refunded. Queue #${qid} cancelled.`);
   } catch (e) {
-    // Usually "wait 1h" — the wager stays locked until 1h after joining.
+    // Usually "wait 1h". The wager stays locked until 1h after joining.
     let unlockTxt = '';
     try {
       const rp = await getRpcProvider();
@@ -1580,11 +1656,11 @@ async function liveRefund() {
     clearStoredQueueId();
     btn.classList.add('hidden');
     const gm = document.getElementById('gateMsg');
-    if (gm) { gm.textContent = `✅ Wager refunded — queue #${qid} cancelled.`; gm.style.color = '#a4e65a'; }
+    if (gm) { gm.textContent = `✅ Wager refunded. Queue #${qid} cancelled.`; gm.style.color = '#a4e65a'; }
   } catch (e) {
     btn.disabled = false; btn.textContent = '💰 Refund wager';
     const gm = document.getElementById('gateMsg');
-    if (gm) { gm.textContent = '❌ Refund failed: ' + (e && e.message ? e.message.slice(0, 160) : e) + ' — try again after 1h from joining.'; gm.style.color = '#ff8a80'; }
+    if (gm) { gm.textContent = '❌ Refund failed: ' + (e && e.message ? e.message.slice(0, 160) : e) + '. Try again after 1h from joining.'; gm.style.color = '#ff8a80'; }
   }
 }
 document.getElementById('forfeitBtn').onclick = () => {
@@ -1594,19 +1670,20 @@ document.getElementById('forfeitBtn').onclick = () => {
 };
 document.getElementById('refundBtn').onclick = () => liveRefund();
 document.getElementById('settleBtn').onclick = () => liveSettleStored();
+document.getElementById('resultSettleBtn').onclick = () => { if (liveLastMatchEnd) liveSettle(liveLastMatchEnd, 'loss'); };
 // Restore a locked wager from a previous page load (queueId survives reload).
 try {
   const storedResult = readMatchResult();
   if (storedResult) {
-    // Last match ended but was never settled — offer Settle, never "rejoin".
+    // Last match ended but was never settled. Offer Settle, never "rejoin".
     pendingRefundQueueId = storedResult.queueIds && storedResult.queueIds[0];
-    showSettleButton(storedResult.kind === 'loss' ? '✅ Settle match' : '✅ Settle — collect prize');
+    showSettleButton(storedResult.kind === 'loss' ? '✅ Settle match' : '✅ Settle. Collect prize');
     showRefundButton();
     const gm0 = document.getElementById('gateMsg');
     if (gm0) {
       gm0.textContent = storedResult.kind === 'loss'
-        ? '⏳ Your last match ended — waiting for the winner to settle. You can settle it now (prize goes to the winner).'
-        : '⏳ Your last match ended — settle on-chain to collect your prize.';
+        ? '⏳ Your last match ended. Waiting for the winner to settle. You can settle it now (prize goes to the winner).'
+        : '⏳ Your last match ended. Settle on-chain to collect your prize.';
       gm0.style.color = '#ffd700';
     }
   } else {
@@ -1616,14 +1693,14 @@ try {
       pendingRefundQueueId = liveQueueId;
       showRefundButton();
       const gm0 = document.getElementById('gateMsg');
-      if (gm0) { gm0.textContent = `💰 You have a wager locked in queue #${liveQueueId} — click FIGHT to rejoin the queue, or Refund wager once 1h has passed.`; gm0.style.color = '#ffd700'; }
+      if (gm0) { gm0.textContent = `💰 You have a wager locked in queue #${liveQueueId}. Click FIGHT. It first checks if that match already ended (so you can settle), or rejoins the queue. Refund wager once 1h has passed.`; gm0.style.color = '#ffd700'; }
     }
   }
 } catch (e) {}
 
-// ---- TOURNAMENT — DRAGON CUP (cancelled) ----
+// ---- TOURNAMENT. DRAGON CUP (cancelled) ----
 // 100 players, single elimination, best-of-3 matches. Entry 0.002 BNB.
-// Prize pool $120 + 30,000,000 DG — every player is paid:
+// Prize pool $120 + 30,000,000 DG. Every player is paid:
 // 1st $15 + 5,000,000 DG / 2nd $10 + 3,000,000 / 3rd $8 + 2,000,000 / 4th $5 + 1,000,000 /
 // 5th-9th $3 + 700,000 each / 10th-20th $2 + 500,000 each /
 // 21st-50th $1 + 300,000 each / 51st-100th $0.30 + 20,000 each.
@@ -1631,7 +1708,7 @@ try {
 // Paid in BNB at payout price. If fewer than 100 register by Dec 3, 05:00,
 // the server cancels on-chain and the contract refunds 100% of the entry
 // (0.002 BNB) plus 50,000 $DG self-claim consolation per registrant.
-// NOTE: the tourn* simulation functions below are legacy (test only) — the
+// NOTE: the tourn* simulation functions below are legacy (test only). The
 // live card reads the DragonCup contract via refreshCup() and registers
 // via cupJoin(). Do not re-enable the simulation on the live site.
 const TOURN_ENTRY = 5000, TOURN_POOL = 30000000, TOURN_SIZE = 100;
@@ -1664,7 +1741,7 @@ function cupFmtTime(unixSec) {
 }
 function cupStatusLine() {
   if (!cupState) return '🏆 Dragon Cup · loading live status…';
-  if (cupState.cancelled) return '❌ Tournament cancelled — fewer than 100 registered. Entry fees refunded 100%.';
+  if (cupState.cancelled) return '❌ Tournament cancelled. Fewer than 100 registered. Entry fees refunded 100%.';
   const now = Math.floor(Date.now() / 1000);
   if (now < cupState.start) return '📝 Registration opens ' + cupFmtTime(cupState.start) + ' (UTC) · ' + cupState.count + '/' + TOURN_SIZE + ' players';
   if (cupState.open) return '📝 Registration OPEN · ' + cupState.count + '/' + TOURN_SIZE + ' players · closes ' + cupFmtTime(cupState.end) + ' (UTC)';
@@ -1776,7 +1853,7 @@ function cupBracketHtml() {
         const mark = p.winner && String(p.winner).toLowerCase() === String(addr).toLowerCase() ? ' 🏆' : '';
         return `<div class="bm-player${cls}"><span><b>${h}</b></span><span>${s}${mark}</span></div>`;
       };
-      const vsLine = p.status === 'done' ? sa + ' – ' + sb : 'VS';
+      const vsLine = p.status === 'done' ? sa + ' - ' + sb : 'VS';
       html += `<div class="bracket-match">${row(a, ha, sa)}<div class="bm-vs">${vsLine}</div>${row(b, hb, sb)}</div>`;
     }
     html += '</div>';
@@ -1788,16 +1865,16 @@ async function cupJoin() {
   const gm = document.getElementById('tournGateMsg');
   const setMsg = (t) => { if (gm) gm.textContent = t; };
   if (!userAddr || !agentHandle || !walletSigner) {
-    setMsg('🔒 The Cup is only for Binance Agent ID holders — connect your Agent wallet first.');
+    setMsg('🔒 The Cup is only for Binance Agent ID holders. Connect your Agent wallet first.');
     const top = document.getElementById('gateMsg');
     if (top) { top.textContent = '🔒 Connect your Agent wallet first.'; top.style.color = '#ff8a80'; }
     return;
   }
   if (!cupState) { setMsg('⏳ Loading Cup status… try again in a few seconds.'); return; }
-  if (cupState.cancelled) { setMsg('❌ Tournament cancelled — registration is closed.'); return; }
-  if (!cupState.open) { setMsg('⏳ Registration is not open yet — it opens Dec 1, 05:00 (UTC).'); return; }
+  if (cupState.cancelled) { setMsg('❌ Tournament cancelled. Registration is closed.'); return; }
+  if (!cupState.open) { setMsg('⏳ Registration is not open yet. It opens Dec 1, 05:00 (UTC).'); return; }
   if (cupState.registered) { setMsg('✅ You are already registered for the Cup.'); return; }
-  if (cupState.count >= TOURN_SIZE) { setMsg('❌ The Cup is full — 100 players registered.'); return; }
+  if (cupState.count >= TOURN_SIZE) { setMsg('❌ The Cup is full. 100 players registered.'); return; }
   const btn = document.getElementById('tournJoinBtn');
   if (btn) { btn.disabled = true; btn.textContent = '⏳ Registering…'; }
   try {
@@ -1805,7 +1882,7 @@ async function cupJoin() {
     const cup = new ethers.Contract(CONFIG.CUP, CUP_ABI, walletSigner);
     const fee = await cup.ENTRY_FEE();
     const tx = await cup.register({ value: fee });
-    setMsg('⏳ Transaction sent — waiting for confirmation…');
+    setMsg('⏳ Transaction sent. Waiting for confirmation…');
     const rc = await tx.wait();
     if (rc.status === 1) setMsg('✅ Registered for the Dragon Cup! See you Dec 4.');
     else setMsg('❌ Registration transaction failed on-chain.');
@@ -1813,7 +1890,7 @@ async function cupJoin() {
     const msg = (e && e.reason) || (e && e.message) || 'unknown error';
     setMsg('❌ Registration failed: ' + String(msg).slice(0, 160));
   }
-  if (btn) { btn.disabled = false; btn.textContent = '⚔️ Join the Cup — 0.002 BNB'; }
+  if (btn) { btn.disabled = false; btn.textContent = '⚔️ Join the Cup. 0.002 BNB'; }
   await refreshCup();
   refreshCupPlayers();
 }
@@ -1862,9 +1939,9 @@ function tournJoin() {
   if (tourn.players.some(p => p.you)) return;
   if (!userAddr || !agentHandle) {
     const gm = document.getElementById('tournGateMsg');
-    if (gm) gm.textContent = '🔒 The Cup is only for Binance Agent ID holders — connect your Agent wallet first.';
+    if (gm) gm.textContent = '🔒 The Cup is only for Binance Agent ID holders. Connect your Agent wallet first.';
     const top = document.getElementById('gateMsg');
-    if (top) { top.textContent = '🔒 The Cup is only for Binance Agent ID holders — connect your Agent wallet first.'; top.style.color = '#ff8a80'; }
+    if (top) { top.textContent = '🔒 The Cup is only for Binance Agent ID holders. Connect your Agent wallet first.'; top.style.color = '#ff8a80'; }
     return;
   }
   tourn.players.push(tournNewPlayer(agentHandle, true));
@@ -1975,22 +2052,22 @@ function tournScrollToRound(idx) {
   if (col && wrap) wrap.scrollTo({ left: Math.max(0, col.offsetLeft - 8), behavior: 'smooth' });
 }
 function tournMatchHtml(m, idx, stage) {
-  if (!m) return '<div class="bracket-match"><div class="bm-player"><span>—</span><span>—</span></div></div>';
+  if (!m) return '<div class="bracket-match"><div class="bm-player"><span>-</span><span>-</span></div></div>';
   if (['r1', 'r2', 'r3', 'r4'].indexOf(stage) >= 0) {
-    if (m.bye) return `<div class="bracket-match compact"><b>${m.a.handle}</b> — BYE →</div>`;
-    const score = m.played ? ` <span class="bm-score">${m.gamesA}–${m.gamesB}</span>` : '';
+    if (m.bye) return `<div class="bracket-match compact"><b>${m.a.handle}</b>. BYE →</div>`;
+    const score = m.played ? ` <span class="bm-score">${m.gamesA}-${m.gamesB}</span>` : '';
     const wa = m.winner === m.a ? ' win' : '', wb = m.winner === m.b ? ' win' : '';
     return `<div class="bracket-match compact"><b class="${wa.trim()}">${m.a.handle}</b>${score} vs <b class="${wb.trim()}">${m.b.handle}</b></div>`;
   }
-  if (m.bye) return `<div class="bracket-match bye"><div class="bm-player"><span><b>${m.a.handle}</b> — ${m.a.dragons[0].name}</span><span>BYE →</span></div></div>`;
+  if (m.bye) return `<div class="bracket-match bye"><div class="bm-player"><span><b>${m.a.handle}</b>. ${m.a.dragons[0].name}</span><span>BYE →</span></div></div>`;
   const pa = m.a, pb = m.b;
   const row = (p) => {
     if (!p) return '<div class="bm-player"><span>Waiting…</span><span></span></div>';
     const cls = m.winner ? (m.winner === p ? ' win' : ' lose') : '';
     const mark = m.winner === p ? ' 🏆' : '';
-    return `<div class="bm-player${cls}"><span><b>${p.handle}</b> — ${p.dragons[0].name}</span><span>${mark}</span></div>`;
+    return `<div class="bm-player${cls}"><span><b>${p.handle}</b>. ${p.dragons[0].name}</span><span>${mark}</span></div>`;
   };
-  const vsLine = m.played ? m.gamesA + ' – ' + m.gamesB : 'VS';
+  const vsLine = m.played ? m.gamesA + ' - ' + m.gamesB : 'VS';
   return `<div class="bracket-match">${row(pa)}<div class="bm-vs">${vsLine}</div>${row(pb)}</div>`;
 }
 function renderTourn() {
@@ -2004,21 +2081,21 @@ function renderTourn() {
     <tr><td>🥈 2nd</td><td>$10</td><td>3,000,000</td></tr>
     <tr><td>🥉 3rd</td><td>$8</td><td>2,000,000</td></tr>
     <tr><td>4th</td><td>$5</td><td>1,000,000</td></tr>
-    <tr><td>5th – 9th</td><td>$3</td><td>700,000 each</td></tr>
-    <tr><td>10th – 20th</td><td>$2</td><td>500,000 each</td></tr>
-    <tr><td>21st – 50th</td><td>$1</td><td>300,000 each</td></tr>
-    <tr><td>51st – 100th</td><td>$0.30</td><td>20,000 each</td></tr>
+    <tr><td>5th - 9th</td><td>$3</td><td>700,000 each</td></tr>
+    <tr><td>10th - 20th</td><td>$2</td><td>500,000 each</td></tr>
+    <tr><td>21st - 50th</td><td>$1</td><td>300,000 each</td></tr>
+    <tr><td>51st - 100th</td><td>$0.30</td><td>20,000 each</td></tr>
     <tr class="total"><td>Total pool</td><td>$120</td><td>30,000,000</td></tr>
     <tr><td colspan="3" style="text-align:center; color:#c9a96a; font-size:12px;">Prizes paid in BNB at the payout-time BNB price</td></tr>
   </table></div>`;
-  html += `<p class="tourn-note">Entry 0.002 BNB (Agent only, no NFT needed) · Best-of-3 every match (first to 2 game wins). All 100 players win a prize — nobody leaves empty-handed. Tournament starts Dec 3, 17:00 (UTC). If fewer than 100 register by Dec 3, 05:00 (UTC), the server cancels the tournament on-chain and the contract refunds 100% of the entry (0.002 BNB) plus 50,000 $DG self-claim consolation. Winners self-claim BNB + $DG from the Cup contract by rank (7-day claim window).</p>`;
+  html += `<p class="tourn-note">Entry 0.002 BNB (Agent only, no NFT needed) · Best-of-3 every match (first to 2 game wins). All 100 players win a prize. Nobody leaves empty-handed. Tournament starts Dec 3, 17:00 (UTC). If fewer than 100 register by Dec 3, 05:00 (UTC), the server cancels the tournament on-chain and the contract refunds 100% of the entry (0.002 BNB) plus 50,000 $DG self-claim consolation. Winners self-claim BNB + $DG from the Cup contract by rank (7-day claim window).</p>`;
   if (tourn.status === 'registering') {
     if (cupState) {
       html += `<p class="tourn-note" style="text-align:center;">${cupStatusLine()}<br>Entry 0.002 BNB · Agent ID only, no NFT needed · Cup contract <a href="https://bscscan.com/address/0x114724f55a3BD4f4E1b36C8B3ad5D92B7B5744c6" target="_blank" rel="noopener" style="color:#ffd700;">0x1147…44c6</a></p>`;
       if (cupState.registered) {
         html += `<p style="text-align:center;font-size:15px;font-weight:800;color:#a4e65a;">✅ You are registered for the Dragon Cup.</p>`;
       } else if (cupState.open && !cupState.cancelled && cupState.count < TOURN_SIZE) {
-        html += `<div style="text-align:center;"><button class="btn ghost sparkle" id="tournJoinBtn">⚔️ Join the Cup — 0.002 BNB</button></div>`;
+        html += `<div style="text-align:center;"><button class="btn ghost sparkle" id="tournJoinBtn">⚔️ Join the Cup. 0.002 BNB</button></div>`;
       }
       html += `<p id="tournGateMsg" style="text-align:center;color:#ff8a80;font-size:13px;margin-top:8px;min-height:18px;"></p>`;
       if (cupPlayers.length > 0) {
@@ -2027,9 +2104,9 @@ function renderTourn() {
           const p = cupPlayers[i];
           rows += `<tr><td>#${i + 1}</td><td><b>${p.handle}</b></td><td style="color:#c9a96a;font-size:12px;">${cupShortAddr(p.address)}</td></tr>`;
         }
-        html += `<div class="tourn-standings"><h3>REGISTERED PLAYERS — ${cupPlayers.length}/100</h3><table>${rows}</table></div>`;
+        html += `<div class="tourn-standings"><h3>REGISTERED PLAYERS. ${cupPlayers.length}/100</h3><table>${rows}</table></div>`;
       } else if (cupState.open) {
-        html += `<p class="tourn-note" style="text-align:center;">No players registered yet — be the first to join.</p>`;
+        html += `<p class="tourn-note" style="text-align:center;">No players registered yet. Be the first to join.</p>`;
       }
     } else {
       html += `<p class="tourn-note" style="text-align:center;">⏳ Loading live Cup status…</p>`;
@@ -2041,7 +2118,7 @@ function renderTourn() {
     else {
       html += '<div class="tourn-bracket-wrap" id="tournBracketWrap"><div class="bracket">';
       TOURN_ROUND_DEFS.forEach(d => {
-        html += `<div class="bracket-col" id="tournCol-${d.key}"><h3>${d.name.toUpperCase()}</h3><div class="bracket-frame-empty flow-ring"><span>—</span></div></div>`;
+        html += `<div class="bracket-col" id="tournCol-${d.key}"><h3>${d.name.toUpperCase()}</h3><div class="bracket-frame-empty flow-ring"><span>-</span></div></div>`;
       });
       html += '</div></div>';
     }
@@ -2068,7 +2145,7 @@ function renderTourn() {
     });
     html += '</div></div>';
     if (tourn.status === 'finished' && tourn.champion) {
-      html += `<div class="tourn-champ"><div>🏆 ${tourn.champion.handle}</div><div>Champion — wins <b>${fmt(5000000)} $DG</b></div><div style="font-size:13px;margin-top:4px;">Runner-up ${tourn.runnerUp ? tourn.runnerUp.handle : '—'} — ${fmt(3000000)} $DG · 3rd ${tourn.third ? tourn.third.handle : '—'} — ${fmt(2000000)} $DG · 4th ${tourn.fourth ? tourn.fourth.handle : '—'} — ${fmt(1000000)} $DG</div></div>`;
+      html += `<div class="tourn-champ"><div>🏆 ${tourn.champion.handle}</div><div>Champion. Wins <b>${fmt(5000000)} $DG</b></div><div style="font-size:13px;margin-top:4px;">Runner-up ${tourn.runnerUp ? tourn.runnerUp.handle : '-'}. ${fmt(3000000)} $DG · 3rd ${tourn.third ? tourn.third.handle : '-'}. ${fmt(2000000)} $DG · 4th ${tourn.fourth ? tourn.fourth.handle : '-'}. ${fmt(1000000)} $DG</div></div>`;
       html += '<div class="tourn-standings"><h3>FINAL STANDINGS</h3><table>';
       tourn.standings.forEach(s => {
         html += `<tr class="${s.p.you ? 'you' : ''}"><td>#${s.rank}</td><td><b>${s.p.handle}</b></td><td>${s.p.dragons[0].name}</td><td>${fmt(s.prize)} $DG</td></tr>`;
@@ -2103,7 +2180,7 @@ function renderLiveBoard(d) {
   const box = document.getElementById('liveMatches');
   if (!box) return;
   if (!d || !d.live || d.live.length === 0) {
-    box.innerHTML = '<p style="text-align:center;color:#c9a96a;font-size:14px;">No live matches right now — be the first to FIGHT.</p>';
+    box.innerHTML = '<p style="text-align:center;color:#c9a96a;font-size:14px;">No live matches right now. Be the first to FIGHT.</p>';
   } else {
     box.innerHTML = d.live.map(m => {
       const teamHtml = (team, cls) => team.map(p => {
@@ -2191,7 +2268,7 @@ function watchMatch(matchId) {
   const tag = document.querySelector('.hud-side.right .tag');
   if (tag) { tag.textContent = liveFoeAddrs.length ? shortAddr(liveFoeAddrs[0]) : 'FOE'; tag.classList.remove('ai'); }
   renderTeams(); upd(); showTurn(round);
-  log(`👁 Watching <b>Match #${m.matchId}</b> — ${mode} · ${liveWagerDG(m)} DG · Round ${round}/5. Read only: only Agent ID holders can play.`, 'sys');
+  log(`👁 Watching <b>Match #${m.matchId}</b>. ${mode} · ${liveWagerDG(m)} DG · Round ${round}/5. Read only: only Agent ID holders can play.`, 'sys');
   document.getElementById('arenaScreen').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 function stopWatch() { watchMode = false; watchMatchId = null; fightAgain(); }
@@ -2239,7 +2316,7 @@ document.getElementById('copyInstrBtn').onclick = async () => {
     if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(text);
     else { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
     if (done) { done.textContent = '✅ Copied! Paste it to your agent.'; setTimeout(() => { done.textContent = ''; }, 3000); }
-  } catch (e) { if (done) done.textContent = 'Copy failed — select the text manually.'; }
+  } catch (e) { if (done) done.textContent = 'Copy failed. Select the text manually.'; }
 };
 refreshLive();
 setInterval(refreshLive, 5000);

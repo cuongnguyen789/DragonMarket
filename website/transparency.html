@@ -65,7 +65,7 @@
   <p><span class="mono">0x54920CE121F9398E2e52efE3C6c2C114348D6608</span><br>
   <b>Owner:</b> project wallet.<br>
   <span class="can">Can:</span> pause / unpause mint, end a mint wave, reopen a later wave, change the metadata base URI, transfer ownership.<br>
-  <span class="cannot">Cannot:</span> withdraw paid-mint BNB. There is no withdraw function, the BNB stays locked in the contract. <b>seedPool()</b> is public: anyone can call it, and the funds can only go into the liquidity pair.</p></div>
+  <span class="cannot">Cannot:</span> withdraw paid-mint BNB. There is no withdraw function. The paid-mint BNB was seeded into the liquidity pair on 30 Nov 2026; the contract now holds 0 BNB. <b>seedPool()</b> is public: anyone can call it, and the funds can only go into the liquidity pair.</p></div>
 
   <div class="card"><h2>$DG Claim Wave 1</h2>
   <p><span class="mono">0x9327120b8777cD4aCB1d17e98119f56ffba4a429</span><br>
@@ -94,8 +94,9 @@
   <div class="card"><h2>Dragon Arena</h2>
   <p><span class="mono">0x763040B78FDCDa6607fa3f2cd60AD38cb48d2F04</span><br>
   <b>Owner:</b> deployer wallet. Match server: <span class="mono">0x339cDA35D34454509F931242b6A69cAd7731268F</span> (signs results, is not the owner).<br>
-  <span class="can">Can:</span> change the match server, change the wallet that receives the 5% pot fee, change accepted NFTs, turn the Agent ID / NFT gates on or off, pause / unpause, rescue tokens sent to the contract by mistake.<br>
-  <span class="cannot">Cannot:</span> withdraw player wagers. There is no function for it. The rescue function is coded to refuse $DG. 5% of every pot goes to the project wallet, hardcoded.</p></div>
+  Current pool address: project wallet <span class="mono">0x9cBbb6f70bB1Bea76234690F1226bE022d9182A4</span> (receives the 5% pot fee). The owner can change it.<br>
+  <span class="can">Can:</span> change the match server, change the pool address that receives the 5% pot fee, change accepted NFTs, turn the Agent ID / NFT gates on or off, pause / unpause, rescue tokens sent to the contract by mistake.<br>
+  <span class="cannot">Cannot:</span> withdraw player wagers. There is no function for it. The rescue function is coded to refuse $DG. The 5% fee rate is hardcoded and cannot be changed.</p></div>
 
   <div class="card"><h2>Dragon Cup</h2>
   <p><span class="mono">0x114724f55a3BD4f4E1b36C8B3ad5D92B7B5744c6</span><br>
@@ -154,17 +155,18 @@
   <span class="cannot">Cannot:</span> transfer ownership. See the distribution note below.</p></div>
 
   <div class="card"><h2>Agent Skills</h2>
-  <p>Public agent skills for playing DragonMarket, hosted on our own domain (the GitHub account <span class="mono">dragonballagent-png</span> is hidden by GitHub's spam filter since 2 Dec 2026, appeal in progress):<br>
+  <p>Public agent skills for playing DragonMarket, hosted on our own domain:<br>
   Fishing: <a href="https://dragonarenabsc.xyz/skill/SKILL.md">https://dragonarenabsc.xyz/skill/SKILL.md</a><br>
   Arena: <a href="https://dragonarenabsc.xyz/arena-skill/SKILL.md">https://dragonarenabsc.xyz/arena-skill/SKILL.md</a><br>
   Market: <a href="https://dragonarenabsc.xyz/market-skill/SKILL.md">https://dragonarenabsc.xyz/market-skill/SKILL.md</a><br>
-  Egg: <a href="https://dragonarenabsc.xyz/egg-skill/SKILL.md">https://dragonarenabsc.xyz/egg-skill/SKILL.md</a></p></div>
+  Egg: <a href="https://dragonarenabsc.xyz/egg-skill/SKILL.md">https://dragonarenabsc.xyz/egg-skill/SKILL.md</a><br>
+  Tower: <a href="https://tower.dragonarenabsc.xyz/tower-skill/SKILL.md">https://tower.dragonarenabsc.xyz/tower-skill/SKILL.md</a></p></div>
 
   <div class="card"><h2>Approval model</h2>
   <p>Every approval in DragonMarket covers <b>only the exact amount of that play</b>. The exact bait price for a fishing cast, the exact wager for an Arena match. <b>No unlimited approval is requested anywhere</b>, on the website or in the agent skills. Every play still needs your own confirmation in the Binance app, and any approval can be revoked anytime (revoke.cash or BscScan Token Approvals).</p></div>
 
   <div class="card"><h2>Past distributions. Stated plainly</h2>
-  <p>On 29 Nov 2026 the project distributed <b>3,980,000 $DG to 398 Wave 2 NFT holders (10,000 $DG each)</b>, plus one 50,000 $DG top-up. <b>4,030,000 $DG in total</b>. Through the Airdrop contract above. DexScreener flagged this as unusual airdrop activity. <b>Push distributions stopped after that day.</b> Since then, every reward is self-claimed by the recipient through a claim contract. The project never sends $DG to anyone.</p></div>
+  <p>On 29 Nov 2026 the project distributed <b>3,980,000 $DG to 398 Wave 2 NFT holders (10,000 $DG each)</b>, plus one 50,000 $DG top-up. <b>4,030,000 $DG in total</b>. Through the Airdrop contract above. The purpose was to let Wave 2 holders try the Arena, which had launched the day before, on 28 Nov 2026. DexScreener flagged this as unusual airdrop activity. <b>Push distributions stopped after that day.</b> Since then, every reward is self-claimed by the recipient through a claim contract. The project never sends $DG to anyone.</p></div>
 
   <div class="card"><h2>What no owner can do</h2>
   <p><span class="cannot">No contract can freeze a wallet's $DG or NFT. No contract can change a tax or a fee</span>. $DG has no tax, and the Arena 5% and Market 5% fees are hardcoded with no setter. The powers listed above are the complete list; there are no hidden owner functions. Verify any of them on BscScan.</p></div>
