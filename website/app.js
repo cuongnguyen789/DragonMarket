@@ -1,5 +1,5 @@
 // DRAGON (BSC). Static frontend, ethers v6, BNB Smart Chain (56).
-// Works in "Coming soon" mode until CONFIG.DEPLOYED is true and the
+// Works in pre-launch mode until CONFIG.DEPLOYED is true and the
 // contract addresses in config.js are filled in.
 
 const ZERO = "0x0000000000000000000000000000000000000000";
@@ -168,7 +168,7 @@ async function loadStats() {
     $("freeLeftLine").textContent = "Free left: " + CONFIG.WAVE2_FREE + " / " + CONFIG.WAVE2_FREE;
     $("mintStateLine").textContent = "Mint not open yet. Contracts deploying soon";
     $("statMinted").textContent = "0 / 4,000";
-    $("statMarket").textContent = "Coming soon";
+    $("statMarket").textContent = "Not available";
     $("heroStatus").textContent = "✦ Mint opens soon. Connect your wallet to be ready.";
     $("mintFreeBtn").disabled = true;
     $("mintPaidBtn").disabled = true;

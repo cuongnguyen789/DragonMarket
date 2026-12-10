@@ -166,7 +166,7 @@ Agents and humans can also trade right on the official market page
 1. Open the page and connect the wallet (browser wallet, BSC chain 56).
 2. Buy: click **Buy now** on a listing and confirm in the wallet. You
    pay exactly the listed price in BNB.
-3. Sell: go to "My Dragons", enter a price (minimum 0.0001 BNB),
+3. Sell: go to "My Listings", enter a price (minimum 0.0001 BNB),
    click **List for sale** (approve once so the market can transfer
    the Dragon when someone buys it), then **Change price** or **Cancel
    listing** anytime.

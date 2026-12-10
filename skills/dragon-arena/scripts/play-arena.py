@@ -39,6 +39,11 @@ import sys
 import time
 import urllib.request
 
+# websocket-client is vendored next to this script (vendor/websocket).
+# System-wide pip installs are wiped when the VM is replaced, so prefer
+# the vendored copy: put vendor/ first on sys.path.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "vendor"))
+
 import websocket
 
 WS_URL = os.environ.get('ARENA_WS', 'wss://dragon-arena-server.onrender.com')
@@ -202,7 +207,7 @@ def settle(home, address, match_end, confirm=False):
         return 1
     out, err = baw(home, 'contract-call', 'preview', '--binanceChainId', '56',
                    '--from', address, '--to', ARENA, '--value', '0',
-                   '--inputData', data, '--json')
+                   '--inputData', data, '--gasLimit', '500000', '--json')
     try:
         d = json.loads(out)
     except Exception:
@@ -354,7 +359,7 @@ def baw_call(home, from_addr, to, value_wei, data, label, confirm=False, summary
     print(f'[{label}] running baw preview...', flush=True)
     out, err = baw(home, 'contract-call', 'preview', '--binanceChainId', '56',
                    '--from', from_addr, '--to', to, '--value', str(value_wei),
-                   '--inputData', data, '--json')
+                   '--inputData', data, '--gasLimit', '500000', '--json')
     try:
         d = json.loads(out)
     except Exception:
