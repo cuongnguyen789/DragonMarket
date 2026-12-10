@@ -12,7 +12,7 @@ const CONFIG = {
 
   // ---- contracts (all deployed and verified on BSC) ----
   NFT: "0xfC191B76041498B14dCAE3c802Af3389C74263e6",
-  NFT_WAVE2: "0x54920CE121F9398E2e52efE3C6c2C114348D6608", // Wave 2 (waves 2-4) — deployed 27 Nov 2026, Sourcify exact_match
+  NFT_WAVE2: "0x54920CE121F9398E2e52efE3C6c2C114348D6608", // Wave 2. Deployed 27 Nov 2026, Sourcify exact_match
   TOKEN: "0x28BeC6903a7b956b9789ca6C20377B4e169C0ee8",
   CLAIM: "0x9327120b8777cD4aCB1d17e98119f56ffba4a429",
   CLAIM_WAVE2: "0xC17C7Fe3DFc84Cee6F76B55EB5324f573adDE916", // Wave 2 claim (80,000 DG/NFT) — deployed 27 Nov 2026, Sourcify exact_match
@@ -59,7 +59,7 @@ const CONFIG = {
   WAVE2_TOTAL: 2995, // tokenIds 1006-4000
   WAVE2_FREE: 900,
   WAVE2_MAX_PAID: 5, // paid mints per wallet
-  WAVE2_CLAIM_PER_NFT: "80000", // $DG per Wave 2-4 Dragon (claim contract deployed 27 Nov 2026)
+  WAVE2_CLAIM_PER_NFT: "80000", // $DG per Wave 2 Dragon (claim contract deployed 27 Nov 2026)
 
   // ---- launch state ----
   DEPLOYED: true, // live: all contract addresses above are deployed
