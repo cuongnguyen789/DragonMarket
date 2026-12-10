@@ -155,7 +155,7 @@ holds, use the Arena skill's claim command with its tokenId.
    without `--confirm` to review the printed call, then re-run with
    `--confirm` only after reviewing it.
 
-Gas: about 150,000 gas per cast (about $0.0043 at 0.05 gwei), plus the
+Gas: about 80,000 gas per cast (about $0.0023 at 0.05 gwei), plus the
 approve transaction the first time. One cast confirms in about 3 seconds (1 block).
 
 ## Play on the web
