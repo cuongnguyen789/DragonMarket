@@ -707,12 +707,18 @@ async function refreshLiveStats() {
       { target: POOL_PAIR, callData: LIVE_IFACE.encodeFunctionData("getReserves") },
       { target: CONFIG.TOKEN, callData: LIVE_IFACE.encodeFunctionData("balanceOf", [CONFIG.CLAIM_WAVE2]) },
       { target: CONFIG.TOKEN, callData: LIVE_IFACE.encodeFunctionData("balanceOf", [CONFIG.CLAIM]) },
-      { target: CONFIG.TOKEN, callData: LIVE_IFACE.encodeFunctionData("balanceOf", [POND]) }
+      { target: CONFIG.TOKEN, callData: LIVE_IFACE.encodeFunctionData("balanceOf", [POND]) },
+      { target: CONFIG.TOKEN, callData: LIVE_IFACE.encodeFunctionData("balanceOf", [CONFIG.OWNER]) },
+      { target: CONFIG.TOKEN, callData: LIVE_IFACE.encodeFunctionData("balanceOf", [CONFIG.ARENA]) },
+      { target: CONFIG.TOKEN, callData: LIVE_IFACE.encodeFunctionData("balanceOf", [CONFIG.CUP]) }
     ]);
     const [r0, r1] = LIVE_IFACE.decodeFunctionResult("getReserves", res[0]);
     const balW2 = LIVE_IFACE.decodeFunctionResult("balanceOf", res[1])[0];
     const balW1 = LIVE_IFACE.decodeFunctionResult("balanceOf", res[2])[0];
     const balPond = LIVE_IFACE.decodeFunctionResult("balanceOf", res[3])[0];
+    const balA4 = LIVE_IFACE.decodeFunctionResult("balanceOf", res[4])[0];
+    const balArena = LIVE_IFACE.decodeFunctionResult("balanceOf", res[5])[0];
+    const balCup = LIVE_IFACE.decodeFunctionResult("balanceOf", res[6])[0];
     const dg = fmtPoolDg(r0), bnb = fmtPoolBnb(r1);
     document.querySelectorAll(".livePoolDg").forEach((el) => { el.textContent = dg; });
     document.querySelectorAll(".livePoolBnb").forEach((el) => { el.textContent = bnb; });
@@ -736,7 +742,16 @@ async function refreshLiveStats() {
     setLiveText("wave2ClaimsLeft", String(Number(claimsW2)));
     setLiveText("claimPool", ((balW1Dg + balW2Dg) / 1e6).toFixed(1) + "M");
     setLiveText("wave2ClaimsLeft", fmtLiveInt(Number(claimsW2)));
-  } catch (e) { /* keep the static numbers on screen */ }
+    // Outside wallets + project wallet DG, live from balances. Total supply 1,000,000,000 DG; Lock holds a fixed 200,000,000 DG.
+    const balA4Dg = Number(ethers.formatUnits(balA4, 18));
+    const balArenaDg = Number(ethers.formatUnits(balArena, 18));
+    const balCupDg = Number(ethers.formatUnits(balCup, 18));
+    const poolDg = Number(ethers.formatUnits(r0, 18));
+    const balPondDg = Number(ethers.formatUnits(balPond, 18));
+    const outside = 1000000000 - (balW1Dg + balW2Dg + 200000000 + poolDg + balPondDg + balA4Dg + balArenaDg + balCupDg);
+    setLiveText("outsideWallets", (outside / 1e6).toFixed(1) + "M");
+    setLiveText("projectWalletDg", (balA4Dg / 1e6).toFixed(1) + "M");
+  } catch (e) { /* keep the placeholders on screen */ }
 }
 
 /* ---------------- wire up ---------------- */

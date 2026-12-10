@@ -112,7 +112,7 @@
   <div class="gate" id="gateMsg"></div>
 
   <div class="stats">
-    <div class="stat"><div class="lbl">Pond Pool</div><div class="v" id="pool">48,712,376</div></div>
+    <div class="stat"><div class="lbl">Pond Pool</div><div class="v" id="pool">—</div></div>
     <div class="stat"><div class="lbl">BNB Pool</div><div class="v" id="poolBnb">Random drops</div></div>
   </div>
 
@@ -224,7 +224,6 @@ const __$G=typeof globalThis!=="undefined"?globalThis:typeof window!=="undefined
 const CONFIG = {
   CONTRACT_ADDRESS: "0x6A1088613E56EEEb6ad5EdECE953490CF1968638",
   DEPLOY_BLOCK: 137002080, // Pond contract deployment block. Bounds event queries
-  PLANNED_POOL_DG: 48712376, // Last known pool balance, shown only if the live read fails
   DG_TOKEN: "0x28BeC6903a7b956b9789ca6C20377B4e169C0ee8",
   REGISTRY: "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
   RPC_URLS: ["https://bsc-rpc.publicnode.com", "https://bsc-dataseed1.bnbchain.org", "https://bsc-dataseed2.bnbchain.org", "https://bsc-dataseed3.bnbchain.org", "https://bsc-dataseed4.bnbchain.org"]
@@ -297,13 +296,13 @@ async function connectWallet(_retried) {
 async function refreshPool() {
   const el = document.getElementById('pool');
   document.getElementById('poolBnb').textContent = 'Random drops';
-  if (!CONFIG.CONTRACT_ADDRESS) { el.textContent = CONFIG.PLANNED_POOL_DG.toLocaleString('en-US'); return; }
+  if (!CONFIG.CONTRACT_ADDRESS) { el.textContent = '—'; return; }
   try {
     const rp = await getRpcProvider();
     const dg = new ethers.Contract(CONFIG.DG_TOKEN, DG_ABI, rp);
     const bal = await dg.balanceOf(CONFIG.CONTRACT_ADDRESS);
     el.textContent = Number(ethers.formatUnits(bal, 18)).toLocaleString('en-US');
-  } catch (e) { el.textContent = CONFIG.PLANNED_POOL_DG.toLocaleString('en-US'); }
+  } catch (e) { el.textContent = '—'; }
 }
 
 async function queryCastEvents(pond, filter) {
