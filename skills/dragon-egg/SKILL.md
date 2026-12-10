@@ -161,7 +161,9 @@ python3 scripts/egg.py hatch --home <baw-session-HOME> --address <wallet> --toke
 ```
 
 4. Each hatch is one transaction (gas only). The script previews every
-   hatch first and only executes a clean preview.
+   hatch first and only executes a clean preview. Hatch needs a gas limit
+   of 400,000 (it costs about 241,647 gas; the limit is only a cap, the
+   gas actually used is about 241k). Mint and claim use 200,000.
 
 ## How claiming works (holders only, after mint closes)
 

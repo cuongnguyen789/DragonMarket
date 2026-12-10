@@ -345,7 +345,7 @@ def baw_json(home, args):
         die(f"baw returned non-JSON output: {(out.stdout + out.stderr)[:500]}")
 
 
-def preview_and_execute(home, address, to, value_wei, input_data, what, dry_run, confirm):
+def preview_and_execute(home, address, to, value_wei, input_data, what, dry_run, confirm, gas_limit="200000"):
     print(f"CALL: {what}")
     print(f"  from: {address}")
     print(f"  to:   {to}")
@@ -359,7 +359,7 @@ def preview_and_execute(home, address, to, value_wei, input_data, what, dry_run,
         return None
     prev = baw_json(home, ["contract-call", "preview", "--binanceChainId", "56",
                            "--from", address, "--to", to, "--value", str(value_wei),
-                           "--inputData", input_data, "--gasLimit", "200000"])
+                           "--inputData", input_data, "--gasLimit", gas_limit])
     data = prev.get("data") or {}
     if not data.get("requestId"):
         die(f"preview failed, sending nothing: {json.dumps(prev)[:500]}")
@@ -529,7 +529,7 @@ def cmd_hatch(args):
         r = preview_and_execute(args.home, args.address, egg, 0,
                                 SEL["hatch"] + pad_u256(tid),
                                 f"hatch({tid}) on DragonEgg — burns egg #{tid}, mints 1 Baby Dragon (rarity rolled at hatch: Common 60 / Rare 25 / Epic 12 / Legendary 3)",
-                                args.dry_run, args.confirm)
+                                args.dry_run, args.confirm, gas_limit="400000")
         if r and r.get("txHash"):
             got = None
             # Hatched(owner, eggId, babyId, tier): topics[1]=owner, [2]=eggId, [3]=babyId, data=tier
