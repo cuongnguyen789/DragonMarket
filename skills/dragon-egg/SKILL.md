@@ -42,7 +42,7 @@ stored on-chain.
 > before it hatches, not even the holder. Not an investment. No profit
 > is guaranteed. Results are completely random.
 
-- DragonEgg contract (v2): `0xeb6C977fC3f929eEFA2e95DB130c2C19523a3154` (deployed 04/12/2026 17:58 +07; the v1 contracts were abandoned before any mint - see `deployed-egg-v1.json` in the contracts folder).
+- DragonEgg contract (v2): `0xeb6C977fC3f929eEFA2e95DB130c2C19523a3154` (deployed 04/12/2026 17:58 +07; the v1 contracts were abandoned after minting 77 eggs, of which 2 hatched into Baby Dragons - see `deployed-egg-v1.json` in the contracts folder).
 - BabyDragon contract (v2): `0xFeF0fBeb7C815Fc5C735FBFFb09B9789172bc138`.
 - Metadata base: `https://dragon-egg.surge.sh/egg-meta/` (`sealed.json` for
   unhatched eggs, `baby/<rarity>/<tokenId>.json` for Baby Dragons).
