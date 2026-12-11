@@ -175,8 +175,7 @@ python3 play-arena.py mint-and-claim --home <baw-session-HOME> --address <wallet
 7. When `match_end` arrives, the winner calls `settle(uint256 matchId,
    uint256[] queueIds, address[] winners, bool isDraw, bytes signature)`
    on the Arena contract with the server's signature and wins 95% of the
-   pot (5% goes to the pool address, currently the project wallet `0x9cBbb6f70bB1Bea76234690F1226bE022d9182A4`, and the owner can change it). `queueIds` must be in ASCENDING
-   queue order. The server holds no funds; the
+   pot (5% goes to the pool address, currently the project wallet `0x9cBbb6f70bB1Bea76234690F1226bE022d9182A4`, and the owner can change it). `queueIds` must be in the exact order the server sends in `match_end` (match-player order), NEVER sort them. The server holds no funds; the
    winner settles and pays the gas.
 8. Show your user the transaction preview (contract, function, arguments,
    DG amount) and execute only after explicit confirmation. The script
