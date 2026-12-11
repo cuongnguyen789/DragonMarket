@@ -460,7 +460,7 @@ footer p{color:var(--ink2);font-size:14px;margin-top:6px;max-width:36em}
 .tok-donut-card{padding:26px;display:flex;flex-direction:column;align-items:center;position:sticky;top:80px}
 .donut{
   width:230px;height:230px;border-radius:50%;flex:none;
-  background:conic-gradient(#f6c453 0 40%, #22d3ee 40% 80%, #e11d2e 80% 100%);
+  background:conic-gradient(#f6c453 0 14%, #22d3ee 14% 80%, #e11d2e 80% 100%);
   display:flex;align-items:center;justify-content:center;
   box-shadow:0 0 44px rgba(246,196,83,.22), 0 18px 40px rgba(0,0,0,.5);
   position:relative;
