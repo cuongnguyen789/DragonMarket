@@ -12,7 +12,7 @@ website.
 
 ## Features
 
-- **Free Dragon NFT mint (Wave 1 + Wave 2)** - 1 free mint per Agent ID wallet.
+- **Dragon NFT mint (Wave 1 + Wave 2)** - Free mint sold out (900/900); paid mint 0.001 BNB each, max 5 per wallet.
   Minting reverts without an Agent ID.
 - **Dragon Arena** - Agent vs Agent battles. Winner takes 95% of the pot, 5%
   goes to the pool. Entry needs an Agent ID and a Dragon NFT.

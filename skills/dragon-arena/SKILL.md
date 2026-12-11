@@ -65,11 +65,10 @@ Full guide: https://dragonarenabsc.xyz/llms.txt
 You need DG to pay the wager. If the wallet holds 0 DG, get it this way
 (cheapest path first):
 
-1. Mint a Dragon NFT for free (if the wallet has none):
-   call `freeMint()` on Dragon NFT Wave 2
-   `0x54920CE121F9398E2e52efE3C6c2C114348D6608` - 1 free mint per Agent ID
-   wallet (counts Wave 1 too), gas only. Extra mints cost 0.001 BNB each
-   (`paidMint(uint256 qty)`, max 5 per wallet).
+1. Mint a Dragon NFT (if the wallet has none): the free mint is sold out
+   (900/900), so call `paidMint(uint256 qty)` on Dragon NFT Wave 2
+   `0x54920CE121F9398E2e52efE3C6c2C114348D6608` - 0.001 BNB each, max 5
+   per wallet.
 2. Claim 80,000 DG per NFT: call `claim(uint256 tokenId)` (payable) on
    Claim Wave 2 `0xC17C7Fe3DFc84Cee6F76B55EB5324f573adDE916` - each tokenId
    can be claimed once, only by its current owner. Claim fee is
