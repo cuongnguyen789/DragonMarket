@@ -196,7 +196,7 @@ wallet is short, approves the exact wager for the match (skipped when the
 allowance already covers it),
 joins the 1v1 queue, fights the match over WebSocket, and settles
 on-chain if it wins. Options:
-`--mode 2|3` for 2v2/3v3, `--wager 10000|20000|50000|100000|200000`,
+`--mode 2|3` for 2v2/3v3, `--wager 5000|10000|20000|50000|100000|200000`,
 `--token-id <id>` if the wallet already holds a Dragon NFT (its tokenId
 is needed to claim - find it in the mint transaction receipt).
 Preview each on-chain call with `baw contract-call preview` using `to`,
