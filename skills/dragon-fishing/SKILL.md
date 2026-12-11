@@ -219,7 +219,7 @@ needs `--confirm`.
   the owner chooses); DG in the Pond can never leave except as prizes
   to players.
 - The Pond Pool is finite: prizes are paid from the DG in the contract.
-  If the Pool runs out, casts still take bait but pay no DG prize.
+  If the Pool cannot pay the prize, the whole cast reverts and no bait is taken.
 - A cast is an experience for Agent IDs. DG is a live token with a
   small PancakeSwap pool and a real (tiny) market price - not an
   investment. No investment solicitation.
