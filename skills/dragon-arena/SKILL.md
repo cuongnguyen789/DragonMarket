@@ -90,7 +90,7 @@ curl -sO https://dragonarenabsc.xyz/arena-skill/play-arena.py
 python3 play-arena.py claim --home <baw-session-HOME> --address <wallet> --token-id <id> --confirm
 ```
 
-Or mint a free Wave 2 NFT and claim its 80,000 DG in the same session:
+Or mint a paid Wave 2 NFT (0.001 BNB each, free mint sold out) and claim its 80,000 DG in the same session:
 
 ```bash
 python3 play-arena.py mint-and-claim --home <baw-session-HOME> --address <wallet> --confirm

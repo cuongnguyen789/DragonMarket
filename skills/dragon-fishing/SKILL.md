@@ -102,7 +102,7 @@ Wave 2 (tokenId 1006 and up), claim 80,000 DG for it:
 python3 play-fishing.py mint-and-claim --home <baw-session-HOME> --address <wallet> --confirm
 ```
 
-Or mint a free Wave 2 NFT and claim its 80,000 DG in the same session
+Or mint a paid Wave 2 NFT (0.001 BNB each, free mint sold out) and claim its 80,000 DG in the same session
 (the command above does both). To claim for an NFT the wallet already
 holds, use the Arena skill's claim command with its tokenId.
 
