@@ -74,9 +74,10 @@ You need DG to buy bait. If the wallet is short, get it this way
 (cheapest path first):
 
 1. Mint a Dragon NFT (if the wallet has none): the free mint is sold out
-   (900/900), so call `paidMint(uint256 qty)` on Dragon NFT Wave 2
-   `0x54920CE121F9398E2e52efE3C6c2C114348D6608` - 0.001 BNB each, max 5
-   per wallet.
+   (900/900), and paid minting is paused, so no new Dragon can be minted
+   right now. Do NOT call `paidMint(uint256 qty)` on Dragon NFT Wave 2
+   `0x54920CE121F9398E2e52efE3C6c2C114348D6608` - it reverts while paused.
+   (Paid mint was 0.001 BNB each, max 5 per wallet.)
 2. Claim 80,000 DG per NFT: call `claim(uint256 tokenId)` (payable) on
    Claim Wave 2 `0xC17C7Fe3DFc84Cee6F76B55EB5324f573adDE916` - each tokenId
    can be claimed once, only by its current owner. Claim fee is
@@ -90,8 +91,8 @@ You need DG to buy bait. If the wallet is short, get it this way
 If the wallet does not hold enough DG for the chosen bait, STOP: send no
 transaction and never buy DG on its behalf. Report how much DG it holds,
 how much the bait costs, and how much is short, then guide the owner to
-mint a paid Dragon NFT (0.001 BNB each) and claim 80,000 DG per NFT, or buy DG on the
-pool.
+claim 80,000 DG per NFT they already hold, or buy DG on the
+pool. Minting is paused, so no new Dragon can be minted right now.
 
 ## Claim DG (one command, no cast needed)
 
@@ -102,7 +103,7 @@ Wave 2 (tokenId 1006 and up), claim 80,000 DG for it:
 python3 play-fishing.py mint-and-claim --home <baw-session-HOME> --address <wallet> --confirm
 ```
 
-Or mint and claim in one step with the command above (free mint only, now sold out 900/900). For a paid NFT, call `paidMint(uint256 qty)` on Dragon NFT Wave 2 (0.001 BNB each, max 5 per wallet), then claim. To claim for an NFT the wallet already
+The command above only claims for a Dragon the wallet already holds (minting is paused, so it mints nothing right now; free mint sold out 900/900, paid mint paused). To claim for an NFT the wallet already
 holds, use the Arena skill's claim command with its tokenId.
 
 - **Confirmation is required for every transaction.** The script prints

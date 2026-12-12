@@ -187,9 +187,9 @@ async function loadStats() {
     totalMinted = Number(tm1);
     // Wave 2: mint panel stats. No mintEnd on wave 2 (no time limit).
     // free/paid remaining are computed from the on-chain counters.
-    const [tm2, fm2, ended2] = await withRpcFallback(async (p) => {
+    const [tm2, fm2, ended2, paused2] = await withRpcFallback(async (p) => {
       const w = new ethers.Contract(CONFIG.NFT_WAVE2, NFT_WAVE2_ABI, p);
-      return [await w.totalMinted(), await w.freeMinted(), await w.mintEnded()];
+      return [await w.totalMinted(), await w.freeMinted(), await w.mintEnded(), await w.paused()];
     });
     totalMinted2 = Number(tm2);
     const freeLeft2 = CONFIG.WAVE2_FREE - Number(fm2);
@@ -202,11 +202,15 @@ async function loadStats() {
     $("freeLeftLine").textContent = "Free left: " + Math.max(0, freeLeft2) + " / " + CONFIG.WAVE2_FREE;
     $("mintStateLine").textContent = ended2
       ? "Wave 2 mint ended"
+      : paused2
+      ? "Wave 2 mint paused"
       : "Wave 2 live. No time limit, mint stays open until sold out";
     $("statMinted").textContent = (totalMinted + totalMinted2) + " / 4,000";
     $("statMarket").textContent = open ? "Open · " + feePct + "% fee" : "Not open yet";
     $("heroStatus").textContent = ended2
       ? "✦ Wave 2 mint has ended. Trade Dragons on the market below."
+      : paused2
+      ? "✦ Wave 2 mint is paused. " + totalMinted2 + " / " + CONFIG.WAVE2_TOTAL.toLocaleString("en-US") + " minted · " + Math.max(0, freeLeft2) + " free left. Claim 80,000 $DG per Dragon."
       : "✦ Wave 2 LIVE. " + totalMinted2 + " / " + CONFIG.WAVE2_TOTAL.toLocaleString("en-US") + " minted · " + Math.max(0, freeLeft2) + " free left. Mint now before they're gone.";
     await refreshMintButtons();
   } catch (e) {

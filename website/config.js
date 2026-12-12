@@ -1,6 +1,7 @@
 /* DRAGON (BSC). Site config.
  * All contracts are deployed and verified on BSC (56). DEPLOYED = true:
- * the site is live. Stats read on-chain and mint / buy / claim are enabled.
+ * the site is live. Stats read on-chain; buy / claim are enabled.
+ * Wave 2 minting is paused.
  */
 const CONFIG = {
   // ---- chain ----

@@ -10,8 +10,10 @@ Usage:
   It sends nothing and never needs --confirm.
   cast: approve the exact bait amount, call cast(baitIndex), read the result
   ONLY from the Cast event in the transaction receipt, and report it.
-  mint-and-claim: free-mint one Wave 2 NFT, then claim its 80,000 DG in the
-  same session. Both accept --dry-run to print the calls without sending.
+  mint-and-claim: free-mint one Wave 2 NFT, then claim its 80,000 DG in
+  the same session. Refuses while Wave 2 minting is paused (free mint sold
+  out 900/900, paid mint paused). Both accept --dry-run to print the calls
+  without sending.
 
   CONFIRMATION RULE: no transaction is ever sent without --confirm.
   Run a command once WITHOUT --confirm to review the printed call
@@ -77,6 +79,7 @@ SEL_HAS_CLAIMED = 'ce516507'
 SEL_OWNER_OF = '6352211e'
 SEL_FREE_SUPPLY = '9858cf19'
 SEL_FREE_MINT = '5b70ea9f'
+SEL_PAUSED = '5c975abb'  # keccak('paused()')[:4], verified with cast
 SEL_CLAIM = '379607f5'
 
 CAST_TOPIC0 = '0xd6bcf375d9e7d39aeef55460a96a3b3043f5d6b761e1753448b214bbde1effd1'
@@ -470,9 +473,16 @@ def cmd_claim(home, address, token_id, dry_run=False, confirm=False):
 def cmd_mint_and_claim(home, address, dry_run=False, confirm=False):
     """Free-mint one Wave 2 NFT, then claim its 80,000 DG in the same
     session. The minted tokenId is read from the mint receipt's Transfer
-    event, never guessed. Refuses when the wallet has no Agent ID, already
-    used its free mint, or no free slots are left. Sends nothing without
-    confirm=True (re-run with --confirm after reviewing the printed calls)."""
+    event, never guessed. Refuses while Wave 2 minting is paused (free mint
+    sold out 900/900, paid mint paused), when the wallet has no Agent ID,
+    already used its free mint, or no free slots are left. Sends nothing
+    without confirm=True (re-run with --confirm after reviewing the printed calls)."""
+    paused = int(eth_call(NFT_W2, '0x' + SEL_PAUSED), 16)
+    if paused == 1:
+        print('Wave 2 minting is PAUSED: no new Dragon can be minted right now '
+              '(free or paid). Use the Arena skill `claim --token-id <id>` for a '
+              'Dragon NFT the wallet already holds, or buy one on the market.')
+        return 1
     agent_id = balance_of(AGENT_ID, address)
     print(f'Agent ID balance: {agent_id}', flush=True)
     if agent_id == 0:
