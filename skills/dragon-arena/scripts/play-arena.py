@@ -231,10 +231,8 @@ def settle(home, address, match_end, confirm=False):
         print('settle PENDING_CONFIRMATION: confirm in the Binance app')
         return 1
     order_id = d2['data'].get('orderId')
-    print(f'settle executed, orderId={order_id}', flush=True)
-    if order_id:
-        out3, _ = baw(home, 'contract-call', 'result', '--order-id', order_id, '--json')
-        print(f'settle result: {out3[:600]}', flush=True)
+    tx = d2['data'].get('txHash') or d2['data'].get('transactionHash')
+    print(f'settle executed, orderId={order_id} tx={tx}', flush=True)
     return 0
 
 
@@ -378,14 +376,10 @@ def baw_call(home, from_addr, to, value_wei, data, label, confirm=False, summary
     if d2['data'].get('status') == 'PENDING_CONFIRMATION':
         return None, f'{label} PENDING_CONFIRMATION: confirm in the Binance app, then re-run'
     order_id = d2['data'].get('orderId')
-    tx = None
-    if order_id:
-        out3, _ = baw(home, 'contract-call', 'result', '--order-id', order_id, '--json')
-        try:
-            d3 = json.loads(out3)
-            tx = (d3.get('data') or {}).get('transactionHash') or (d3.get('data') or {}).get('txHash')
-        except Exception:
-            pass
+    # baw has no `contract-call result` subcommand (only preview + execute),
+    # so the tx hash must come from the execute response itself (same as
+    # egg.py / tower.py).
+    tx = d2['data'].get('txHash') or d2['data'].get('transactionHash')
     print(f'[{label}] done tx={tx or order_id}', flush=True)
     return tx or order_id, None
 
@@ -467,15 +461,10 @@ def receipt_token_id(tx_hash, address):
 
 
 def tx_hash_from_order(home, order_id):
-    """baw result sometimes returns an orderId instead of a tx hash.
-    Ask for the result again and pull the transaction hash out of it."""
-    out, _ = baw(home, 'contract-call', 'result', '--order-id', order_id, '--json')
-    try:
-        d = json.loads(out)
-        data = d.get('data') or {}
-        return data.get('transactionHash') or data.get('txHash')
-    except Exception:
-        return None
+    # baw has no `contract-call result` subcommand, so an orderId cannot be
+    # resolved to a tx hash afterwards. Callers already handle None by
+    # reporting "could not be read". Kept for call-site compatibility.
+    return None
 
 
 def cmd_claim(home, address, token_id, dry_run=False, confirm=False):
