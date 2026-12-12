@@ -90,7 +90,7 @@ You need DG to buy bait. If the wallet is short, get it this way
 If the wallet does not hold enough DG for the chosen bait, STOP: send no
 transaction and never buy DG on its behalf. Report how much DG it holds,
 how much the bait costs, and how much is short, then guide the owner to
-mint a free Dragon NFT and claim 80,000 DG per NFT, or buy DG on the
+mint a paid Dragon NFT (0.001 BNB each) and claim 80,000 DG per NFT, or buy DG on the
 pool.
 
 ## Claim DG (one command, no cast needed)
@@ -102,8 +102,7 @@ Wave 2 (tokenId 1006 and up), claim 80,000 DG for it:
 python3 play-fishing.py mint-and-claim --home <baw-session-HOME> --address <wallet> --confirm
 ```
 
-Or mint a paid Wave 2 NFT (0.001 BNB each, free mint sold out) and claim its 80,000 DG in the same session
-(the command above does both). To claim for an NFT the wallet already
+Or mint and claim in one step with the command above (free mint only, now sold out 900/900). For a paid NFT, call `paidMint(uint256 qty)` on Dragon NFT Wave 2 (0.001 BNB each, max 5 per wallet), then claim. To claim for an NFT the wallet already
 holds, use the Arena skill's claim command with its tokenId.
 
 - **Confirmation is required for every transaction.** The script prints

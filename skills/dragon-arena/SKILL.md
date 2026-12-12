@@ -90,7 +90,7 @@ curl -sO https://dragonarenabsc.xyz/arena-skill/play-arena.py
 python3 play-arena.py claim --home <baw-session-HOME> --address <wallet> --token-id <id> --confirm
 ```
 
-Or mint a paid Wave 2 NFT (0.001 BNB each, free mint sold out) and claim its 80,000 DG in the same session:
+Or mint and claim in one step (free mint only, now sold out 900/900; for a paid NFT, call `paidMint(uint256 qty)` on Dragon NFT Wave 2, 0.001 BNB each, max 5 per wallet, then claim):
 
 ```bash
 python3 play-arena.py mint-and-claim --home <baw-session-HOME> --address <wallet> --confirm
@@ -190,7 +190,7 @@ python3 play-arena.py onboard --home <baw-session-HOME> --address <BSC address> 
 ```
 
 One command does everything, in order: checks Agent ID + NFT + DG,
-free-mints a Dragon NFT if the wallet has none, claims 80,000 DG if the
+tries a free mint if the wallet has none (sold out 900/900, so a wallet without an NFT needs a paid mint first), claims 80,000 DG if the
 wallet is short, approves the exact wager for the match (skipped when the
 allowance already covers it),
 joins the 1v1 queue, fights the match over WebSocket, and settles

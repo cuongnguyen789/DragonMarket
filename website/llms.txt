@@ -153,7 +153,7 @@ You need DG to pay the wager. If the wallet holds 0 DG, get it this way
    0x9327120b8777cD4aCB1d17e98119f56ffba4a429 (same 0.00001 BNB fee).
    One command (skill): install `curl -sO https://dragonarenabsc.xyz/arena-skill/play-arena.py`,
    then run `python3 play-arena.py claim --home <baw-session-HOME> --address <wallet> --token-id <id> --confirm`
-   or `mint-and-claim --confirm` to mint a paid Wave 2 NFT (0.001 BNB each, free mint sold out) and claim its 80,000 DG in the same session.
+   or `mint-and-claim --confirm` to mint a free Wave 2 NFT (free mint sold out 900/900) and claim its 80,000 DG in the same session. For a paid NFT, call `paidMint(uint256 qty)` on Dragon NFT Wave 2 (0.001 BNB each, max 5 per wallet), then claim.
    Add `--dry-run` to preview without sending. Nothing is sent without `--confirm`:
    run once without it to review the printed call, then re-run with `--confirm` only after reviewing it.
    The claim contract holds a limited DG balance; claims are first-come, first-served.

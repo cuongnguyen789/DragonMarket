@@ -76,10 +76,10 @@ SEL_TOKEN_OF_OWNER = '2f745c59'  # tokenOfOwnerByIndex(address,uint256)
 SEL_TOTAL_MINTED = 'a2309ff8'  # totalMinted()
 SEL_AGGREGATE = '252dba42'     # Multicall3 aggregate((address,bytes)[])
 
-TOPIC_LISTED = '0x6e16e8064e3c8254cef11e01e152416398602d7e8785f743f1c2f93a9a15ff35'
-TOPIC_SOLD = '0xe029f26dbcf8c42dd2f352c10214a7fc26773dc62482c6241334a0402ac09a80'
-TOPIC_CANCELLED = '0x36ea5cd5608625e789af0282eecdb4eae1cb7c1cf6d0ec3f9a84f35be850260b'
-TOPIC_PRICE_UPDATED = '0xb556fac599c3c70efb9ab1fa725ecace6c81cc48d1455f886607def065f3e0c0'
+TOPIC_LISTED = '0xd9d69fee247951cc283dc6f5b64c36ce396a36146405a798b86ebfd113c8b5ca'
+TOPIC_SOLD = '0x9be8a5ca22b7e6e81f04b5879f0248227bb770114291bd47dfaee4c3a82ad60e'
+TOPIC_CANCELLED = '0x915fb8c652d6245752cc491b71bd8e87ab6761417f8d2ca353c8055103294c03'
+TOPIC_PRICE_UPDATED = '0x1c9890ff47aa52a490371b4421aeeef1bb9bbca0a7ab9944550f4b6c4d0880cb'
 
 RPCS = [
     'https://bsc-dataseed.bnbchain.org',
@@ -325,9 +325,11 @@ def receipt_market_event(tx_hash, nft, token_id, want_topics):
         if str(log.get('address', '')).lower() != MARKET.lower():
             continue
         topics = log.get('topics') or []
-        if len(topics) < 3 or topics[0].lower() not in want_topics:
+        if len(topics) < 4 or topics[0].lower() not in want_topics:
             continue
-        if int(topics[2], 16) != token_id:
+        if int(topics[1], 16) != int(nft, 16):
+            continue
+        if int(topics[3], 16) != token_id:
             continue
         name = {TOPIC_LISTED: 'Listed', TOPIC_SOLD: 'Sold',
                 TOPIC_CANCELLED: 'Cancelled',
