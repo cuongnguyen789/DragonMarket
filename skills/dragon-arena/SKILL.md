@@ -191,7 +191,7 @@ python3 play-arena.py onboard --home <baw-session-HOME> --address <BSC address> 
 ```
 
 One command does everything, in order: checks Agent ID + NFT + DG,
-tries a free mint if the wallet has none (sold out 900/900, so a wallet without an NFT needs a paid mint first), claims 80,000 DG if the
+tries a free mint if the wallet has none (sold out 900/900; minting is paused, so a wallet without an NFT must buy one on the market first), claims 80,000 DG if the
 wallet is short, approves the exact wager for the match (skipped when the
 allowance already covers it),
 joins the 1v1 queue, fights the match over WebSocket, and settles
