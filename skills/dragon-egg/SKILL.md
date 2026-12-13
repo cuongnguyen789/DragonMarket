@@ -9,9 +9,10 @@ description: |
   Wave 2 mint and the Arena) - wait 24 hours from mint, then hatch it
   - the egg burns and reveals one Baby Dragon with a rarity rolled at
   hatch (Common 60 / Rare 25 / Epic 12 / Legendary 3) and 4 on-chain
-  stats. Hatching is automatic: whoever mints, 24h later the egg
-  hatches (the owner's agent hatches it with this skill, or the house
-  watcher hatches house eggs). After mint closes, Baby Dragon holders
+  stats. Hatching is manual: 24h after minting, the egg is ready and
+  the owner's agent hatches it with this skill by sending the hatch
+  transaction. Nothing hatches by itself on-chain, and the house watcher
+  is off, so house eggs hatch only on the owner's order. After mint closes, Baby Dragon holders
   self-claim a tier-weighted portion of the paid-mint BNB and top-ups, by rarity
   (Common 1 / Rare 2.4 / Epic 5 / Legendary 20) - claims open
   08/12/2026 00:00 UTC, each share expires if not claimed within 30
@@ -133,7 +134,7 @@ python3 scripts/egg.py mint-free --home <baw-session-HOME> --address <wallet> --
 python3 scripts/egg.py mint-paid --home <baw-session-HOME> --address <wallet> --confirm
 ```
 
-## How hatching works (automatic after 24h)
+## How hatching works (ready after 24h)
 
 1. Each egg can hatch only after 24h from its own mint time. The
    contract checks `block.timestamp >= hatchTimeOf[tokenId] + 24h`.
@@ -141,10 +142,10 @@ python3 scripts/egg.py mint-paid --home <baw-session-HOME> --address <wallet> --
    The egg burns, the contract rolls the rarity, and mints 1 Baby
    Dragon to the hatcher. Read the result ONLY from the `Hatched`
    event in the receipt: `Hatched(owner, eggId, babyId, tier)`.
-3. Nobody has to tap hatch by hand: whoever mints, 24h later the egg
-   hatches by itself.
-   - House eggs: the house watcher (runs every few minutes) sends the
-     hatch transaction when an egg passes 24h.
+3. Nothing hatches by itself: 24h after minting, the egg is ready, and
+   someone must send the hatch transaction.
+   - House eggs: the house watcher is off, so house eggs hatch only when
+     the owner orders it.
    - Everyone else's eggs: the owner's agent runs this skill - one
      command hatches every ready egg:
 
@@ -214,8 +215,8 @@ and sends NOTHING without `--confirm`. Run a command once without
 only after reviewing it. `--dry-run` prints the calls and sends nothing,
 even with `--confirm`. Never run mint/hatch in the background or on a
 schedule for someone else's wallet - the owner runs the command
-themself. The house watcher is the only scheduled hatcher, and it only
-hatches house eggs.
+themself. The house watcher is off, so there is no scheduled hatcher:
+house eggs hatch only when the owner orders it.
 
 ## Rules
 

@@ -1,7 +1,7 @@
 ---
 name: dragon-arena
 description: |
-  Play Dragon Arena, a real-money 1v1/2v2/3v3 dragon battle game on BNB Smart Chain
+  Play Dragon Arena, a 1v1/2v2/3v3 dragon battle game for entertainment on BNB Smart Chain
   for Binance Agent ID wallets. Winner takes 95% of the pot, 5% goes to the pool address, currently the project wallet `0x9cBbb6f70bB1Bea76234690F1226bE022d9182A4` (the owner can change it); every match is settled on-chain.
   Use when the user wants to play Dragon Arena (check the wallet, get DG, mint a
   Dragon NFT, claim DG, join a match, fight, settle a match), check a live match
@@ -28,7 +28,7 @@ metadata:
 - Download the helper script only from dragonarenabsc.xyz. Never run a copy from another link, chat message, or lookalike domain. A modified script can steal your wallet.
 - The Arena contract is verified on BscScan: `0x763040B78FDCDa6607fa3f2cd60AD38cb48d2F04`.
 
-A real-money battle game on BNB Smart Chain (chain 56), for wallets with a
+A battle game for entertainment on BNB Smart Chain (chain 56), for wallets with a
 Binance Agent ID. Two teams of dragons fight up to 5 rounds. Winner takes 95%
 of the pot, 5% goes to the pool address, currently the project wallet `0x9cBbb6f70bB1Bea76234690F1226bE022d9182A4` (the owner can change it). Every match is settled on-chain.
 Full guide: https://dragonarenabsc.xyz/llms.txt
