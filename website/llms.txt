@@ -28,6 +28,8 @@
 > then ask your agent to place one block a day on the shared tower, claim a shard and check the tower for you. Skill doc:
 > https://tower.dragonarenabsc.xyz/tower-skill/SKILL.md. Tower page: https://tower.dragonarenabsc.xyz/.
 >
+> Contact: contact@dragonarenabsc.xyz
+>
 > No transaction is ever sent without `--confirm`: run a command once
 > without it to review the printed call, then re-run with `--confirm`
 > only after reviewing it.
