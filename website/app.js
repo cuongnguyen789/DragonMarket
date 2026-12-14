@@ -272,11 +272,16 @@ async function loadListings() {
     if (totalMinted === 0) await loadStats();
     const mktIface = new ethers.Interface(MKT_ABI);
     // Unified market: scan Wave 1 (1..totalMinted) + Wave 2
-    // (1006..1005+totalMinted2. Minting is sequential).
+    // (1006..1005+totalMinted2. Minting is sequential) + BabyDragon
+    // (1..babyTotalMinted), all listed on the same market contract.
     const items = [];
     for (let i = 1; i <= totalMinted; i++) items.push({ nft: CONFIG.NFT, tokenId: i });
     const end2 = 1005 + (totalMinted2 || 0);
     for (let i = 1006; i <= end2; i++) items.push({ nft: CONFIG.NFT_WAVE2, tokenId: i });
+    try {
+      const babyTotal = Number(await withRpcFallback((p) => new ethers.Contract(CONFIG.BABY, NFT_ABI, p).totalMinted()));
+      for (let i = 1; i <= babyTotal; i++) items.push({ nft: CONFIG.BABY, tokenId: i });
+    } catch (e) { /* baby scan is best-effort; Dragon stats still show */ }
     const calls = items.map((it) => ({ target: CONFIG.MARKET, callData: mktIface.encodeFunctionData("getListing", [it.nft, it.tokenId]) }));
     const ret = await multicall(calls);
     listingsCache = new Map();
@@ -286,7 +291,9 @@ async function loadListings() {
         const [seller, price, isActive] = mktIface.decodeFunctionResult("getListing", r);
         if (isActive) {
           const rec = { tokenId: items[i].tokenId, nft: items[i].nft, seller, priceWei: price, price: ethers.formatEther(price) };
-          listingsCache.set(items[i].tokenId, rec);
+          // Cache is keyed by Dragon tokenId for My Dragons; BabyDragon ids
+          // overlap Wave 1 ids, so keep them out of the cache.
+          if (items[i].nft !== CONFIG.BABY) listingsCache.set(items[i].tokenId, rec);
           active.push(rec);
         }
       } catch (e) { /* not listed */ }

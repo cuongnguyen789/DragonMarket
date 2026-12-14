@@ -14,6 +14,7 @@ const CONFIG = {
   // ---- contracts (all deployed and verified on BSC) ----
   NFT: "0xfC191B76041498B14dCAE3c802Af3389C74263e6",
   NFT_WAVE2: "0x54920CE121F9398E2e52efE3C6c2C114348D6608", // Wave 2. Deployed 27 Nov 2026, Sourcify exact_match
+  BABY: "0xFeF0fBeb7C815Fc5C735FBFFb09B9789172bc138", // BabyDragon. Hatched from eggs, also listed on the same market
   TOKEN: "0x28BeC6903a7b956b9789ca6C20377B4e169C0ee8",
   CLAIM: "0x9327120b8777cD4aCB1d17e98119f56ffba4a429",
   CLAIM_WAVE2: "0xC17C7Fe3DFc84Cee6F76B55EB5324f573adDE916", // Wave 2 claim (80,000 DG/NFT). Deployed 27 Nov 2026, Sourcify exact_match
