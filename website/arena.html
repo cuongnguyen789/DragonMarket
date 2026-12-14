@@ -198,12 +198,6 @@
   .lobby-foe { background: rgba(0,0,0,.35); border: 1px solid rgba(212,175,55,.4); border-radius: 10px; padding: 8px; min-width: 90px; text-align: center; }
   /* tournament bracket (Dragon Cup) */
   .tourn-card { position: relative; background: linear-gradient(180deg, #241a08, #120d04); border: 2px solid transparent; border-radius: 12px; padding: 14px; overflow: hidden; }
-  .tourn-prize-table { max-width: 420px; margin: 10px auto; }
-  .tourn-prize-table table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  .tourn-prize-table th, .tourn-prize-table td { padding: 5px 8px; border-bottom: 1px solid rgba(212,175,55,.25); text-align: left; }
-  .tourn-prize-table th { color: #ffd700; font-family: 'Cinzel', serif; }
-  .tourn-prize-table td:last-child { text-align: right; font-weight: 700; color: #ffd700; }
-  .tourn-prize-table tr.total td { border-top: 2px solid rgba(212,175,55,.5); font-weight: 800; }
   .tourn-note { text-align: center; color: #c9a96a; font-size: 12px; margin: 8px auto; max-width: 560px; line-height: 1.5; }
   .tourn-chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 10px 0; max-height: 180px; overflow-y: auto; }
   .tourn-chip { background: rgba(0,0,0,.4); border: 1px solid rgba(212,175,55,.35); border-radius: 8px; padding: 5px 8px; font-size: 12px; min-width: 84px; text-align: center; }
@@ -1700,14 +1694,8 @@ try {
 
 // ---- TOURNAMENT. DRAGON CUP (cancelled) ----
 // 100 players, single elimination, best-of-3 matches. Entry 0.002 BNB.
-// Prize pool $120 + 30,000,000 DG. Every player is paid:
-// 1st $15 + 5,000,000 DG / 2nd $10 + 3,000,000 / 3rd $8 + 2,000,000 / 4th $5 + 1,000,000 /
-// 5th-9th $3 + 700,000 each / 10th-20th $2 + 500,000 each /
-// 21st-50th $1 + 300,000 each / 51st-100th $0.30 + 20,000 each.
-// Registration Dec 1, 05:00 – Dec 3, 05:00 (UTC); tournament Dec 3, 17:00 (UTC).
-// Paid in BNB at payout price. If fewer than 100 register by Dec 3, 05:00,
-// the server cancels on-chain and the contract refunds 100% of the entry
-// (0.002 BNB) plus 50,000 $DG self-claim consolation per registrant.
+// CANCELLED on Dec 3, 2026: fewer than 100 registered, entry fees refunded
+// 100% on-chain. No tournament took place and no prizes were paid.
 // NOTE: the tourn* simulation functions below are legacy (test only). The
 // live card reads the DragonCup contract via refreshCup() and registers
 // via cupJoin(). Do not re-enable the simulation on the live site.
@@ -1745,7 +1733,7 @@ function cupStatusLine() {
   const now = Math.floor(Date.now() / 1000);
   if (now < cupState.start) return '📝 Registration opens ' + cupFmtTime(cupState.start) + ' (UTC) · ' + cupState.count + '/' + TOURN_SIZE + ' players';
   if (cupState.open) return '📝 Registration OPEN · ' + cupState.count + '/' + TOURN_SIZE + ' players · closes ' + cupFmtTime(cupState.end) + ' (UTC)';
-  return '⏳ Registration closed · ' + cupState.count + '/' + TOURN_SIZE + ' players · tournament starts Dec 3, 17:00 (UTC)';
+  return '❌ Tournament cancelled. Entry fees refunded 100%.';
 }
 async function refreshCup() {
   try {
@@ -2075,20 +2063,7 @@ function renderTourn() {
   if (!body || !tourn) return;
   let html = '';
   html += `<div style="text-align:center;font-size:15px;font-weight:800;color:#ffd700;">${cupStatusLine()}</div>`;
-  html += `<div class="tourn-prize-table"><table>
-    <tr><th>Place</th><th>Prize ($)</th><th>Prize ($DG)</th></tr>
-    <tr><td>🥇 1st</td><td>$15</td><td>5,000,000</td></tr>
-    <tr><td>🥈 2nd</td><td>$10</td><td>3,000,000</td></tr>
-    <tr><td>🥉 3rd</td><td>$8</td><td>2,000,000</td></tr>
-    <tr><td>4th</td><td>$5</td><td>1,000,000</td></tr>
-    <tr><td>5th - 9th</td><td>$3</td><td>700,000 each</td></tr>
-    <tr><td>10th - 20th</td><td>$2</td><td>500,000 each</td></tr>
-    <tr><td>21st - 50th</td><td>$1</td><td>300,000 each</td></tr>
-    <tr><td>51st - 100th</td><td>$0.30</td><td>20,000 each</td></tr>
-    <tr class="total"><td>Total pool</td><td>$120</td><td>30,000,000</td></tr>
-    <tr><td colspan="3" style="text-align:center; color:#c9a96a; font-size:12px;">Prizes paid in BNB at the payout-time BNB price</td></tr>
-  </table></div>`;
-  html += `<p class="tourn-note">Entry 0.002 BNB (Agent only, no NFT needed) · Best-of-3 every match (first to 2 game wins). All 100 players win a prize. Nobody leaves empty-handed. Tournament starts Dec 3, 17:00 (UTC). If fewer than 100 register by Dec 3, 05:00 (UTC), the server cancels the tournament on-chain and the contract refunds 100% of the entry (0.002 BNB) plus 50,000 $DG self-claim consolation. Winners self-claim BNB + $DG from the Cup contract by rank (7-day claim window).</p>`;
+  html += `<p class="tourn-note" style="text-align:center;">The Dragon Cup was cancelled on Dec 3, 2026. Only 1 player registered (100 needed), the entry fee was refunded in full, and no tournament took place.</p>`;
   if (tourn.status === 'registering') {
     if (cupState) {
       html += `<p class="tourn-note" style="text-align:center;">${cupStatusLine()}<br>Entry 0.002 BNB · Agent ID only, no NFT needed · Cup contract <a href="https://bscscan.com/address/0x114724f55a3BD4f4E1b36C8B3ad5D92B7B5744c6" target="_blank" rel="noopener" style="color:#ffd700;">0x1147…44c6</a></p>`;
