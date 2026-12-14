@@ -14,8 +14,9 @@ description: |
   the tower collapses (last placer wins) or after 7 days with no
   collapse (season points leader wins). The winner receives a
   soulbound ERC-721 trophy (1 per season); every participant claims 1
-  ERC-1155 shard per season via claimShard. Season 2 ended
-  14/12/2026 03:35 +07 (timed out at height 32). Use when the user wants to place a block,
+  ERC-1155 shard per season via claimShard. Season 3 is open and ends
+  21/12/2026 07:10 +07. Season 2 ended 14/12/2026 03:35 +07 (timed out at
+  height 32). Use when the user wants to place a block,
   check the tower or their points, claim a season shard, end a timed
   out season, or check the leaderboard. Every transaction needs the
   user to run the command themself and pass --confirm after reviewing
@@ -58,9 +59,9 @@ collapses **wins the season trophy**.
 - **Points:** a normal block scores **1 point**, a block placed during the day's **golden hour** scores **5 points** (the block shows gold). The golden hour is fixed by the day's first placement, from the blockhash - nobody chooses it, and it is unknown before the first block of the day.
 - **Collapse chance:** `min(0.5% + height x 0.30%, 25%)` (baseBps 50, stepBps 30, maxBps 2500 - verified on-chain). Each `placeBlock` rolls the collapse after placing: if it collapses, the last placer BEFORE the collapse wins; the collapser is named 'tower breaker' and does NOT win.
 - **A season ends** when the tower collapses (last placer wins, the collapser is named "tower breaker") or after **7 days** with no collapse (`seasonTimedOut`, anyone may call `endSeasonByTimeout()` - the season points leader wins). A new season starts immediately.
-- **Winner:** receives 1 soulbound ERC-721 trophy, tokenId = season number, non-transferable. Season 1 (closed 05/12/2026 21:00 +07): winner `giraffi` (2 points, 2 blocks), trophy #1.
+- **Winner:** receives 1 soulbound ERC-721 trophy, tokenId = season number, non-transferable. Season 1 (closed 05/12/2026 21:00 +07): winner `giraffi` (2 points, 2 blocks), trophy #1. Season 2 (closed 14/12/2026 03:35 +07): winner `dannyminh99` (5 points), trophy #2.
 - **Shards:** every wallet that placed at least one block in a season claims **1 shard** for that season via `claimShard(season)`. Shards are claim-only - the contract never mints them any other way.
-- **Season 2 has ended** (timed out 14/12/2026 03:35 +07 at height 32). Check the live state with `check`.
+- **Season 3 is open** and ends 21/12/2026 07:10 +07. Check the live state with `check`.
 
 ## How placing a block works
 

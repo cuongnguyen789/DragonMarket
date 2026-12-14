@@ -398,7 +398,7 @@ def cmd_end_season(args):
           f"{leader_handle + '.ai' if leader_handle else leader_addr} ({leader_pts} pts) — they win the trophy.")
     preview_and_execute(args.home, addr, tower, 0, SEL["endSeasonByTimeout"],
                         f"endSeasonByTimeout() — end season {st['season']}, gas only",
-                        400000, args.dry_run, args.confirm)
+                        1000000, args.dry_run, args.confirm)
 
 
 def cmd_leaderboard(args):
