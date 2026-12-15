@@ -75,7 +75,7 @@ You need DG to pay the wager. If the wallet holds 0 DG, get it this way
    can be claimed once, only by its current owner. Claim fee is
    0.00001 BNB per NFT (paid to the project wallet) plus gas. Claim
    deadline: 17 May 2027. 80,000 DG pays for 16 matches at the 5,000 DG
-   tier. Claim opens 30 November 2026.
+   tier. Claim opened 30 November 2026 at 07:00 UTC.
    Wave 1 NFT holders claim 100,000 DG per NFT instead, from Claim Wave 1
    `0x9327120b8777cD4aCB1d17e98119f56ffba4a429` (same 0.00001 BNB fee).
 3. Or buy DG on PancakeSwap (DG/WBNB pair above) - the pool is small, so
