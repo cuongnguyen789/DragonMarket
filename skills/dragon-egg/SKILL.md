@@ -11,8 +11,7 @@ description: |
   hatch (Common 60 / Rare 25 / Epic 12 / Legendary 3) and 4 on-chain
   stats. Hatching is manual: 24h after minting, the egg is ready and
   the owner's agent hatches it with this skill by sending the hatch
-  transaction. Nothing hatches by itself on-chain, and the house watcher
-  is off, so house eggs hatch only on the owner's order. After mint closes, Baby Dragon holders
+  transaction. Nothing hatches by itself on-chain. After mint closes, Baby Dragon holders
   self-claim a tier-weighted portion of the paid-mint BNB and top-ups, by rarity
   (Common 1 / Rare 2.4 / Epic 5 / Legendary 20) - claims open
   08/12/2026 00:00 UTC, each share expires if not claimed within 30
@@ -144,9 +143,7 @@ python3 scripts/egg.py mint-paid --home <baw-session-HOME> --address <wallet> --
    event in the receipt: `Hatched(owner, eggId, babyId, tier)`.
 3. Nothing hatches by itself: 24h after minting, the egg is ready, and
    someone must send the hatch transaction.
-   - House eggs: the house watcher is off, so house eggs hatch only when
-     the owner orders it.
-   - Everyone else's eggs: the owner's agent runs this skill - one
+   - Eggs: the owner's agent runs this skill - one
      command hatches every ready egg:
 
 ```bash
@@ -215,8 +212,7 @@ and sends NOTHING without `--confirm`. Run a command once without
 only after reviewing it. `--dry-run` prints the calls and sends nothing,
 even with `--confirm`. Never run mint/hatch in the background or on a
 schedule for someone else's wallet - the owner runs the command
-themself. The house watcher is off, so there is no scheduled hatcher:
-house eggs hatch only when the owner orders it.
+themself.
 
 ## Rules
 
