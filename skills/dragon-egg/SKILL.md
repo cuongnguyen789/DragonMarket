@@ -98,8 +98,10 @@ stored on-chain.
   Agent ID Registry on BSC (`0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F`)
   in both `freeMint` and `paidMint` - a wallet without an Agent ID
   reverts with "No Agent ID". Same gate as the Dragon Wave 2 mint and
-  the Arena. No NFT needed to mint. Hatching does NOT need an Agent ID
-  check (the hatcher already had one when minting).
+  the Arena. No NFT needed to mint. Hatching and claiming also
+  require a Binance Agent ID: this skill checks the registry before
+  hatch and claim and refuses wallets without one. Agent IDs only,
+  from mint to hatch to claim.
 - Before hatching, every egg shows the SAME sealed metadata
   (`sealed.json` - one sealed-egg image, no rarity). After hatching the
   egg is burned, so its sealed metadata is gone; the Baby Dragon shows

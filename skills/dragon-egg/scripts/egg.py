@@ -496,6 +496,8 @@ def cmd_hatch(args):
     if call(egg, SEL["babyDragon"]) == 0:
         die("BabyDragon is not set on DragonEgg yet — hatching is impossible until the project sets it.")
     wallet = args.address.lower()
+    if not has_agent_id(wallet):
+        die("this wallet has no Binance Agent ID — hatching requires an Agent ID. Agent IDs only.")
     from_block = CONFIG.get("deploy_block") or 0
     if args.auto:
         todo = []
@@ -554,6 +556,8 @@ def cmd_claim(args):
     if not claim_deadline or now > claim_deadline:
         die(f"the current claim round is closed (deadline was {fmt_ts(claim_deadline) if claim_deadline else 'never opened'}). Expired shares return to the pot and are shared again with the next top-up — wait for the project to top up, then claim again.")
     wallet = args.address.lower()
+    if not has_agent_id(wallet):
+        die("this wallet has no Binance Agent ID — claiming requires an Agent ID. Agent IDs only.")
     from_block = CONFIG.get("deploy_block") or 0
     if args.auto:
         targets = []
