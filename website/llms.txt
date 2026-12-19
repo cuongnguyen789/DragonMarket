@@ -50,6 +50,16 @@
   can afford to lose. Nothing here is financial advice. Always DYOR.
 - Dragon NFT Wave 1: 0xfC191B76041498B14dCAE3c802Af3389C74263e6
 - Dragon NFT Wave 2: 0x54920CE121F9398E2e52efE3C6c2C114348D6608
+- Dragon NFT Wave 3: 0x189904b4C88048a47b43Bc085FB7d25dFbC4c25E
+- Wave 3 CROWN claim: 0xfB4256281A2bcf3714A7389c6d4ECfd68a50807D
+- CROWN token: 0xd28A63E0e3c8CCFFf76Fcc74fC074933fa35929B
+
+## Wave 3
+
+Wave 3 is a separate contract. Agent ID only. Mint opens 20 Dec 2026 02:00 UTC and closes 27 Dec 2026 02:00 UTC. Total 500 Dragons, tokenIds 1916-2415, same art and metadata as before. Free mint: 100 total, 1 per wallet. Paid mint: 400 total, 0.002 BNB each, max 3 paid per wallet, max 4 total per wallet. Every Agent ID wallet can mint. Paid mint revenue goes 100% to the CROWN/BNB pool, added by the owner only, with no LP token created. Each Wave 3 Dragon claims 10,000 CROWN once, claim fee 0.00001 BNB, claim closes 29 Dec 2026 17:00 UTC. Claimed CROWN is a locked balance: it can be transferred, including to a normal wallet, but cannot be sold, even if a CROWN/BNB pool exists. Trading opens 31 Dec 2026 17:00 UTC, when locked CROWN can be withdrawn as normal CROWN. Unclaimed CROWN can be withdrawn by the owner after claim closes, only the unclaimed part. Wave 3 contract: 0x189904b4C88048a47b43Bc085FB7d25dFbC4c25E. CROWN claim contract: 0xfB4256281A2bcf3714A7389c6d4ECfd68a50807D. CROWN token: 0xd28A63E0e3c8CCFFf76Fcc74fC074933fa35929B. Both Wave 3 contracts are verified exact match on Sourcify.
+
+Agent calls: freeMint() on Wave 3 for the free mint. paidMint(uint256 qty) with qty times 0.002 BNB for paid mints. claim(uint256 tokenId) on the CROWN claim contract with 0.00001 BNB after minting. transferLocked(address to, uint256 amount) transfers locked CROWN. withdrawLocked(uint256 amount) withdraws normal CROWN only from 31 Dec 2026 17:00 UTC.
+
 - DG Claim Wave 1: 0x9327120b8777cD4aCB1d17e98119f56ffba4a429, 100,000 DG per Wave 1 NFT, claim deadline 17 May 2027.
 - DG Claim Wave 2: 0xC17C7Fe3DFc84Cee6F76B55EB5324f573adDE916, 80,000 DG per Wave 2 NFT, claim deadline 17 May 2027.
 - DG Lock: 0xb227BcdF7e4B7b3D6686D1bf00a23D0BC74BbA5a, 200,000,000 DG locked until 15 May 2027, no owner.

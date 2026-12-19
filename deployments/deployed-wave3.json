@@ -1,0 +1,49 @@
+{
+  "wave3": "0x189904b4C88048a47b43Bc085FB7d25dFbC4c25E",
+  "wave3DeployTx": "0x931f122d74d09510dacfc6e6ba0889cf887d96afb78f823bba45ad24350e81cd",
+  "wave3Block": 140274971,
+  "wave3GasUsed": "2234272",
+  "wave3ReadBack": {
+    "owner": "0xdE0b742753E3A2bfE7a7D2F247eF1ab2515dae13",
+    "registry": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
+    "crown": "0xd28A63E0e3c8CCFFf76Fcc74fC074933fa35929B",
+    "wbnb": "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+    "mintOpen": "1797732000",
+    "mintClose": "1798336800",
+    "maxSupply": "500",
+    "freeSupply": "100",
+    "paidSupply": "400",
+    "paidPrice": "2000000000000000",
+    "tokenIdStart": "1916",
+    "baseURI": "https://dragon-bsc.surge.sh/metadata/",
+    "totalMinted": "0"
+  },
+  "claim": "0xfB4256281A2bcf3714A7389c6d4ECfd68a50807D",
+  "claimDeployTx": "0x531ab73ea369121ac22971249d1e25e48c00e5e715c85ddcb8a7a50afb15ff03",
+  "claimBlock": 140274983,
+  "claimGasUsed": "1114563",
+  "claimReadBack": {
+    "owner": "0xdE0b742753E3A2bfE7a7D2F247eF1ab2515dae13",
+    "crown": "0xd28A63E0e3c8CCFFf76Fcc74fC074933fa35929B",
+    "wave3": "0x189904b4C88048a47b43Bc085FB7d25dFbC4c25E",
+    "registry": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
+    "feeRecipient": "0xdE0b742753E3A2bfE7a7D2F247eF1ab2515dae13",
+    "claimAmount": "10000000000000000000000",
+    "claimFee": "10000000000000",
+    "claimDeadline": "1798563600",
+    "tradingOpen": "1798736400"
+  },
+  "claimFundTx": "0xc10b2d4a7dbc44f7d7208dc1a0c6295ed9a9ef8dc331be922c3566df77078f6b",
+  "claimFundCrown": "5000000",
+  "deployer": "0xdE0b742753E3A2bfE7a7D2F247eF1ab2515dae13",
+  "deployedAt": "2026-12-19T14:42:58.419Z",
+  "standardJson": {
+    "wave3": "standard_wave3_DragonWave3_2026-12-19T14-42-42-156Z.json",
+    "claim": "standard_wave3_DragonWave3CrownClaim_2026-12-19T14-42-42-897Z.json"
+  },
+  "verification": {
+    "sourcify": "exact_match creation+runtime both contracts",
+    "bscscan": "Wave3 external verification submitted via Sourcify guid z21ped7clbt6jv6bjcdhndsswukwvr8v5l7zqwwnmc78da4tmr; claim hit Etherscan daily limit 500 submissions, retry later",
+    "website": "dragonarenabsc.xyz updated Wave3 section llms config skill arena-skill, live 200"
+  }
+}

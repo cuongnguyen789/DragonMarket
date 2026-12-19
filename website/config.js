@@ -17,6 +17,9 @@ const CONFIG = {
   BABY: "0xFeF0fBeb7C815Fc5C735FBFFb09B9789172bc138", // BabyDragon. Hatched from eggs, also listed on the same market
   TOKEN: "0x28BeC6903a7b956b9789ca6C20377B4e169C0ee8",
   CLAIM: "0x9327120b8777cD4aCB1d17e98119f56ffba4a429",
+  NFT_WAVE3: "0x189904b4C88048a47b43Bc085FB7d25dFbC4c25E", // Wave 3, Sourcify exact_match
+  CLAIM_WAVE3_CROWN: "0xfB4256281A2bcf3714A7389c6d4ECfd68a50807D", // Wave 3 CROWN claim, Sourcify exact_match
+  CROWN: "0xd28A63E0e3c8CCFFf76Fcc74fC074933fa35929B",
   CLAIM_WAVE2: "0xC17C7Fe3DFc84Cee6F76B55EB5324f573adDE916", // Wave 2 claim (80,000 DG/NFT). Deployed 27 Nov 2026, Sourcify exact_match
   LOCK: "0xb227BcdF7e4B7b3D6686D1bf00a23D0BC74BbA5a",
   MARKET: "0x035E3BdF5656C6F3AF890f8243A5aa684cc99125", // DragonMarketV2. ONE market for Wave 1 + Wave 2 (deployed 28 Nov 2026, Sourcify exact_match). Replaces Market V1 0xF45E54... (7 V1 listings stay on V1 until re-listed here).
@@ -62,6 +65,7 @@ const CONFIG = {
   WAVE2_FREE: 900,
   WAVE2_MAX_PAID: 5, // paid mints per wallet
   WAVE2_CLAIM_PER_NFT: "80000", // $DG per Wave 2 Dragon (claim contract deployed 27 Nov 2026)
+  WAVE3_TOTAL: 500, WAVE3_FREE: 100, WAVE3_PAID: 400, WAVE3_PRICE_BNB: "0.002", WAVE3_MAX_PAID: 3, WAVE3_CLAIM_CROWN: "10000",
 
   // ---- launch state ----
   DEPLOYED: true, // live: all contract addresses above are deployed
