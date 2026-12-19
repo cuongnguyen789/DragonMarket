@@ -5,6 +5,9 @@
 const ZERO = "0x0000000000000000000000000000000000000000";
 const LIVE = CONFIG.DEPLOYED && CONFIG.NFT !== ZERO && CONFIG.MARKET !== ZERO;
 const WAVE2_LIVE = CONFIG.DEPLOYED && CONFIG.NFT_WAVE2 && CONFIG.NFT_WAVE2 !== ZERO;
+const WAVE3_LIVE = CONFIG.DEPLOYED && CONFIG.NFT_WAVE3 && CONFIG.NFT_WAVE3 !== ZERO;
+const WAVE3_MINT_OPEN = 1797732000; // 20 Dec 2026 02:00 UTC
+const WAVE3_MINT_CLOSE = 1798336800; // 27 Dec 2026 02:00 UTC
 const CLAIM_LIVE = CONFIG.DEPLOYED && CONFIG.CLAIM !== ZERO;
 const CLAIM_WAVE2_LIVE = CONFIG.DEPLOYED && CONFIG.CLAIM_WAVE2 && CONFIG.CLAIM_WAVE2 !== ZERO;
 const LOCK_LIVE = CONFIG.DEPLOYED && CONFIG.LOCK !== ZERO;
@@ -160,16 +163,15 @@ function lockCountdownText(releaseTs) {
 }
 
 /* ---------------- live state ---------------- */
-// Mint panel shows WAVE 2 (DragonWave2). Wave 1 is closed (1,005/4,000).
-// Market / My Dragons use the unified DragonMarketV2 (Wave 1 + Wave 2).
+// Mint panel shows WAVE 3 (DragonWave3), the current mint.
 async function loadStats() {
   if (!LIVE) {
-    $("mintCount").textContent = "0 / 2,995";
-    $("freeLeftLine").textContent = "Free left: " + CONFIG.WAVE2_FREE + " / " + CONFIG.WAVE2_FREE;
-    $("mintStateLine").textContent = "Mint not open yet. Contracts deploying soon";
+    $("mintCount").textContent = "0 / 500";
+    $("freeLeftLine").textContent = "Free left: " + CONFIG.WAVE3_FREE + " / " + CONFIG.WAVE3_FREE;
+    $("mintStateLine").textContent = "Wave 3 mint opens 20 Dec 2026 02:00 UTC";
     $("statMinted").textContent = "0 / 4,000";
     $("statMarket").textContent = "Not available";
-    $("heroStatus").textContent = "✦ Mint opens soon. Connect your wallet to be ready.";
+    $("heroStatus").textContent = "✦ Wave 3 mint opens 20 Dec 2026 at 02:00 UTC. Connect your wallet to be ready.";
     $("mintFreeBtn").disabled = true;
     $("mintPaidBtn").disabled = true;
     $("claimBtn").disabled = true;
@@ -185,33 +187,39 @@ async function loadStats() {
     });
     const open = true; // DragonMarketV2: always open
     totalMinted = Number(tm1);
-    // Wave 2: mint panel stats. No mintEnd on wave 2 (no time limit).
-    // free/paid remaining are computed from the on-chain counters.
-    const [tm2, fm2, ended2, paused2] = await withRpcFallback(async (p) => {
+    // Wave 2 total only feeds the overall minted stat. The mint panel is Wave 3.
+    const tm2 = await withRpcFallback(async (p) => {
       const w = new ethers.Contract(CONFIG.NFT_WAVE2, NFT_WAVE2_ABI, p);
-      return [await w.totalMinted(), await w.freeMinted(), await w.mintEnded(), await w.paused()];
+      return await w.totalMinted();
     });
     totalMinted2 = Number(tm2);
-    const freeLeft2 = CONFIG.WAVE2_FREE - Number(fm2);
-    mintEndTs = 0; // wave 2 has no deadline
+    const [tm3, fm3] = await withRpcFallback(async (p) => {
+      const w = new ethers.Contract(CONFIG.NFT_WAVE3, NFT_WAVE3_ABI, p);
+      return [await w.totalMinted(), await w.freeMinted()];
+    });
+    const totalMinted3 = Number(tm3);
+    const freeLeft3 = CONFIG.WAVE3_FREE - Number(fm3);
+    const nowSec = Math.floor(Date.now() / 1000);
+    const mintState3 = nowSec < WAVE3_MINT_OPEN
+      ? "Wave 3 mint opens 20 Dec 2026 02:00 UTC"
+      : nowSec >= WAVE3_MINT_CLOSE
+      ? "Wave 3 mint closed"
+      : "Wave 3 mint live. Closes 27 Dec 2026 02:00 UTC";
+    mintEndTs = 0;
     const cdBox = $("countdownBox");
     if (cdBox) cdBox.style.display = "none";
     const feePct = (Number(bps) / 100).toString();
-    $("mintCount").textContent = totalMinted2 + " / " + CONFIG.WAVE2_TOTAL.toLocaleString("en-US");
-    $("mintBar").style.width = Math.min(100, (totalMinted2 / CONFIG.WAVE2_TOTAL) * 100) + "%";
-    $("freeLeftLine").textContent = "Free left: " + Math.max(0, freeLeft2) + " / " + CONFIG.WAVE2_FREE;
-    $("mintStateLine").textContent = ended2
-      ? "Wave 2 mint ended"
-      : paused2
-      ? "Wave 2 mint paused"
-      : "Wave 2 live. No time limit, mint stays open until sold out";
-    $("statMinted").textContent = (totalMinted + totalMinted2) + " / 4,000";
+    $("mintCount").textContent = totalMinted3 + " / " + CONFIG.WAVE3_TOTAL.toLocaleString("en-US");
+    $("mintBar").style.width = Math.min(100, (totalMinted3 / CONFIG.WAVE3_TOTAL) * 100) + "%";
+    $("freeLeftLine").textContent = "Free left: " + Math.max(0, freeLeft3) + " / " + CONFIG.WAVE3_FREE;
+    $("mintStateLine").textContent = mintState3;
+    $("statMinted").textContent = (totalMinted + totalMinted2 + totalMinted3) + " / 4,000";
     $("statMarket").textContent = open ? "Open · " + feePct + "% fee" : "Not open yet";
-    $("heroStatus").textContent = ended2
-      ? "✦ Wave 2 mint has ended. Trade Dragons on the market below."
-      : paused2
-      ? "✦ Wave 2 mint is paused. " + totalMinted2 + " / " + CONFIG.WAVE2_TOTAL.toLocaleString("en-US") + " minted · " + Math.max(0, freeLeft2) + " free left. Claim 80,000 $DG per Dragon."
-      : "✦ Wave 2 LIVE. " + totalMinted2 + " / " + CONFIG.WAVE2_TOTAL.toLocaleString("en-US") + " minted · " + Math.max(0, freeLeft2) + " free left. Mint now before they're gone.";
+    $("heroStatus").textContent = nowSec < WAVE3_MINT_OPEN
+      ? "✦ Wave 3 mint opens 20 Dec 2026 at 02:00 UTC. " + totalMinted3 + " / 500 minted · " + Math.max(0, freeLeft3) + " free left. Claim 10,000 CROWN per Dragon."
+      : nowSec >= WAVE3_MINT_CLOSE
+      ? "✦ Wave 3 mint has closed. " + totalMinted3 + " / 500 minted."
+      : "✦ Wave 3 LIVE. " + totalMinted3 + " / 500 minted · " + Math.max(0, freeLeft3) + " free left. Mint closes 27 Dec 2026 at 02:00 UTC.";
     await refreshMintButtons();
   } catch (e) {
     $("mintStateLine").textContent = "Couldn't load mint info. Try refreshing the page.";
@@ -221,38 +229,40 @@ async function loadStats() {
 async function refreshMintButtons() {
   const freeBtn = $("mintFreeBtn");
   const paidBtn = $("mintPaidBtn");
-  if (!WAVE2_LIVE) { freeBtn.disabled = true; paidBtn.disabled = true; return; }
+  if (!WAVE3_LIVE) { freeBtn.disabled = true; paidBtn.disabled = true; return; }
   try {
-    const [fm2, tm2, ended2, paused2] = await withRpcFallback(async (pp) => {
-      const w = new ethers.Contract(CONFIG.NFT_WAVE2, NFT_WAVE2_ABI, pp);
-      return [await w.freeMinted(), await w.totalMinted(), await w.mintEnded(), await w.paused()];
+    const [fm3, pm3, tm3] = await withRpcFallback(async (pp) => {
+      const w = new ethers.Contract(CONFIG.NFT_WAVE3, NFT_WAVE3_ABI, pp);
+      return [await w.freeMinted(), await w.paidMinted(), await w.totalMinted()];
     });
-    const freeLeft2 = CONFIG.WAVE2_FREE - Number(fm2);
-    const totalLeft2 = CONFIG.WAVE2_TOTAL - Number(tm2);
-    if (ended2 || paused2) {
+    const freeLeft3 = CONFIG.WAVE3_FREE - Number(fm3);
+    const paidLeft3 = CONFIG.WAVE3_PAID - Number(pm3);
+    const totalLeft3 = CONFIG.WAVE3_TOTAL - Number(tm3);
+    const nowSec = Math.floor(Date.now() / 1000);
+    if (nowSec < WAVE3_MINT_OPEN || nowSec >= WAVE3_MINT_CLOSE || totalLeft3 <= 0) {
       freeBtn.disabled = true; paidBtn.disabled = true;
-      freeBtn.textContent = ended2 ? "Mint ended" : "Mint paused";
-      paidBtn.textContent = ended2 ? "Mint ended" : "Mint paused";
+      const label = totalLeft3 <= 0 ? "Sold out" : nowSec < WAVE3_MINT_OPEN ? "Mint opens 20 Dec 02:00 UTC" : "Mint closed";
+      freeBtn.textContent = label;
+      paidBtn.textContent = label;
       return;
     }
-    freeBtn.disabled = freeLeft2 <= 0;
-    freeBtn.textContent = freeLeft2 <= 0 ? "Free sold out" : "Mint FREE · Agent ID";
-    paidBtn.disabled = totalLeft2 <= 0;
-    paidBtn.textContent = totalLeft2 <= 0 ? "Sold out" : "Mint · 0.001 BNB";
+    freeBtn.disabled = freeLeft3 <= 0;
+    freeBtn.textContent = freeLeft3 <= 0 ? "Free sold out" : "Mint FREE · Agent ID";
+    paidBtn.disabled = paidLeft3 <= 0;
+    paidBtn.textContent = paidLeft3 <= 0 ? "Paid sold out" : "Mint · 0.002 BNB";
     if (account) {
-      const [freeMine, paidMine, w1Mine] = await withRpcFallback(async (pp) => {
-        const w = new ethers.Contract(CONFIG.NFT_WAVE2, NFT_WAVE2_ABI, pp);
-        return [await w.freeMintedBy(account), await w.paidMintedBy(account), await w.mintedWave1(account)];
+      const [freeMine, paidMine] = await withRpcFallback(async (pp) => {
+        const w = new ethers.Contract(CONFIG.NFT_WAVE3, NFT_WAVE3_ABI, pp);
+        return [await w.freeMintedBy(account), await w.paidMintedBy(account)];
       });
       const myTotal = Number(freeMine) + Number(paidMine);
-      $("myMintCount").textContent = myTotal + " / 6";
-      $("myFreeClaimed").textContent = (Number(freeMine) > 0 || Number(w1Mine) > 0) ? "yes" : "no";
-      // Free: 1 per wallet counting wave 1. Paid: max 5 per wallet.
-      if (Number(freeMine) > 0 || Number(w1Mine) > 0) freeBtn.disabled = true;
-      if (Number(paidMine) >= CONFIG.WAVE2_MAX_PAID) paidBtn.disabled = true;
-      if (myTotal >= 1 + CONFIG.WAVE2_MAX_PAID) {
+      $("myMintCount").textContent = myTotal + " / 4";
+      $("myFreeClaimed").textContent = Number(freeMine) > 0 ? "yes" : "no";
+      if (Number(freeMine) > 0) freeBtn.disabled = true;
+      if (Number(paidMine) >= CONFIG.WAVE3_MAX_PAID) paidBtn.disabled = true;
+      if (myTotal >= 1 + CONFIG.WAVE3_MAX_PAID) {
         freeBtn.disabled = true; paidBtn.disabled = true;
-        $("mintNote").textContent = "This wallet already holds its maximum for Wave 2: 1 free + 5 paid Dragons.";
+        $("mintNote").textContent = "This wallet already holds its maximum for Wave 3: 1 free + 3 paid Dragons.";
       }
     }
   } catch (e) { /* keep buttons as-is */ }
@@ -601,15 +611,15 @@ async function sendTx(label, fn) {
 
 async function mintFree() {
   const s = await ensureSigner();
-  if (!s || !WAVE2_LIVE) return;
-  const nft = new ethers.Contract(CONFIG.NFT_WAVE2, NFT_WAVE2_ABI, s);
-  await sendTx("Mint Dragon (FREE)", () => nft.freeMint());
+  if (!s || !WAVE3_LIVE) return;
+  const nft = new ethers.Contract(CONFIG.NFT_WAVE3, NFT_WAVE3_ABI, s);
+  await sendTx("Mint Wave 3 Dragon (FREE)", () => nft.freeMint());
 }
 async function mintPaid() {
   const s = await ensureSigner();
-  if (!s || !WAVE2_LIVE) return;
-  const nft = new ethers.Contract(CONFIG.NFT_WAVE2, NFT_WAVE2_ABI, s);
-  await sendTx("Mint Dragon (0.001 BNB)", () => nft.paidMint(1, { value: ethers.parseEther(CONFIG.PAID_PRICE_BNB) }));
+  if (!s || !WAVE3_LIVE) return;
+  const nft = new ethers.Contract(CONFIG.NFT_WAVE3, NFT_WAVE3_ABI, s);
+  await sendTx("Mint Wave 3 Dragon (0.002 BNB)", () => nft.paidMint(1, { value: ethers.parseEther(CONFIG.WAVE3_PRICE_BNB) }));
 }
 async function claimDg() {
   const s = await ensureSigner();

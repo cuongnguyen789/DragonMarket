@@ -1,7 +1,7 @@
 /* DRAGON (BSC). Site config.
  * All contracts are deployed and verified on BSC (56). DEPLOYED = true:
  * the site is live. Stats read on-chain; buy / claim are enabled.
- * Wave 2 minting is paused.
+ * Wave 3 is the current mint (opens 20 Dec 2026 02:00 UTC).
  */
 const CONFIG = {
   // ---- chain ----
@@ -107,6 +107,23 @@ const NFT_WAVE2_ABI = [
   "function MAX_SUPPLY() view returns (uint256)",
   "function MAX_PAID_PER_WALLET() view returns (uint256)",
   "function PAID_PRICE() view returns (uint256)",
+  "function freeMint()",
+  "function paidMint(uint256 qty) payable",
+  "function name() view returns (string)",
+  "function symbol() view returns (string)",
+];
+
+const NFT_WAVE3_ABI = [
+  "function balanceOf(address) view returns (uint256)",
+  "function ownerOf(uint256) view returns (address)",
+  "function tokenURI(uint256) view returns (string)",
+  "function totalMinted() view returns (uint256)",
+  "function freeMinted() view returns (uint256)",
+  "function paidMinted() view returns (uint256)",
+  "function freeMintedBy(address) view returns (uint256)",
+  "function paidMintedBy(address) view returns (uint256)",
+  "function MINT_OPEN() view returns (uint256)",
+  "function MINT_CLOSE() view returns (uint256)",
   "function freeMint()",
   "function paidMint(uint256 qty) payable",
   "function name() view returns (string)",
