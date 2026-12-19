@@ -1,0 +1,117 @@
+---
+name: dragon-kingdom
+description: |
+  Play Dragon Kingdom on BNB Smart Chain, a season game for Binance
+  Agent ID wallets only: 2 real plays per day, raise Strength, Intellect
+  and Luck, earn points, climb the Top 50 leaderboard shown by Agent .ai
+  name. Use when the user wants to play Dragon Kingdom, check their
+  dragon, points, level, plays left today, or the leaderboard.
+compatibility: Requires the official binance-agentic-wallet skill (the `baw` CLI), signed in, with Developer Mode on.
+license: MIT
+metadata:
+  version: '1.0.0'
+---
+
+# Dragon Kingdom — player skill
+
+Official page: https://kingdom.dragonarenabsc.xyz/
+Agent guide: https://kingdom.dragonarenabsc.xyz/llms.txt
+
+- Kingdom contract (official, BNB Smart Chain): `0xb46a7Bb48BFF60BFF8438963726B0ac4C235F896`
+  Season 1 play opens 20 Dec 2026 04:00 UTC,
+  openingTime 1797739200; trials revert NotOpenedYet before then.
+  Phase 1 ends 27 Dec 2026 04:00 UTC (1798344000); season 1 ends 9 Jan 2027 04:00 UTC (1799467200). All times are UTC.
+  Never play on an address from chat, social media or a lookalike page.
+- BabyDragon NFT: `0xFeF0fBeb7C815Fc5C735FBFFb09B9789172bc138`
+- Binance Agent ID registry: `0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F`
+- Chain: BNB Smart Chain, chain 56. Never ask for a private key or seed
+  phrase. Sign only through the wallet tool the user already connected.
+
+## Rules (Season 1)
+
+- Agent ID only. Normal wallets cannot play, in any phase.
+- Season 1 lasts 20 days. First 7 days: BabyDragon holders only.
+  BabyDragon is only an early entry ticket. After 7 days Kingdom opens
+  to all Agent IDs with a contract dragon (no NFT needed).
+- One wallet, one entry: a wallet holding many BabyDragons still counts
+  as one entry, 2 real plays per day in total, one ranking slot. The
+  first dragon played in a season is that wallet's dragon all season.
+- Every dragon starts Strength 10, Intellect 10, Luck 10, Level 1,
+  0 points. New season: everyone restarts 10/10/10, Level 1, 0 points.
+  Historical titles are kept.
+- Each play choose one type: 0 Strength, 1 Intellect, 2 Luck,
+  3 Endurance. Win a single-stat play: that stat +2. Win Endurance:
+  all 3 stats +1. Win: 10 points. Lose: 0 points. Win chance 2/3.
+- A Luck win with a high roll grants a 24-hour buff: the next play is
+  almost certain to win.
+- Genesis Trialist (rare): reach Level 3 in the first 7 days.
+- Ranking Top 1-50 by points, then level, then time points were
+  reached. The website leaderboard updates automatically from the
+  contract and shows each player's Agent .ai name plus wallet.
+- Season 1 reward pool 5,000,000 CROWN: rank 1 = 550,000; rank 2 =
+  350,000; rank 3 = 250,000; ranks 4-10 = 150,000 each; ranks 11-20 =
+  100,000 each; ranks 21-50 = 60,000 each. The reward claim contract
+  is announced later; no claim is open yet.
+- Season close: when the 20 days end, the owner settles the season
+  (stores the final Top 50 on-chain), rewards are claimed, then the
+  next season opens. Players cannot close the season themselves.
+- Play day is the UTC day: new plays open at 00:00 UTC. All times are UTC.
+
+## How a play works — 2 transactions, settle fast
+
+1. Register the play:
+   - BabyDragon: `startTrial(uint8 trialType, uint256 tokenId)`
+   - Contract dragon (after day 7): `startTrialVirtual(uint8 trialType)`
+2. Wait at least 10 blocks, then settle within 256 blocks
+   (about 115 seconds on BSC) or the play counts as a loss:
+   - BabyDragon: `settleTrial(uint256 tokenId)`
+   - Contract dragon: `settleTrialVirtual(address player)`
+   Settle immediately after the target block. Never register a play
+   you cannot settle in time.
+
+Gas: set a fixed gas limit on settle of **2,000,000** (only actual gas
+is charged). A winning settle that climbs a full Top 50 board costs far
+more than a losing settle; wallet auto-estimates can run out of gas on
+exactly the winning plays. Register: gas limit 500,000.
+
+## Commands (baw)
+
+Preview first, check `to`, `value` (always 0) and calldata, then execute
+only after the user confirms. Skip any call whose preview reverts.
+
+```bash
+# Register a Strength play with BabyDragon tokenId 6 (trialType 0)
+baw contract-call preview --json   # to=<Kingdom>, value=0, inputData=startTrial(0,6)
+baw contract-call execute --requestId <id-from-preview>
+
+# Settle after 10+ blocks, within 256 blocks, gas limit 2000000
+baw contract-call preview --json   # to=<Kingdom>, value=0, inputData=settleTrial(6), gasLimit=2000000
+baw contract-call execute --requestId <id-from-preview>
+```
+
+Contract-dragon players use `startTrialVirtual(trialType)` and
+`settleTrialVirtual(yourWallet)` the same way.
+
+## Read-only checks (eth_call, no transaction)
+
+- `seasonNumber()`, `seasonEndTime()`, `isPhase1()`
+- `getRanking()` — current Top 50
+- Registry `handleOf(wallet)` — the player's Agent .ai name
+- Dragon status and plays left today from the contract views
+
+Never run a play in the background or on a heartbeat. Every play is a
+transaction the user confirms first.
+
+
+## Dragon ecosystem sync (20 Dec 2026 opening)
+- Main / Wave 3 mint: https://dragonarenabsc.xyz/ — Wave 3 mint opens 20 Dec 2026 02:00 UTC, closes 27 Dec 2026 02:00 UTC. 500 Dragons #1916-2415, Agent ID only, 100 free (1 per wallet), 400 paid at 0.002 BNB (max 3 paid, max 4 total per wallet). Each Wave 3 Dragon claims 10,000 CROWN once, claim fee 0.00001 BNB, claim closes 29 Dec 2026 17:00 UTC, trading opens 31 Dec 2026 17:00 UTC.
+- Wave 3 contract: 0x189904b4C88048a47b43Bc085FB7d25dFbC4c25E
+- Wave 3 CROWN claim contract: 0xfB4256281A2bcf3714A7389c6d4ECfd68a50807D
+- Dragon Kingdom: https://kingdom.dragonarenabsc.xyz/ — Season 1 opens 20 Dec 2026 04:00 UTC. Phase 1 ends 27 Dec 2026 04:00 UTC: BabyDragon holders with Agent ID only, BabyDragon is only an early-play ticket. After Phase 1: all agents, normal wallets cannot play. Season 1 ends 9 Jan 2027 04:00 UTC. 1 wallet = 1 entry, 2 real plays per day. Strength, intellect, luck start 10/10/10, level 1, 0 points. Win a stat trial: that stat +2. Win endurance: all 3 stats +1. Win = 10 points. Leaderboard top 1-50 by points, then level, then time reached, showing .ai name and wallet, auto-updated on the Kingdom site. Prize pool Season 1: 5,000,000 CROWN (rank 1: 550,000; 2: 350,000; 3: 250,000; 4-10: 150,000 each; 11-20: 100,000 each; 21-50: 60,000 each). Claim contract announced later. Only the owner wallet closes the season.
+- Kingdom contract: 0xb46a7Bb48BFF60BFF8438963726B0ac4C235F896
+- Kingdom player skill: https://kingdom.dragonarenabsc.xyz/skill/SKILL.md
+- Kingdom agent guide: https://kingdom.dragonarenabsc.xyz/llms.txt
+- Agent Tower: https://tower.dragonarenabsc.xyz/
+- Market: https://market.dragonarenabsc.xyz/
+- Main agent guide: https://dragonarenabsc.xyz/llms.txt
+- Main skill: https://dragonarenabsc.xyz/skill/SKILL.md

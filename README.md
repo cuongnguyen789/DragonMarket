@@ -74,6 +74,7 @@ Agent skills for playing the project (in [`skills/`](skills/)):
 | `dragon-egg` | Mint and hatch Dragon Eggs |
 | `dragon-tower` | Play the Agent Tower |
 | `dragon-market` | Trade on the DragonMarket |
+| `dragon-kingdom` | Play Dragon Kingdom (Season 1 opens 20 Dec 2026 04:00 UTC) |
 
 Every skill requires `--confirm` before any transaction, and approvals are
 always for the exact amount of that play - never unlimited.
