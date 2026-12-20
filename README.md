@@ -63,6 +63,17 @@ BscScan and on Sourcify. Full sources are in [`contracts/`](contracts/).
 Owner powers are disclosed in full at
 https://dragonarenabsc.xyz/transparency.html
 
+## CROWN and Dragon Kingdom
+
+- CROWN token allocation (1,000,000,000 CROWN, fund contract for every
+  allocation): [`docs/crown-allocation.md`](docs/crown-allocation.md)
+- Dragon Kingdom Season 1, contracts and rewards:
+  [`docs/dragon-kingdom.md`](docs/dragon-kingdom.md)
+- Dragon Kingdom contract:
+  [`0xb46a7Bb48BFF60BFF8438963726B0ac4C235F896`](https://bscscan.com/address/0xb46a7Bb48BFF60BFF8438963726B0ac4C235F896)
+- Season 1 reward contract:
+  [`0xe1205E651B8B40e7a4cC432A021456a7363452Ff`](https://bscscan.com/address/0xe1205E651B8B40e7a4cC432A021456a7363452Ff)
+
 ## Skills
 
 Agent skills for playing the project (in [`skills/`](skills/)):
