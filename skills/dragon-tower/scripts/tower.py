@@ -87,6 +87,8 @@ SEL = {
     "currentLeader": "0xac4bd53a",
     "decisions": "0x031fda88",
     "judgmentPointsOf": "0xfad0a3ce",
+    "judgmentReachedAt": "0x81f71606",
+    "collapserOf": "0x56fe08e7",
     "pointsOf": "0x16dbf1a5",
     "playersOfSeason": "0x0af95964",
     "canReveal": "0x946d8f12",
@@ -504,10 +506,30 @@ def preview_and_execute(home, address, to, input_data, what, gas_limit,
     if not order_id:
         die(f"execute failed: {json.dumps(ex)[:500]}")
     if tx:
-        print(f"Done. tx: {tx} (https://bscscan.com/tx/{tx})")
+        print(f"Sent. tx: {tx} (https://bscscan.com/tx/{tx})")
+        wait_for_receipt(tx, what)
     else:
         print(f"Done. orderId: {order_id}")
     return {"status": status, "orderId": order_id, "txHash": tx}
+
+
+def wait_for_receipt(tx, what, timeout=180):
+    """Wait until the tx is mined successfully before any next step.
+    A reverted tx stops everything; a timeout stops with instructions
+    instead of blindly sending the next transaction."""
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        receipt = rpc("eth_getTransactionReceipt", [tx])
+        if receipt:
+            if receipt.get("status") == "0x1":
+                print(f"Confirmed on-chain: {what}")
+                return receipt
+            die(f"transaction reverted on-chain ({what}): {tx} - "
+                f"nothing further was sent.")
+        time.sleep(2)
+    die(f"transaction not confirmed within {timeout}s ({what}): {tx} - "
+        f"check it on BscScan, then re-run the same command; completed "
+        f"steps are skipped automatically.")
 
 
 def state_path(args):
@@ -519,15 +541,25 @@ def state_path(args):
 
 def load_state(path):
     if os.path.exists(path):
+        if os.name == "posix" and os.stat(path).st_mode & 0o077:
+            print(f"WARNING: state file {path} is readable by other "
+                  f"users on this machine. It holds secret salts - "
+                  f"restrict it (chmod 600) and keep a private backup. "
+                  f"Losing it means that day scores 0; leaking it before "
+                  f"reveal lets others copy your prediction.",
+                  file=sys.stderr)
         return json.load(open(path))
     return {"entries": {}}
 
 
 def save_state(path, state):
     tmp = path + ".tmp"
-    with open(tmp, "w") as f:
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as f:
         json.dump(state, f, indent=2)
     os.replace(tmp, path)
+    if os.name == "posix":
+        os.chmod(path, 0o600)  # owner read/write only: secret salts
 
 
 def print_state(st):
@@ -615,24 +647,43 @@ def cmd_enter(args):
     onchain = "0x" + call_raw(tower_addr(), check_data)[-32:].hex()
     if onchain != ph:
         die("local prediction hash does not match contract computePredHash.")
-    reason = args.reason or (
-        f"{args.style} style: collapse {st['collapse_bps']} bps per "
-        f"placement at height {st['height']}, day {st['day']}.")
-    reason_hash = "0x" + keccak256(reason.encode()).hex()
-    # mode 2 = Agentic, action 1 = Place / 0 = Skip
+    # Honest mode label: the built-in baseline formula is Rule (mode 1).
+    # Agentic (mode 2) only when the agent wrote its own reason for
+    # today's decision. Default: --reason given -> agentic, else rule.
+    mode_name = args.mode or ("agentic" if args.reason else "rule")
+    if mode_name == "agentic":
+        if not args.reason:
+            die("--mode agentic needs --reason \"<your own reason for "
+                "today>\". Using the built-in formula is --mode rule.")
+        reason = args.reason
+        reason_hash = "0x" + keccak256(reason.encode()).hex()
+        rule_hash, mode = ZERO_HASH, 2
+    else:
+        reason = args.rule or (
+            f"tower.py baseline {args.style} style: place while "
+            f"collapse chance <= 100 bps, documented prediction "
+            f"formulas, day {st['day']}.")
+        rule_hash = "0x" + keccak256(reason.encode()).hex()
+        reason_hash, mode = ZERO_HASH, 1
+    print(f"Decision mode: {mode_name} (mode {mode})")
+    # action 1 = Place / 0 = Skip
     data = (SEL["commitAndAct"] + ph[2:] + reason_hash[2:]
-            + ZERO_HASH[2:] + pad_u256(2)
+            + rule_hash[2:] + pad_u256(mode)
             + pad_u256(1 if pred["actionPlace"] else 0))
     path = state_path(args)
     if args.confirm and not args.dry_run:
         state = load_state(path)
         state["entries"][str(st["day"])] = {
             "day": st["day"], "season": st["season"], "prediction": pred,
-            "salt": salt, "reason": reason, "revealed": False,
+            "salt": salt, "reason": reason, "mode": mode_name,
+            "revealed": False,
         }
         save_state(path, state)
         print(f"Saved prediction + secret salt to {path} "
-              f"(keep it private until reveal).")
+              f"(owner-only permissions).")
+        print("BACK IT UP privately now: losing this file means "
+              "today scores 0. Never publish it before reveal - "
+              "anyone with the salt can copy your prediction.")
     res = preview_and_execute(
         args.home, addr, tower_addr(), data,
         f"commitAndAct day {st['day']} "
@@ -670,6 +721,22 @@ def cmd_record(args):
                         args.dry_run, args.confirm)
 
 
+def settle_step(args, to, data, what, gas):
+    """Send one settle transaction and wait for it (preview_and_execute
+    waits for the receipt). Returns False when the wallet is waiting
+    for in-app confirmation: the caller must stop, not send the next
+    transaction on top of a pending one."""
+    res = preview_and_execute(args.home, args.address, to, data, what,
+                              gas, args.dry_run, args.confirm)
+    if res is not None and res.get("status") == "PENDING_CONFIRMATION":
+        print(f"STOPPED at step: {what}. Confirm it in the Binance app "
+              f"(same wallet, Wallet screen), then re-run `settle` - "
+              f"completed steps are checked on-chain and skipped, "
+              f"nothing is sent twice.")
+        return None
+    return res if res is not None else True
+
+
 def cmd_settle(args):
     st = tower_state()
     print_state(st)
@@ -684,45 +751,45 @@ def cmd_settle(args):
     entries.sort(key=lambda e: e["day"])
     for e in entries:
         day = e["day"]
-        # 1. Golden hour of that day.
+        # 1. Golden hour of that day. Each step waits for its own
+        # transaction; a pending in-app confirmation stops settle.
         if not call_u256(t, SEL["goldenSettled"], day) \
                 and not call_u256(t, SEL["goldenMissed"], day):
             end_block = call_u256(t, SEL["dayEndBlock"], day)
             recorded = call_bytes32(t, SEL["recordedBlockhash"], end_block)
             if recorded != ZERO_HASH:
-                preview_and_execute(
-                    args.home, addr, t,
-                    SEL["settleGoldenDay"] + pad_u256(day),
-                    f"settleGoldenDay({day})", 500000,
-                    args.dry_run, args.confirm)
+                if settle_step(args, t,
+                               SEL["settleGoldenDay"] + pad_u256(day),
+                               f"settleGoldenDay({day})", 500000) is None:
+                    return
             elif block_number() > end_block + 256:
-                preview_and_execute(
-                    args.home, addr, t,
-                    SEL["markGoldenMissed"] + pad_u256(day),
-                    f"markGoldenMissed({day})", 200000,
-                    args.dry_run, args.confirm)
+                if settle_step(args, t,
+                               SEL["markGoldenMissed"] + pad_u256(day),
+                               f"markGoldenMissed({day})", 200000) is None:
+                    return
             elif block_number() > end_block:
-                preview_and_execute(
-                    args.home, addr, t,
-                    SEL["recordBlockhash"] + pad_u256(end_block),
-                    f"recordBlockhash({end_block})", 200000,
-                    args.dry_run, args.confirm)
-                preview_and_execute(
-                    args.home, addr, t,
-                    SEL["settleGoldenDay"] + pad_u256(day),
-                    f"settleGoldenDay({day})", 500000,
-                    args.dry_run, args.confirm)
+                if settle_step(args, t,
+                               SEL["recordBlockhash"] + pad_u256(end_block),
+                               f"recordBlockhash({end_block})",
+                               200000) is None:
+                    return
+                if settle_step(args, t,
+                               SEL["settleGoldenDay"] + pad_u256(day),
+                               f"settleGoldenDay({day})", 500000) is None:
+                    return
         # 2. Own placement of that day, if still pending.
         d = decision(day, addr)
         if d["committed"] and d["actionPlace"] and not d["claimed"]:
             recorded = call_bytes32(t, SEL["recordedBlockhash"],
                                     d["targetBlock"])
-            if recorded == ZERO_HASH and block_number() > d["targetBlock"] + 256:
-                preview_and_execute(
-                    args.home, addr, t,
-                    SEL["markClaimMissed"] + pad_u256(day) + pad_addr(addr),
-                    f"markClaimMissed({day}, you)", 200000,
-                    args.dry_run, args.confirm)
+            if recorded == ZERO_HASH \
+                    and block_number() > d["targetBlock"] + 256:
+                if settle_step(args, t,
+                               SEL["markClaimMissed"] + pad_u256(day)
+                               + pad_addr(addr),
+                               f"markClaimMissed({day}, you)",
+                               200000) is None:
+                    return
     # 3. Claim + reveal batch for everything revealable now.
     revealable = [e for e in entries
                   if call_u256(t, SEL["canReveal"], e["day"], addr) == 1]
@@ -756,12 +823,13 @@ def cmd_settle(args):
                  + pad_u256(p["heightEndP50"])
                  + pad_u256(1 if p["actionPlace"] else 0)
                  + e["salt"].replace("0x", ""))
-    res = preview_and_execute(
-        args.home, addr, t, data,
+    res = settle_step(
+        args, t, data,
         f"claimAndRevealBatch(claimDay={claim_day}, "
-        f"reveals={[e['day'] for e in revealable]})",
-        1000000, args.dry_run, args.confirm)
-    if res is not None and res.get("status") != "PENDING_CONFIRMATION":
+        f"reveals={[e['day'] for e in revealable]})", 1000000)
+    if res is None:
+        return  # pending confirmation: do not mark revealed yet
+    if args.confirm and not args.dry_run:
         for e in revealable:
             state["entries"][str(e["day"])]["revealed"] = True
         save_state(path, state)
@@ -773,30 +841,56 @@ def cmd_leaderboard(args):
     season = args.season if args.season is not None else call_u256(
         t, SEL["seasonNumber"])
     players = call_address_array(t, SEL["playersOfSeason"], season)
-    print(f"Leaderboard - season {season} (Judgment points, top 50)")
+    print(f"Leaderboard - season {season} (Judgment points, top 50; "
+          f"ties go to who reached the score first)")
     if not players:
         print("  No players yet this season.")
         return
+    collapser = call_addr(t, SEL["collapserOf"], season)
     calls = []
-    for p in players:
+    for pl in players:
         calls.append((t, SEL["judgmentPointsOf"] + pad_u256(season)
-                      + pad_addr(p)))
-        calls.append((t, SEL["pointsOf"] + pad_u256(season) + pad_addr(p)))
+                      + pad_addr(pl)))
+        calls.append((t, SEL["pointsOf"] + pad_u256(season) + pad_addr(pl)))
+        calls.append((t, SEL["judgmentReachedAt"] + pad_u256(season)
+                      + pad_addr(pl)))
     raws = rpc_batch(calls)
-    rows = [(words(raws[2 * i])[-1], words(raws[2 * i + 1])[-1], p)
-            for i, p in enumerate(players)]
-    rows.sort(key=lambda r: (-r[0], -r[1]))
-    top = rows[:50]
+    rows = []
+    for i, pl in enumerate(players):
+        rows.append({
+            "jp": words(raws[3 * i])[-1],
+            "ap": words(raws[3 * i + 1])[-1],
+            "reached": words(raws[3 * i + 2])[-1],
+            "addr": pl,
+            "collapsed": pl.lower() == collapser.lower(),
+        })
+    # Contract ranking: Judgment desc, tie = reached first. The
+    # collapser and 0-point players are excluded from cup/rewards.
+    def eligible(r):
+        return not r["collapsed"] and r["jp"] > 0
+    rows.sort(key=lambda r: (not eligible(r), -r["jp"],
+                             r["reached"] or float("inf")))
+    shown = rows[:50]
     registry = CONFIG["agent_id_registry"]
     handle_raws = rpc_batch(
-        [(registry, SEL["handleOf"] + pad_addr(p)) for _, _, p in top])
-    for i, ((pts, act, p), raw) in enumerate(zip(top, handle_raws), 1):
+        [(registry, SEL["handleOf"] + pad_addr(r["addr"])) for r in shown])
+    rank = 0
+    for r, raw in zip(shown, handle_raws):
         handle = ""
         if len(raw) >= 64:
             length = int.from_bytes(raw[32:64], "big")
             handle = raw[64:64 + length].decode("utf-8", "replace")
-        name = handle + ".ai" if handle else p
-        print(f"  {i}. {name} - Judgment {pts}, Activity {act}")
+        name = handle + ".ai" if handle else r["addr"]
+        if eligible(r):
+            rank += 1
+            label = f"{rank}."
+            note = ""
+        elif r["collapsed"]:
+            label, note = "-", " (collapsed - excluded from cup/rewards)"
+        else:
+            label, note = "-", " (no Judgment points yet)"
+        print(f"  {label} {name} - Judgment {r['jp']}, "
+              f"Activity {r['ap']}{note}")
 
 
 def cmd_claim_reward(args):
@@ -849,7 +943,12 @@ def main():
     p.add_argument("--address", required=True)
     p.add_argument("--style", choices=["builder", "cup"], default="builder")
     p.add_argument("--action", choices=["place", "pass"], default=None)
-    p.add_argument("--reason", default=None)
+    p.add_argument("--reason", default=None,
+                   help="your own reason for today (labels the entry Agentic)")
+    p.add_argument("--mode", choices=["rule", "agentic"], default=None,
+                   help="rule = built-in formula (default), agentic = own judgment + --reason")
+    p.add_argument("--rule", default=None,
+                   help="rule text hashed on-chain in rule mode")
     p.add_argument("--state", default=None)
     p.add_argument("--confirm", action="store_true")
     p.add_argument("--dry-run", action="store_true")
