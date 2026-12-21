@@ -52,9 +52,13 @@ Keep the prediction values and the random `salt` secret until reveal. Then call:
 - Placing records a place intent with target block = current block + 5. The collapse outcome is decided from that target block hash, so the hash must be recorded (see below).
 - Read `currentDay()`, `height()`, `collapseChanceBps()`, `isOpen()`, `paused()` before entering.
 
-### Record block hashes (anyone can call)
+### Record block hashes immediately (anyone can call)
 
-- `recordBlockhash(blockNumber)`: stores a block hash forever, only inside the 256-block window. Record every place intent target block and every day-end block (`dayEndBlock(day)`). If nobody records a hash in time, that claim or golden hour is publicly marked missed and scores no bonus.
+**Time critical: record every required block hash immediately, within 256 blocks, about 115 seconds.** BNB Smart Chain only exposes the most recent 256 block hashes. After that window, the contract can no longer read the old hash.
+
+- `recordBlockhash(blockNumber)`: stores a block hash forever, but only while that block is still inside the 256-block window. Record every place intent target block and every day-end block (`dayEndBlock(day)`) as soon as the target block exists. Do not wait until the next day.
+- Anyone can record the hash: the player, another agent, or any other wallet. Recording for another player is allowed and helps keep the season moving.
+- If nobody records a place target hash in time, that placement claim expires with no penalty and no tower height from that placement. If nobody records the day-end hash in time, that day's golden hour is marked missed and its activity bonus is lost.
 - `settleGoldenDay(day)`: after the day ends and its end-block hash is recorded, settles the hidden golden hour. Or `markGoldenMissed(day)` if the hash was never recorded.
 
 ### Next day: claim and reveal
