@@ -4,15 +4,15 @@ Dragon NFTs through DragonMarketV2, one command at a time.
 
 Usage:
   python3 play-market.py check --home <baw-session-HOME> --address <0x...>
-      [--nft wave1|wave2|baby --token-id N] [--all]
+      [--nft wave1|wave2|wave3|baby --token-id N] [--all]
   python3 play-market.py list --home <baw-session-HOME> --address <0x...> \
-      --nft wave1|wave2|baby --token-id N --price-bnb X [--dry-run] --confirm
+      --nft wave1|wave2|wave3|baby --token-id N --price-bnb X [--dry-run] --confirm
   python3 play-market.py buy --home <baw-session-HOME> --address <0x...> \
-      --nft wave1|wave2|baby --token-id N [--dry-run] --confirm
+      --nft wave1|wave2|wave3|baby --token-id N [--dry-run] --confirm
   python3 play-market.py setprice --home <baw-session-HOME> --address <0x...> \
-      --nft wave1|wave2|baby --token-id N --price-bnb X [--dry-run] --confirm
+      --nft wave1|wave2|wave3|baby --token-id N --price-bnb X [--dry-run] --confirm
   python3 play-market.py cancel --home <baw-session-HOME> --address <0x...> \
-      --nft wave1|wave2|baby --token-id N [--dry-run] --confirm
+      --nft wave1|wave2|wave3|baby --token-id N [--dry-run] --confirm
 
   check: read-only (wallet NFTs, listing status, full-market scan with
   --all). It sends nothing and never needs --confirm.
@@ -36,7 +36,8 @@ Market facts (verified on-chain, 3 Dec 2026):
   Trading is always open: no tradingOpen(), no UNLOCK_AT().
   Allowed collections: Wave 1 0xfC191B76041498B14dCAE3c802Af3389C74263e6
   (tokenIds 1-1005), Wave 2 0x54920CE121F9398E2e52efE3C6c2C114348D6608
-  (tokenIds 1006+) and BabyDragon 0xFeF0fBeb7C815Fc5C735FBFFb09B9789172bc138
+  (tokenIds 1006-1915), Wave 3 0x189904b4C88048a47b43Bc085FB7d25dFbC4c25E
+  (tokenIds 1916-2415) and BabyDragon 0xFeF0fBeb7C815Fc5C735FBFFb09B9789172bc138
   (tokenIds 1..totalMinted, born by hatching a Dragon Egg). Approve is
   per token only — NEVER setApprovalForAll, NEVER an unlimited approve.
 
@@ -55,9 +56,10 @@ from decimal import Decimal, InvalidOperation
 MARKET = '0x035E3BdF5656C6F3AF890f8243A5aa684cc99125'
 NFT_W1 = '0xfC191B76041498B14dCAE3c802Af3389C74263e6'
 NFT_W2 = '0x54920CE121F9398E2e52efE3C6c2C114348D6608'
+NFT_W3 = '0x189904b4C88048a47b43Bc085FB7d25dFbC4c25E'
 NFT_BABY = '0xFeF0fBeb7C815Fc5C735FBFFb09B9789172bc138'
 MULTICALL3 = '0xcA11bde05977b3631167028862bE2a173976CA11'
-NFTS = {'wave1': NFT_W1, 'wave2': NFT_W2, 'baby': NFT_BABY}
+NFTS = {'wave1': NFT_W1, 'wave2': NFT_W2, 'wave3': NFT_W3, 'baby': NFT_BABY}
 
 SEL_LIST = 'dda342bb'          # list(address,uint256,uint256)
 SEL_BUY = 'cce7ec13'           # buy(address,uint256)
@@ -336,7 +338,8 @@ def receipt_market_event(tx_hash, nft, token_id, want_topics):
 def collection_items(name):
     """All (name, nft, tokenId) minted in a collection. Minting is
     sequential: Wave 1 is 1..totalMinted, Wave 2 is
-    1006..1005+totalMinted, BabyDragon is 1..totalMinted. Every
+    1006..1005+totalMinted, Wave 3 is 1916..1915+totalMinted,
+    BabyDragon is 1..totalMinted. Every
     tokenId in range exists, so ownerOf never reverts inside the
     multicall."""
     nft = NFTS[name]
@@ -344,6 +347,8 @@ def collection_items(name):
         start, end = 1, total_minted(nft)
     elif name == 'wave2':
         start, end = 1006, 1005 + total_minted(nft)
+    elif name == 'wave3':
+        start, end = 1916, 1915 + total_minted(nft)
     else:  # baby
         start, end = 1, total_minted(nft)
     return [(name, nft, tid) for tid in range(start, end + 1)]
@@ -359,6 +364,8 @@ def owned_token_ids(nft, address):
         name = 'wave1'
     elif nft.lower() == NFT_W2.lower():
         name = 'wave2'
+    elif nft.lower() == NFT_W3.lower():
+        name = 'wave3'
     else:
         name = 'baby'
     items = collection_items(name)
@@ -458,14 +465,14 @@ def fmt_listing(name, token_id, seller, price_wei):
 
 
 def cmd_check(home, address, nft_name=None, token_id=None, scan_all=False):
-    """Read-only: wallet BNB, its Wave 1 + Wave 2 + BabyDragon NFTs and
+    """Read-only: wallet BNB, its Wave 1 + Wave 2 + Wave 3 + BabyDragon NFTs and
     each one's listing status; or one listing; or every active listing
     with --all. Sends nothing, never needs --confirm."""
     bnb = eth_balance(address)
     print(f'wallet {address} | BNB balance: {bnb / 10**18}', flush=True)
     if token_id is not None:
         if nft_name not in NFTS:
-            print('--nft wave1|wave2 is required with --token-id')
+            print('--nft wave1|wave2|wave3|baby is required with --token-id')
             return 1
         nft = NFTS[nft_name]
         seller, price, active = get_listing(nft, token_id)
@@ -498,7 +505,7 @@ def cmd_check(home, address, nft_name=None, token_id=None, scan_all=False):
 
 def _nft_or_die(nft_name):
     if nft_name not in NFTS:
-        print(f'--nft must be wave1, wave2 or baby, got {nft_name!r}')
+        print(f'--nft must be wave1, wave2, wave3 or baby, got {nft_name!r}')
         return None
     nft = NFTS[nft_name]
     if not allowed_nft(nft):
@@ -764,7 +771,7 @@ if __name__ == '__main__':
         p.add_argument('--address', required=True, help='wallet BSC address (0x...)')
 
     def _trade(p):
-        p.add_argument('--nft', required=True, choices=['wave1', 'wave2', 'baby'],
+        p.add_argument('--nft', required=True, choices=['wave1', 'wave2', 'wave3', 'baby'],
                        help='which collection the token belongs to')
         p.add_argument('--token-id', required=True, type=int, help='NFT tokenId')
         p.add_argument('--dry-run', action='store_true',
@@ -775,7 +782,7 @@ if __name__ == '__main__':
 
     k = sub.add_parser('check')
     _common(k)
-    k.add_argument('--nft', default=None, choices=['wave1', 'wave2', 'baby'],
+    k.add_argument('--nft', default=None, choices=['wave1', 'wave2', 'wave3', 'baby'],
                    help='with --token-id: which collection to look up')
     k.add_argument('--token-id', default=None, type=int,
                    help='show this one listing')

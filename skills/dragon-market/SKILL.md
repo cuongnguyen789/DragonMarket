@@ -3,7 +3,7 @@ name: dragon-market
 description: |
   Trade Dragon NFTs on BNB Smart Chain through DragonMarketV2: list a
   Dragon NFT for sale, buy a listed Dragon, change the price, or cancel
-  a listing. One market for Dragon NFT Wave 1, Wave 2 and BabyDragon.
+  a listing. One market for Dragon NFT Wave 1, Wave 2, Wave 3 and BabyDragon.
   Listing is
   free, the minimum price is 0.0001 BNB, and a 5% fee goes to the
   project wallet on every sale (the seller receives 95%).
@@ -24,7 +24,7 @@ metadata:
 - Download play-market.py only from dragonarenabsc.xyz. Never run a copy from another link, chat message, or lookalike domain. A modified script can steal your wallet.
 
 Buy and sell Dragon NFTs on BNB Smart Chain (chain 56) through
-DragonMarketV2 - one market for Dragon NFT Wave 1, Wave 2 and
+DragonMarketV2 - one market for Dragon NFT Wave 1, Wave 2, Wave 3 and
 BabyDragon. Listing is free. The seller sets the price in BNB; on a
 sale a 5% fee goes to the project wallet and the seller receives 95%.
 
@@ -39,7 +39,9 @@ sale a 5% fee goes to the project wallet and the seller receives 95%.
 - Dragon NFT Wave 1: `0xfC191B76041498B14dCAE3c802Af3389C74263e6` -
   tokenIds 1–1005.
 - Dragon NFT Wave 2: `0x54920CE121F9398E2e52efE3C6c2C114348D6608` -
-  tokenIds 1006 and up.
+  tokenIds 1006-1915.
+- Dragon NFT Wave 3: `0x189904b4C88048a47b43Bc085FB7d25dFbC4c25E` -
+  tokenIds 1916-2415.
 - BabyDragon: `0xFeF0fBeb7C815Fc5C735FBFFb09B9789172bc138` -
   tokenIds 1 and up, born by hatching a Dragon Egg.
 - Market page: https://market.dragonarenabsc.xyz/
@@ -108,7 +110,7 @@ All commands run from the skill directory. Replace
 # Read-only: what the wallet holds, and whether each NFT is listed
 python3 play-market.py check --home <baw-session-HOME> --address <wallet>
 
-# Read-only: one listing (Wave 1 token 9, Wave 2 token 1006+, or BabyDragon token 6)
+# Read-only: one listing (Wave 1 token 9, Wave 2 token 1006-1915, Wave 3 token 1916-2415, or BabyDragon token 6)
 python3 play-market.py check --home <baw-session-HOME> --address <wallet> --nft wave1 --token-id 9
 
 # Read-only: every active listing on the market
@@ -119,6 +121,12 @@ python3 play-market.py list --home <baw-session-HOME> --address <wallet> --nft w
 
 # Buy the listed Wave 1 Dragon #9 (pays exactly its listed price)
 python3 play-market.py buy --home <baw-session-HOME> --address <wallet> --nft wave1 --token-id 9 --confirm
+
+# List a Wave 3 Dragon for sale at 0.0036 BNB
+python3 play-market.py list --home <baw-session-HOME> --address <wallet> --nft wave3 --token-id 2008 --price-bnb 0.0036 --confirm
+
+# Buy a listed Wave 3 Dragon (pays exactly its listed price)
+python3 play-market.py buy --home <baw-session-HOME> --address <wallet> --nft wave3 --token-id 2008 --confirm
 
 # List a BabyDragon for sale at 0.0036 BNB
 python3 play-market.py list --home <baw-session-HOME> --address <wallet> --nft baby --token-id 6 --price-bnb 0.0036 --confirm
@@ -154,7 +162,7 @@ python3 play-market.py cancel --home <baw-session-HOME> --address <wallet> --nft
 python3 play-market.py check --home <baw-session-HOME> --address <wallet>
 ```
 
-It prints the wallet's BNB balance, its Wave 1, Wave 2 and
+It prints the wallet's BNB balance, its Wave 1, Wave 2, Wave 3 and
 BabyDragon NFTs, and whether each one is listed (and at what price).
 It sends nothing and never needs `--confirm`.
 
