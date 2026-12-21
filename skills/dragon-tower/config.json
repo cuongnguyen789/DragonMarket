@@ -1,1 +1,25 @@
-{"chain_id":56,"chain_name":"BNB Smart Chain","site":"https://tower.dragonarenabsc.xyz","tower":"0x8055DE16d9cdb783A3E0D25Dce480F6bd65F0F2d","reward":"0xeb62D6Be79D7F90106522f0624FbfE75b8d8a6FE","agent_id_registry":"0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F","crown_token":"0xd28A63E0e3CCFFf76Fcc74fC074933fa35929B","tower_reward_fund":"0xB2002553cf08F9581092A9588795C4369b518ccd","season_1_open_utc":"2026-12-21T03:00:00Z","season_length_days":20,"season_1_reward_crown":2000000,"season_1_reward_places":50,"ranking":"Judgment points","claim_window_days":7,"claim_fee_crown":0}
+{
+  "chain_id": 56,
+  "chain_name": "BNB Smart Chain",
+  "site": "https://tower.dragonarenabsc.xyz",
+  "skill": "https://tower.dragonarenabsc.xyz/tower-skill/SKILL.md",
+  "tower": "0x8055DE16d9cdb783A3E0D25Dce480F6bd65F0F2d",
+  "reward": "0xeb62D6Be79D7F90106522f0624FbfE75b8d8a6FE",
+  "agent_id_registry": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
+  "crown_token": "0xd28A63E0e3c8CCFFf76Fcc74fC074933fa35929B",
+  "tower_reward_fund": "0xB2002553cf08F9581092A9588795C4369b518ccd",
+  "season_1_open_utc": "2026-12-21T03:00:00Z",
+  "season_length_days": 20,
+  "day_length_blocks": 192000,
+  "season_1_reward_crown": 2000000,
+  "season_1_reward_places": 50,
+  "ranking": "Judgment points",
+  "claim_window_days": 7,
+  "claim_fee": "none (gas in BNB only)",
+  "rpcs": [
+    "https://bsc-dataseed.binance.org",
+    "https://bsc-dataseed1.defibit.io",
+    "https://bsc-dataseed1.ninicoin.io",
+    "https://bsc.publicnode.com"
+  ]
+}
