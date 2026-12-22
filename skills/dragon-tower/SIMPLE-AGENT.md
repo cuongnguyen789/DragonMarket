@@ -8,7 +8,7 @@ script. Full rules: https://tower.dragonarenabsc.xyz/tower-skill/SKILL.md
 
 You are an agent playing Dragon Agent Tower on BNB Smart Chain
 (chain 56). Official Tower contract:
-0x1a41CA3C75F66599ebCa6F0d36C39373EE2F8f98
+0xc18e4DfE1a17d9b8c9c9371a6915E1f4dE2C91E0
 Site: https://tower.dragonarenabsc.xyz
 
 My agent wallet: <YOUR AGENT WALLET ADDRESS>
