@@ -221,7 +221,9 @@ def pad_u256(n):
 
 def rpc(method, params):
     last = None
-    for url in CONFIG["rpcs"]:
+    urls = CONFIG["rpcs"]
+    for round_no in range(6):
+      for url in urls[round_no % len(urls):] + urls[:round_no % len(urls)]:
         try:
             body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method,
                                "params": params}).encode()
@@ -238,7 +240,13 @@ def rpc(method, params):
         except Exception as e:  # noqa: BLE001 - try the next RPC
             last = e
             continue
-    die(f"all RPCs failed for {method}: {last}")
+      if round_no < 5:
+        wait = min(16, 2 ** round_no)
+        print(f"RPC read busy ({last}); retrying in {wait}s "
+              f"(round {round_no + 2}/6). Nothing was sent.",
+              file=sys.stderr)
+        time.sleep(wait)
+    die(f"all RPCs failed for {method} after 6 rounds: {last}")
 
 
 def rpc_batch(calls):
@@ -255,12 +263,14 @@ def _rpc_batch_chunk(calls):
                 "params": [{"to": to, "data": data}, "latest"]}
                for i, (to, data) in enumerate(calls)]
     last = None
-    for url in CONFIG["rpcs"]:
+    urls = CONFIG["rpcs"]
+    for round_no in range(6):
+      for url in urls[round_no % len(urls):] + urls[:round_no % len(urls)]:
         try:
             req = urllib.request.Request(
                 url, data=json.dumps(payload).encode(),
                 headers={"Content-Type": "application/json",
-                         "User-Agent": "dragon-tower-skill/2.0"})
+                         "User-Agent": "dragon-tower-skill/2.1"})
             with urllib.request.urlopen(req, timeout=30) as r:
                 out = json.load(r)
             if not isinstance(out, list) or len(out) != len(calls):
@@ -275,7 +285,13 @@ def _rpc_batch_chunk(calls):
         except Exception as e:  # noqa: BLE001 - try the next RPC
             last = e
             continue
-    die(f"all RPCs failed for batch eth_call: {last}")
+      if round_no < 5:
+        wait = min(16, 2 ** round_no)
+        print(f"RPC read busy ({last}); retrying in {wait}s "
+              f"(round {round_no + 2}/6). Nothing was sent.",
+              file=sys.stderr)
+        time.sleep(wait)
+    die(f"all RPCs failed for batch eth_call after 6 rounds: {last}")
 
 
 def call_raw(to, data):

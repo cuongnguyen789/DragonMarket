@@ -18,8 +18,12 @@
   "claim_fee": "none (gas in BNB only)",
   "rpcs": [
     "https://bsc-dataseed.binance.org",
-    "https://bsc-dataseed1.defibit.io",
+    "https://bsc-dataseed1.binance.org",
+    "https://bsc-dataseed2.binance.org",
+    "https://bsc-dataseed3.binance.org",
+    "https://bsc-dataseed4.binance.org",
     "https://bsc-dataseed1.ninicoin.io",
-    "https://bsc.publicnode.com"
+    "https://bsc.publicnode.com",
+    "https://bsc-rpc.publicnode.com"
   ]
 }

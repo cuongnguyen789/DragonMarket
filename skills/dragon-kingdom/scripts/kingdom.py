@@ -126,7 +126,9 @@ def pad_u256(n):
 
 def rpc(method, params):
     last = None
-    for url in CONFIG["rpcs"]:
+    urls = CONFIG["rpcs"]
+    for round_no in range(6):
+      for url in urls[round_no % len(urls):] + urls[:round_no % len(urls)]:
         try:
             body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method,
                                "params": params}).encode()
@@ -143,7 +145,13 @@ def rpc(method, params):
         except Exception as e:
             last = e
             continue
-    die(f"all RPCs failed for {method}: {last}")
+      if round_no < 5:
+        wait = min(16, 2 ** round_no)
+        print(f"RPC read busy ({last}); retrying in {wait}s "
+              f"(round {round_no + 2}/6). Nothing was sent.",
+              file=sys.stderr)
+        time.sleep(wait)
+    die(f"all RPCs failed for {method} after 6 rounds: {last}")
 
 
 def call_raw(to, data, from_addr=None):
