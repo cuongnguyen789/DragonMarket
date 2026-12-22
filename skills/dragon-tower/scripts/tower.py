@@ -72,7 +72,11 @@ from datetime import datetime, timedelta, timezone
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CONFIG = json.load(open(os.path.join(HERE, "..", "config.json")))
+DEFAULT_CONFIG = {'chain_id': 56, 'chain_name': 'BNB Smart Chain', 'site': 'https://tower.dragonarenabsc.xyz', 'skill': 'https://tower.dragonarenabsc.xyz/tower-skill/SKILL.md', 'tower': '0xc18e4DfE1a17d9b8c9c9371a6915E1f4dE2C91E0', 'reward': '0x59658D9d39101c268ED7c0139f392281b729b872', 'agent_id_registry': '0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F', 'crown_token': '0xd28A63E0e3c8CCFFf76Fcc74fC074933fa35929B', 'tower_reward_fund': '0xB2002553cf08F9581092A9588795C4369b518ccd', 'season_1_open_utc': '2026-12-21T03:00:00Z', 'season_length_days': 20, 'day_length_blocks': 192000, 'season_1_reward_crown': 2000000, 'season_1_reward_places': 50, 'ranking': 'Judgment points', 'claim_window_days': 7, 'claim_fee': 'none (gas in BNB only)', 'rpcs': ['https://bsc-dataseed.binance.org', 'https://bsc-dataseed1.binance.org', 'https://bsc-dataseed2.binance.org', 'https://bsc-dataseed3.binance.org', 'https://bsc-dataseed4.binance.org', 'https://bsc-dataseed1.ninicoin.io', 'https://bsc.publicnode.com', 'https://bsc-rpc.publicnode.com']}
+try:
+    CONFIG = json.load(open(os.path.join(HERE, "..", "config.json")))
+except Exception:
+    CONFIG = DEFAULT_CONFIG
 
 ZERO = "0x0000000000000000000000000000000000000000"
 ZERO_HASH = "0x" + "00" * 32
