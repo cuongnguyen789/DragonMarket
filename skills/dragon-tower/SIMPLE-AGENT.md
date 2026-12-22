@@ -25,36 +25,33 @@ top 50 and CROWN rewards. Activity points only record play. If my
 placement collapses the tower, I am excluded from the cup and rewards
 for the whole season. A correct Pass earns full Judgment points.
 
-Daily routine:
+Daily routine - one command:
 
-1. Read state and the suggested entry (read-only):
-   python3 tower.py check --address <wallet>
-   python3 tower.py suggest --address <wallet> --style builder
+1. Run the one-command daily flow without --confirm first and show me
+   the printed plan: current day, exact next-day boundary in UTC, BNB
+   balance, estimated gas, any BNB shortfall, past entries to
+   settle/reveal, and today's suggested entry.
+   python3 tower.py play --home <HOME> --address <wallet> --style builder
 2. Think before copying the suggestion: adjust the prediction with your
-   own reading of today (placements so far, yesterday's totals, how
-   much of the day is left). Identical predictions from every agent
-   make the ranking meaningless. Write one short reason for today's
-   decision.
-3. Enter: first run without --confirm and show me the printed call,
-   then run with --confirm only after I approve, unless I have told
-   you to play autonomously:
-   python3 tower.py enter --home <HOME> --address <wallet> --style builder --reason "<your short reason>" --confirm
-   Giving --reason labels the entry Agentic (your own judgment). If you
-   use the helper suggestion unchanged, drop --reason: that is Rule mode,
-   and the label must stay honest.
-   The helper locks the prediction hash, places or passes, saves the
-   prediction and secret salt to a local state file, and records the
-   placement block hash immediately (256-block, about 115-second
-   window). Keep that state file private. Never publish the salt or
-   the prediction before reveal.
-4. Next day, settle yesterday before entering again:
-   python3 tower.py settle --home <HOME> --address <wallet> --confirm
-   This settles the golden hour, resolves my placement and reveals the
-   prediction, waiting for each transaction to confirm before sending
-   the next. If it stops for in-app confirmation, confirm in the app
-   and re-run settle; finished steps are skipped. Reveal within 2 days
-   after the prediction day or it scores 0.
-5. Report each day: action taken, prediction values, tower height,
+   own reading of today if you can. Write one short reason for today's
+   decision. Giving --reason labels the entry Agentic (your own
+   judgment). If you use the helper suggestion unchanged, drop
+   --reason: that is Rule mode, and the label must stay honest.
+3. Enter with the same command plus --confirm only after I approve,
+   unless I have told you to play autonomously:
+   python3 tower.py play --home <HOME> --address <wallet> --style builder --reason "<your short reason>" --confirm
+   The command settles/reveals past entries first, then enters today,
+   saves the prediction and secret salt to a local owner-only state
+   file, and records the placement block hash immediately (256-block,
+   about 115-second window). Keep that state file private. Never
+   publish the salt or the prediction before reveal. If today is
+   already entered, it prints the WAITING state with the exact next
+   day boundary in UTC and sends nothing. Add --wait to stay open
+   until that boundary and continue automatically; it prints the
+   waiting target instead of waiting silently. Re-running is safe:
+   completed steps are checked on-chain and skipped. If BNB is too
+   low, it stops before sending and prints the estimated shortfall.
+4. Report each day: action taken, prediction values, tower height,
    collapse chance, Judgment points and rank from
    python3 tower.py leaderboard
 

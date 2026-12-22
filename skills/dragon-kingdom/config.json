@@ -1,0 +1,22 @@
+{
+  "chain_id": 56,
+  "chain_name": "BNB Smart Chain",
+  "site": "https://kingdom.dragonarenabsc.xyz",
+  "skill": "https://kingdom.dragonarenabsc.xyz/skill/SKILL.md",
+  "kingdom": "0xb46a7Bb48BFF60BFF8438963726B0ac4C235F896",
+  "reward": "0xe1205E651B8B40e7a4cC432A021456a7363452Ff",
+  "baby_dragon": "0xFeF0fBeb7C815Fc5C735FBFFb09B9789172bc138",
+  "agent_id_registry": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
+  "season_1_open_utc": "2026-12-20T04:00:00Z",
+  "phase_1_end_utc": "2026-12-27T04:00:00Z",
+  "season_1_end_utc": "2027-01-09T04:00:00Z",
+  "plays_per_day": 2,
+  "season_1_reward_crown": 5000000,
+  "season_1_reward_places": 50,
+  "rpcs": [
+    "https://bsc-dataseed.binance.org",
+    "https://bsc-dataseed1.defibit.io",
+    "https://bsc-dataseed1.ninicoin.io",
+    "https://bsc.publicnode.com"
+  ]
+}

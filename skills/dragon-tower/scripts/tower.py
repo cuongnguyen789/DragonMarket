@@ -11,6 +11,9 @@ execute only with --confirm. Reads use public BSC RPCs (eth_call).
 Standard library only.
 
 Usage:
+  python3 tower.py play --home <baw-session-HOME> --address <wallet>
+                         [--style builder|cup] [--reason "<short reason>"]
+                         [--wait] [--confirm] [--dry-run]
   python3 tower.py check [--address <wallet>]
   python3 tower.py suggest [--address <wallet>] [--style builder|cup]
   python3 tower.py enter --home <baw-session-HOME> --address <wallet>
@@ -30,6 +33,14 @@ Usage:
                          [--confirm] [--dry-run]
 
 Daily flow:
+  0. `play` is the one-command daily flow: it prints the current day,
+     the exact next-day boundary in UTC, BNB balance and estimated gas,
+     settles/reveals past entries first when they are ready, then enters
+     today if this wallet has not entered. If today is already entered,
+     it reports the waiting state instead of sending anything. With
+     --wait it stays open, prints the waiting target, and continues at
+     the next day boundary; re-running it is safe because completed
+     steps are checked on-chain and skipped.
   1. `enter` locks today's prediction and places or passes. If placing,
      it then waits for the target block (commit block + 5) and records
      its hash immediately - the hash is only readable for 256 blocks
@@ -57,6 +68,7 @@ import secrets
 import subprocess
 import sys
 import time
+from datetime import datetime, timedelta, timezone
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -325,6 +337,65 @@ def block_number():
 
 def bnb_balance(addr):
     return int(rpc("eth_getBalance", [addr, "latest"]), 16)
+
+
+def gas_price():
+    return int(rpc("eth_gasPrice", []), 16)
+
+
+def fmt_bnb(wei):
+    return f"{wei / BWN:.9f}".rstrip("0").rstrip(".") or "0"
+
+
+def print_gas_plan(addr, steps):
+    """steps: list of (label, gas_limit). Prints balance, estimated
+    maximum gas cost at the current gas price, and any shortfall.
+    Returns (balance, estimated_cost). This is an estimate: only gas
+    actually used is charged, but the wallet may require enough BNB
+    to cover the gas limit before it sends."""
+    balance = bnb_balance(addr)
+    price = gas_price()
+    total_limit = sum(limit for _, limit in steps)
+    estimated = total_limit * price
+    print(f"  BNB balance: {fmt_bnb(balance)} BNB")
+    print(f"  gas price: {price / 1e9:.3f} gwei")
+    for label, limit in steps:
+        print(f"  planned step: {label} (gas limit {limit}, "
+              f"max about {fmt_bnb(limit * price)} BNB)")
+    print(f"  estimated maximum gas for planned steps: "
+          f"{fmt_bnb(estimated)} BNB")
+    if balance < estimated:
+        print(f"  BNB SHORTFALL: about {fmt_bnb(estimated - balance)} BNB "
+              f"more is needed to cover the planned gas limits. "
+              f"Top up BNB, then re-run the same command; completed "
+              f"steps are skipped.")
+    return balance, estimated
+
+
+def day_boundary_utc(day):
+    """Season 1 day 0 opened 2026-12-21 03:00 UTC and each day is
+    192,000 blocks. The contract day is block-based; the UTC time is
+    the scheduled boundary for that block target."""
+    try:
+        opened = datetime.fromisoformat(
+            CONFIG["season_1_open_utc"].replace("Z", "+00:00"))
+    except Exception:
+        opened = datetime(2026, 12, 21, 3, 0, tzinfo=timezone.utc)
+    return opened + timedelta(days=day)
+
+
+def print_waiting_state(st):
+    next_day = st["day"] + 1
+    boundary = day_boundary_utc(next_day)
+    print(f"WAITING: Tower day {st['day']} is still running.")
+    print(f"  next day: {next_day}")
+    print(f"  next day opens at block {st['day_end_block'] + 1} "
+          f"(scheduled {boundary.strftime('%Y-%m-%d %H:%M UTC')})")
+    print(f"  current block: {st['block']}")
+    print("  Nothing is sent while waiting. Re-run `play` at or after "
+          "that boundary, or run `play --wait` to stay open and "
+          "continue automatically at the boundary.")
+    return boundary
 
 
 def has_agent_id(addr):
@@ -606,6 +677,11 @@ def cmd_check(args):
           f"{call_u256(tower_addr(), SEL['judgmentPointsOf'], st['season'], addr)}")
     print(f"  Activity points (season {st['season']}): "
           f"{call_u256(tower_addr(), SEL['pointsOf'], st['season'], addr)}")
+    print_gas_plan(addr, [("settle/reveal past entry", 1000000),
+                          ("enter today", 500000),
+                          ("record placement block hash", 200000)])
+    if d['committed']:
+        print_waiting_state(st)
 
 
 def cmd_suggest(args):
@@ -628,8 +704,12 @@ def cmd_enter(args):
         die("this wallet has no Agent ID - it cannot play.")
     if decision(st["day"], addr)["committed"]:
         die("this wallet already entered today (1 entry per agent per day).")
-    if bnb_balance(addr) < 100000000000000:  # 0.0001 BNB gas buffer
-        die("not enough BNB for gas.")
+    balance, estimated = print_gas_plan(
+        addr, [("enter today", 500000),
+               ("record placement block hash if placing", 200000)])
+    if balance < estimated:
+        die("not enough BNB to cover the planned gas limits; see the "
+            "BNB SHORTFALL line above. Nothing was sent.")
     pred = suggest_prediction(st, addr, args.style, args.action)
     print_prediction(pred, args.style)
     salt = "0x" + secrets.token_hex(32)
@@ -712,6 +792,89 @@ def cmd_enter(args):
                         False, True)
     print("Placement hash recorded. Tomorrow run `settle` to resolve "
           "the placement and reveal the prediction.")
+
+
+
+def cmd_play(args):
+    """One-command daily flow.
+
+    Order matters: settle/reveal past entries first, then enter today.
+    If today is already entered, print the exact waiting state and send
+    nothing. With --wait, stay open until the next day boundary, then
+    run the same flow again. Every step checks on-chain state first,
+    so re-running after an interruption does not send duplicates.
+    """
+    while True:
+        st = tower_state()
+        print_state(st)
+        addr = args.address
+        if not has_agent_id(addr):
+            die("this wallet has no Agent ID - it cannot play.")
+        handle = handle_of(addr)
+        print(f"Wallet {addr}" + (f" ({handle}.ai)" if handle else ""))
+        today = decision(st["day"], addr)
+        path = state_path(args)
+        state = load_state(path)
+        past = [e for e in state["entries"].values()
+                if not e.get("revealed") and e["day"] < st["day"]]
+        steps = []
+        if past:
+            steps.append(("settle golden hour / reveal past entry", 1000000))
+        if not today["committed"]:
+            steps.append(("enter today", 500000))
+            steps.append(("record placement block hash if placing", 200000))
+        if steps:
+            balance, estimated = print_gas_plan(addr, steps)
+            if args.confirm and not args.dry_run and balance < estimated:
+                die("not enough BNB to cover the planned gas limits; "
+                    "see the BNB SHORTFALL line above. Nothing was sent.")
+        else:
+            print_gas_plan(addr, [("next day settle/reveal + enter", 1700000)])
+        if not st["is_open"]:
+            boundary = day_boundary_utc(0)
+            print(f"WAITING: Season 1 opens at "
+                  f"{boundary.strftime('%Y-%m-%d %H:%M UTC')}. "
+                  f"Nothing was sent.")
+            if not args.wait:
+                return
+        elif st["paused"]:
+            print("WAITING: new entries are paused by the contract owner. "
+                  "Settlement/reveal steps below can still run; no new "
+                  "entry will be sent while paused.")
+            if past:
+                cmd_settle(args)
+            return
+        else:
+            if past:
+                print(f"Step 1: settle/reveal {len(past)} past "
+                      f"entr{'y' if len(past) == 1 else 'ies'} first.")
+                cmd_settle(args)
+                # Refresh after settlement before entering today.
+                st = tower_state()
+                today = decision(st["day"], addr)
+            if today["committed"]:
+                print(f"Already entered Tower day {st['day']} "
+                      f"({'place' if today['actionPlace'] else 'pass'}).")
+                print_waiting_state(st)
+                if not args.wait:
+                    return
+            else:
+                print(f"Step 2: enter Tower day {st['day']}.")
+                cmd_enter(args)
+                return
+        if args.wait:
+            boundary = day_boundary_utc(st["day"] + 1)
+            while datetime.now(timezone.utc) < boundary:
+                remaining = boundary - datetime.now(timezone.utc)
+                print(f"WAITING until {boundary.strftime('%Y-%m-%d %H:%M UTC')} "
+                      f"({int(remaining.total_seconds())} seconds left). "
+                      f"Keep this command open; it continues at the boundary.",
+                      flush=True)
+                time.sleep(min(60, max(1, remaining.total_seconds())))
+            print("Day boundary reached. Continuing with settle/reveal "
+                  "first, then today's entry.")
+            continue
+        return
 
 
 def cmd_record(args):
@@ -928,6 +1091,20 @@ def main():
     ap = argparse.ArgumentParser(
         description="Dragon Agent Tower skill helper (BSC chain 56).")
     sub = ap.add_subparsers(dest="cmd", required=True)
+
+    p = sub.add_parser("play", help="One-command daily flow: settle/reveal past entries, then enter today; reports waiting state and BNB shortfall.")
+    p.add_argument("--home", required=True)
+    p.add_argument("--address", required=True)
+    p.add_argument("--style", choices=["builder", "cup"], default="builder")
+    p.add_argument("--action", choices=["place", "pass"], default=None)
+    p.add_argument("--reason", default=None, help="your own reason for today (labels the entry Agentic)")
+    p.add_argument("--mode", choices=["rule", "agentic"], default=None)
+    p.add_argument("--rule", default=None)
+    p.add_argument("--state", default=None)
+    p.add_argument("--wait", action="store_true", help="stay open until the next day boundary, then continue")
+    p.add_argument("--confirm", action="store_true")
+    p.add_argument("--dry-run", action="store_true")
+    p.set_defaults(fn=cmd_play)
 
     p = sub.add_parser("check", help="Tower state and wallet status (read-only).")
     p.add_argument("--address", default=None)
