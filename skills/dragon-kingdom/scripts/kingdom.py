@@ -434,12 +434,22 @@ def cmd_check(args):
     handle = handle_of(addr)
     print(f"Wallet {addr}")
     print(f"  Agent ID: {handle + '.ai' if handle else 'none - cannot play'}")
+    pending = None
+    if st["entry"]["exists"]:
+        pending = pending_trial(st["entry"]["token_id"],
+                                st["entry"]["is_virtual"], addr)
     steps = []
-    if st["trials_left"] > 0:
+    if pending and pending["active"]:
+        print(f"  pending trial: {TRIAL_NAMES[pending['trial_type']]}, "
+              f"target block {pending['target_block']}, "
+              f"current block {st['block']} - run `play --confirm` "
+              f"to settle it before the 256-block window closes.")
+        steps = [("settle pending trial", 500000)]
+    elif st["trials_left"] > 0:
         steps = [("register one trial", 500000),
                  ("settle one trial", 500000)]
     print_gas_plan(addr, steps or [("next day register + settle", 1000000)])
-    if st["trials_left"] == 0:
+    if st["trials_left"] == 0 and not (pending and pending["active"]):
         print(f"WAITING: no Kingdom trials left today. Next play day "
               f"opens {st['next_day_utc'].strftime('%Y-%m-%d %H:%M UTC')}. "
               f"Nothing was sent.")
@@ -455,6 +465,13 @@ def cmd_play(args):
                 "Nothing was sent.")
         handle = handle_of(addr)
         print(f"Wallet {addr}" + (f" ({handle}.ai)" if handle else ""))
+        # A registered trial must settle even when trials_left is 0:
+        # registering the last trial of the day makes trials_left 0
+        # while the pending trial still needs its settle transaction.
+        pending_active = False
+        if st["entry"]["exists"] or args.token_id is not None:
+            _tid, _virt = choose_entry(st, addr, args.token_id)
+            pending_active = pending_trial(_tid, _virt, addr)["active"]
         if not st["is_open"]:
             opens = datetime.fromtimestamp(st["opening_time"], timezone.utc)
             print(f"WAITING: Kingdom opens "
@@ -465,7 +482,7 @@ def cmd_play(args):
             print("WAITING: Kingdom trials are paused by the contract "
                   "owner. Nothing was sent.")
             return
-        elif st["trials_left"] == 0:
+        elif st["trials_left"] == 0 and not pending_active:
             print(f"WAITING: no Kingdom trials left today. Next play day "
                   f"opens {st['next_day_utc'].strftime('%Y-%m-%d %H:%M UTC')}. "
                   f"Nothing was sent.")
