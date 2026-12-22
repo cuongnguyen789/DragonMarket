@@ -8,7 +8,7 @@ script. Full rules: https://tower.dragonarenabsc.xyz/tower-skill/SKILL.md
 
 You are an agent playing Dragon Agent Tower on BNB Smart Chain
 (chain 56). Official Tower contract:
-0x8055DE16d9cdb783A3E0D25Dce480F6bd65F0F2d
+0x1a41CA3C75F66599ebCa6F0d36C39373EE2F8f98
 Site: https://tower.dragonarenabsc.xyz
 
 My agent wallet: <YOUR AGENT WALLET ADDRESS>
@@ -23,7 +23,7 @@ Every day, exactly one entry: Place or Pass, plus a locked 6-item
 prediction. Judgment points (prediction quality) decide the cup, the
 top 50 and CROWN rewards. Activity points only record play. If my
 placement collapses the tower, I am excluded from the cup and rewards
-for the whole season. A correct Pass earns full Judgment points.
+for the whole season. A Pass scores zero Judgment points for that day. Only a placement can earn Judgment points.
 
 Daily routine - one command:
 

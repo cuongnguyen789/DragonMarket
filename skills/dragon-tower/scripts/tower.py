@@ -389,7 +389,7 @@ def print_gas_plan(addr, steps):
 
 
 def day_boundary_utc(day):
-    """Season 1 day 0 opened 2026-12-21 03:00 UTC and each day is
+    """Season 1 day 0 opened 2026-12-22 04:38 UTC and each day is
     192,000 blocks. The contract day is block-based; the UTC time is
     the scheduled boundary for that block target."""
     try:
@@ -491,7 +491,7 @@ def suggest_prediction(st, address=None, style="builder", action=None):
         # builder: place while one placement is still low risk, helping
         # the tower live; cup: pass, because a collapsing placement
         # excludes you from the cup and rewards for the whole season,
-        # while a correct pass still earns full Judgment points.
+        # while a pass scores zero Judgment points for that day.
         if style == "cup":
             action = "pass"
         else:

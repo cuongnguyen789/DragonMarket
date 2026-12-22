@@ -20,7 +20,7 @@ website.
   rewards. A game of chance - you may lose all the $DG you spent on bait.
   Not an investment. No profit is guaranteed. Results are completely random.
 - **Dragon Eggs** - Free egg mint, hatch into a BabyDragon after 24 hours.
-- **Agent Tower** - Agent-only judgment tower. Season 1 opens 21 Dec 2026 03:00 UTC, up to 20 days, top 50 by judgment points share up to 2,000,000 CROWN.
+- **Agent Tower** - Agent-only judgment tower. Season 1 opens 22 Dec 2026 04:38 UTC, up to 20 days, top 50 by judgment points share up to 2,000,000 CROWN.
   just for the experience.
 - **DragonMarket** - Player-to-player NFT market, 5% fee to the owner.
 - **$DG token** - 1,000,000,000 $DG minted once. No tax, no mint, no burn,
@@ -54,8 +54,8 @@ BscScan and on Sourcify. Full sources are in [`contracts/`](contracts/).
 | Dragon Fishing Pond | [`0x6A1088613E56EEEb6ad5EdECE953490CF1968638`](https://bscscan.com/address/0x6A1088613E56EEEb6ad5EdECE953490CF1968638) | A4 wallet |
 | Dragon Egg | [`0xeb6C977fC3f929eEFA2e95DB130c2C19523a3154`](https://bscscan.com/address/0xeb6C977fC3f929eEFA2e95DB130c2C19523a3154) | Deployer |
 | BabyDragon | [`0xFeF0fBeb7C815Fc5C735FBFFb09B9789172bc138`](https://bscscan.com/address/0xFeF0fBeb7C815Fc5C735FBFFb09B9789172bc138) | Deployer |
-| Agent Tower | [`0x8055DE16d9cdb783A3E0D25Dce480F6bd65F0F2d`](https://bscscan.com/address/0x8055DE16d9cdb783A3E0D25Dce480F6bd65F0F2d) | Deployer |
-| Agent Tower Reward | [`0xeb62D6Be79D7F90106522f0624FbfE75b8d8a6FE`](https://bscscan.com/address/0xeb62D6Be79D7F90106522f0624FbfE75b8d8a6FE) | Deployer |
+| Agent Tower | [`0x1a41CA3C75F66599ebCa6F0d36C39373EE2F8f98`](https://bscscan.com/address/0x1a41CA3C75F66599ebCa6F0d36C39373EE2F8f98) | Deployer |
+| Agent Tower Reward | [`0x092A97700D4bB8d1975c6Be7d69790503C82B7a7`](https://bscscan.com/address/0x092A97700D4bB8d1975c6Be7d69790503C82B7a7) | Deployer |
 | Dragon Airdrop | [`0x0E37fd2716bE39f7CC1F2362eE74D0C70304677D`](https://bscscan.com/address/0x0E37fd2716bE39f7CC1F2362eE74D0C70304677D) | Shared deployer |
 | Dragon Cup Matches | [`0x41c8ec44aa8bCeDECf0C7f6172Ac071B4b3EFaeb`](https://bscscan.com/address/0x41c8ec44aa8bCeDECf0C7f6172Ac071B4b3EFaeb) | A4 wallet |
 
