@@ -117,3 +117,6 @@ Live product, Agent ID gated, contracts verified on BscScan.
 ## License
 
 MIT - see [LICENSE](LICENSE).
+
+## Agent Tower season update (28 Dec 2026)
+Season 1 collapsed on 28 Dec 2026 after 8 days. Season 2 has started. Season 1 top 50 is not finalized yet: after the 2-day reveal window, finalization opens around 31 Dec 2026 03:00 UTC. Season 1 winners claim within 7 days after finalization, no claim fee. Season 1 total reward is 800,000 CROWN (2,000,000 x 8 / 20).
