@@ -48,6 +48,7 @@ BscScan and on Sourcify. Full sources are in [`contracts/`](contracts/).
 | DragonClaim Wave 1 | [`0x9327120b8777cD4aCB1d17e98119f56ffba4a429`](https://bscscan.com/address/0x9327120b8777cD4aCB1d17e98119f56ffba4a429) | A4 wallet |
 | DragonClaim Wave 2 | [`0xC17C7Fe3DFc84Cee6F76B55EB5324f573adDE916`](https://bscscan.com/address/0xC17C7Fe3DFc84Cee6F76B55EB5324f573adDE916) | A4 wallet |
 | $DG Lock | [`0xb227BcdF7e4B7b3D6686D1bf00a23D0BC74BbA5a`](https://bscscan.com/address/0xb227BcdF7e4B7b3D6686D1bf00a23D0BC74BbA5a) | No owner |
+| DragonMarket V1 | [`0xF45E545AFba215dB8f24411d67547A1Fc419405F`](https://bscscan.com/address/0xF45E545AFba215dB8f24411d67547A1Fc419405F) | A4 wallet |
 | DragonMarket V2 | [`0x035E3BdF5656C6F3AF890f8243A5aa684cc99125`](https://bscscan.com/address/0x035E3BdF5656C6F3AF890f8243A5aa684cc99125) | A4 wallet |
 | Dragon Arena | [`0x763040B78FDCDa6607fa3f2cd60AD38cb48d2F04`](https://bscscan.com/address/0x763040B78FDCDa6607fa3f2cd60AD38cb48d2F04) | Deployer |
 | Dragon Cup (cancelled) | [`0x114724f55a3BD4f4E1b36C8B3ad5D92B7B5744c6`](https://bscscan.com/address/0x114724f55a3BD4f4E1b36C8B3ad5D92B7B5744c6) | A4 wallet |
